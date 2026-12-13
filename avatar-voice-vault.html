@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Avatar &amp; Voice Vault — MAXINE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Pinyon+Script&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F1ED; --bg2:#FFFFFF; --card:#FFFFFF; --ink:#161616; --muted:#5C5850; --line:#D9D5CC;
+  --gold:#C6A15B; --gold-dark:#8A6E35; --olive:#242B17; --olive-soft:#EEF0E6; --black:#161616;
+  --chip:#F3F1ED; --warn-bg:#F3F1ED; --warn-line:#C6A15B;
+  --shadow:0 10px 30px rgba(22,22,22,.08);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Jost",system-ui,sans-serif;line-height:1.55;font-size:16px}
+a{color:var(--gold-dark)}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 64px}
+button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:36px}
+
+/* HERO */
+.hero{background:var(--black);color:#F3F1ED;margin:0 -18px;padding:34px 22px 28px;border-bottom:4px solid var(--gold)}
+.hero-inner{max-width:1060px;margin:0 auto}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:var(--gold);font-weight:700;margin:0 0 6px}
+.hero h1{font-family:"Prata",serif;font-weight:400;font-size:clamp(30px,6vw,52px);line-height:1.05;margin:0}
+.hero h1 .script{font-family:"Pinyon Script",cursive;font-size:1.35em;color:var(--gold);vertical-align:-.08em;margin-right:.05em}
+.hero p.lede{max-width:720px;color:#D9D9D9;font-size:17px;margin:14px 0 0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{border:1px solid #4D4D4D;color:#F3F1ED;border-radius:999px;padding:7px 12px;font-size:13px;background:rgba(255,255,255,.04)}
+.pill strong{color:#fff}
+.rule-strip{margin-top:18px;background:#1E1E1E;border-left:none;border:1px solid #4D4D4D;padding:12px 14px;font-size:14px;color:#F3F1ED}
+.rule-strip b{color:var(--gold)}
+
+/* NAV */
+nav.toc{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -18px;padding:10px 18px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:9px 14px;border-radius:999px;font-size:14px;font-weight:600;min-height:36px;display:inline-flex;align-items:center}
+nav.toc a:hover{border-color:var(--gold)}
+
+section{padding:30px 0 6px;scroll-margin-top:64px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+h2{font-family:"Prata",serif;font-weight:400;font-size:clamp(24px,4vw,34px);margin:0;line-height:1.15}
+h2 .script{font-family:"Pinyon Script",cursive;color:var(--gold-dark);font-size:1.3em}
+
+.sub{color:var(--muted);margin:4px 0 16px;max-width:760px}
+h3{font-size:18px;margin:0 0 6px}
+.grid{display:grid;gap:14px}
+.grid2{grid-template-columns:1fr}
+.grid3{grid-template-columns:1fr}
+@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.card p{margin:6px 0;color:var(--ink)}
+.card .small, .small{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.tag.olive{background:var(--olive-soft)}
+.prompt{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:15px;white-space:pre-wrap;word-break:break-word;margin:10px 0}
+.prompt.neg{border-color:var(--warn-line);background:var(--warn-bg)}
+.copybtn{background:var(--olive);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;min-height:38px}
+.copybtn.gold{background:var(--gold-dark)}
+.copybtn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.copybtn:active{transform:scale(.98)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--black);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+ul.tight{margin:8px 0;padding-left:20px} ul.tight li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.spec{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:15px}
+.spec dt{color:var(--muted);font-weight:600}.spec dd{margin:0}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:6px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:36px}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.searchrow input{flex:1 1 220px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-size:15px;min-height:42px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chipbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;min-height:36px}
+.chipbtn.on{background:var(--olive);color:#fff;border-color:var(--olive)}
+.scene{display:none}.scene.show{display:block}
+.scene h3{font-size:16px}
+.kv{font-size:14px;color:var(--muted)}
+.checklist{list-style:none;padding:0;margin:0}
+.checklist li{padding:11px 0 11px 34px;position:relative;border-bottom:1px solid var(--line)}
+.checklist li:before{content:"○";position:absolute;left:4px;top:9px;font-size:19px;color:var(--gold-dark)}
+.checklist li:last-child{border-bottom:0}
+.foot{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:14px}
+.warn{border:1px solid var(--warn-line);background:var(--warn-bg);border-radius:12px;padding:14px 16px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Patty Maxine · Master Recreation Record · Lock v3.2</p>
+    <h1><span class="script">A</span>vatar &amp; Voice Vault</h1>
+    <p class="lede">Everything needed to recreate MAXINE and her voice in a fresh account — identity, face &amp; hair, makeup, the rotating closet, expressions, voice profiles, scenes, and where every brand asset lives. Copy any block straight into your generation tool.</p>
+    <div class="hero-meta">
+      <span class="pill"><strong>Avatar:</strong> MAXINE · ElevenLabs PMRG workspace · ID 7dlKvf2QFfXGiadmMCMD · Ready / Private</span>
+      <span class="pill"><strong>Voice:</strong> “LaTosha Letchaw - PMRG” · Patty Maxine Realty Group workspace (Starter plan) · MAXINE default voice</span>
+      <span class="pill"><strong>SAUCE:</strong> separate voice · Haven's Workspace (Pay As You Go)</span>
+      <span class="pill"><strong>Format:</strong> 10 sec · Vertical 9:16 · Photorealistic 4K</span>
+    </div>
+    <div class="rule-strip"><b>Finish rule — no exceptions:</b> finished clips ship completely text-free. No burned-in captions, no overlays, no titles, no end cards. Captions are added manually by LaTosha only when she wants them, so every clip can be repurposed.</div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Vault sections">
+  <a href="#identity">Identity Lock</a><a href="#face">Face &amp; Hair</a><a href="#closet">Closet</a><a href="#voice">Expressions &amp; Voice</a><a href="#scenes">Scene Library</a><a href="#assets">Brand Kit &amp; Links</a><a href="#recreate">Recreate Checklist</a>
+</nav>
+
+<!-- IDENTITY -->
+<section id="identity">
+  <div class="sec-head"><h2><span class="script">I</span>dentity Lock v3.2 — Extended</h2><button class="copybtn gold" data-copy="lockFull">Copy full lock</button></div>
+  <p class="sub">The one block that travels with every prompt. What changed in v3.2: earrings, wardrobe, and styling <strong>rotate per prompt</strong> and stay on brand — MAXINE is a real person, not always in a blazer, not always business-professional. What never changes: her face, her hair, no cleavage ever, and youthful, fresh skin.</p>
+  <div class="prompt" id="lockFull">MAXINE — Black woman, 38, warm medium-brown skin, short platinum finger-wave pixie (sculpted S-waves, deep side part, ALWAYS short), soft glam makeup, glossy nude-brown lip. Earrings ROTATE per scene: gold hoops, gold studs, diamond, or pearls. Two thin gold chains stay. Wardrobe ROTATES per prompt, on brand (see Closet): patterned blazers (houndstooth, checkered, paisley, stripes), solid blazers in brand colors only with brand logo shirt, black-and-white text-print pieces, the shop wardrobe, casual and business-casual matched to the scene. The same woman in every scene: Black woman, 35–45, warm brown skin, soft glam makeup — defined brows, long lashes, warm contour, nude glossy lips. Platinum finger-wave pixie cut, S-wave tight to the scalp, deep side part, hair stays SHORT. No cleavage showing ever. Professional but casual — a real person, not always business professional. She looks young and fresh — smooth skin, no wrinkles, no fine lines, no aging. Minimal filters, natural youthful glow. Do not change her face. Photorealistic, cinematic warm light, shallow depth of field. 10 seconds, vertical 9:16. NO readable text anywhere in frame — no words on books, signs, screens, or clothing (blank covers and surfaces; real artwork is composited in post). No logos. No watermark.</div>
+
+  <div class="grid grid2">
+    <div class="card"><span class="tag">Negative prompt — every generation</span>
+      <div class="prompt neg" id="negPrompt">distorted hands, extra fingers, warped face, aging, wrinkles, long hair, changing hairstyle, readable text, letters, logos, watermark, cartoon, low quality</div>
+      <button class="copybtn" data-copy="negPrompt">Copy negative prompt</button></div>
+    <div class="card"><span class="tag olive">Camera &amp; finish spec</span>
+      <div class="prompt" id="camSpec">Camera: photorealistic 4K, same woman in every scene. NO on-screen text of any kind in the generated clip — NO burned-in captions, NO text overlays, NO titles, NO end cards. Completely text-free so the video can be repurposed; captions, if needed, are added manually later outside the video.</div>
+      <button class="copybtn" data-copy="camSpec">Copy camera spec</button></div>
+  </div>
+
+  <div class="card" style="margin-top:14px"><span class="tag">The locks that never rotate</span>
+    <ul class="tight">
+      <li><strong>Face:</strong> never changed, never aged — smooth skin, no wrinkles, no fine lines.</li>
+      <li><strong>Hair:</strong> platinum finger-wave pixie, S-waves tight to scalp, deep side part, always short.</li>
+      <li><strong>Necklines:</strong> no cleavage showing, ever. Professional but casual.</li>
+      <li><strong>Jewelry constant:</strong> two thin gold chains stay in every scene; only the earrings rotate.</li>
+      <li><strong>Text:</strong> no readable text in frame and no on-screen text in the finished clip — artwork is composited in post.</li>
+    </ul></div>
+</section>
+
+<!-- FACE & HAIR -->
+<section id="face">
+  <div class="sec-head"><h2><span class="script">F</span>ace, Hair &amp; Makeup</h2><button class="copybtn gold" data-copy="faceBlock">Copy face block</button></div>
+  <p class="sub">Use this block when a new tool asks you to describe MAXINE from scratch (the fresh-account recreation block).</p>
+  <div class="prompt" id="faceBlock">Describe MAXINE: Black woman, 38, warm medium-brown skin, soft glam makeup — defined brows, long lashes, warm contour, nude glossy lips, glossy nude-brown lip. Platinum finger-wave pixie cut — sculpted S-waves tight to the scalp, deep side part, hair ALWAYS short. Young and fresh: smooth skin, no wrinkles, no fine lines, no aging, minimal filters, natural youthful glow. Do not change her face. Photorealistic, cinematic warm light, shallow depth of field.</div>
+  <div class="grid grid3">
+    <div class="card"><h3>Hair — locked</h3><dl class="spec"><dt>Style</dt><dd>Finger-wave pixie</dd><dt>Color</dt><dd>Platinum</dd><dt>Wave</dt><dd>Sculpted S-waves, tight to scalp</dd><dt>Part</dt><dd>Deep side part</dd><dt>Length</dt><dd>Always short — never long</dd></dl></div>
+    <div class="card"><h3>Makeup — soft glam</h3><ul class="tight"><li>Defined brows</li><li>Long lashes</li><li>Warm contour</li><li>Glossy nude-brown / nude glossy lips</li><li>Natural youthful glow, minimal filters</li></ul></div>
+    <div class="card"><h3>Skin — locked</h3><ul class="tight"><li>Warm medium-brown</li><li>Smooth, young and fresh</li><li>No wrinkles, no fine lines, no aging — reinforced in the negative prompt every time</li></ul></div>
+  </div>
+</section>
+
+<!-- CLOSET -->
+<section id="closet">
+  <div class="sec-head"><h2>The <span class="script">C</span>loset — Outfit Rotations</h2></div>
+  <p class="sub">Pick one outfit line per prompt and drop it into the identity lock. Rotate — never repeat the same look down a series. Outfit inspiration lives in the OOTD saved folders on <strong>@iamlatoshajanae</strong> (personal) and <strong>@pattymaxinerealtygroup</strong> (PMRG).</p>
+  <div class="grid grid2">
+    <div class="card"><span class="tag">Patterned blazers</span><p>Houndstooth · checkered · paisley · stripes — the signature rotation for brokerage, boardroom, and stage scenes.</p><button class="copybtn ghost" data-copytext="patterned blazer (houndstooth, checkered, paisley, or stripes), professional but casual, no cleavage">Copy line</button></div>
+    <div class="card"><span class="tag">Solid blazers — brand colors only</span><p>Solid blazer in a brand color, worn with the brand logo shirt. Brand colors only — no off-palette solids.</p><button class="copybtn ghost" data-copytext="solid blazer in brand colors only, with brand logo shirt, professional but casual, no cleavage">Copy line</button></div>
+    <div class="card"><span class="tag">Text-print pieces</span><p>Black-and-white text-print pieces from the shop wardrobe. Note: the identity lock still bans <em>readable</em> generated text — keep print abstract / out of focus in frame.</p><button class="copybtn ghost" data-copytext="black-and-white text-print piece, print abstract and unreadable in frame, professional but casual, no cleavage">Copy line</button></div>
+    <div class="card"><span class="tag olive">Casual &amp; business-casual</span><p>The “real person” rotation — matched to the scene: home, store, coffee, community, and everyday-life scenes. She is not always business professional.</p><button class="copybtn ghost" data-copytext="casual, real-person outfit matched to the scene, professional but casual, no cleavage">Copy line</button></div>
+  </div>
+  <div class="grid grid2" style="margin-top:14px">
+    <div class="card"><h3>Earrings — rotate per scene</h3><p>Gold hoops · gold studs · diamond · pearls. One pair per scene; rotate across a series.</p><p class="small">Constant in every scene: <strong>two thin gold chains</strong>.</p></div>
+    <div class="card"><h3>Avatar placement rules (stills &amp; site)</h3><ul class="tight"><li>Avatars are cutouts or floating — never in frames.</li><li>Color-match the cutout to the background color.</li><li>Rotate images — never repeat one image down a page.</li><li>Green-jacket avatar is profile-picture only — never on a site page.</li></ul></div>
+  </div>
+</section>
+
+<!-- EXPRESSIONS & VOICE -->
+<section id="voice">
+  <div class="sec-head"><h2><span class="script">E</span>xpressions &amp; Voice</h2></div>
+  <p class="sub">Full locked texts, verbatim from the Video Prompt Library (2026-11-10). For any prompt where MAXINE speaks to camera, append <strong>one</strong> Expression Lock after the Identity Lock. Voice direction lives in the script — pace, pauses, punctuation written into the approved line before generation. One generation per line; the take is the master. <strong>Default pairings: The Deal Maker ↔ Primary Brand Voice · The Big Closer ↔ The Closer Tone · The Strategist ↔ The Consultative Tone.</strong></p>
+
+  <h3 style="margin:18px 0 10px">Expression Locks — Talking Heads</h3>
+  <div class="grid grid3">
+    <div class="card"><span class="tag">Expression Lock · Default</span><h3>The Deal Maker<br><span class="small">Warm &amp; Authoritative</span></h3><p class="small">Default pairing: <strong>Primary Brand Voice</strong></p><div class="prompt" id="exprDeal">THE DEAL MAKER (Warm &amp; Authoritative) — the default · pairs with Primary Brand Voice
+Speaking directly to the camera with a confident, dynamic smile. Steady, engaging eye contact. Subtle, natural head nods to emphasize key points. Lips moving naturally with clear articulation, projecting a professional CEO persona.</div><button class="copybtn" data-copy="exprDeal">Copy full lock</button></div>
+    <div class="card"><span class="tag">Expression Lock</span><h3>The Big Closer<br><span class="small">Excited &amp; Triumphant</span></h3><p class="small">Wins + launches · Default pairing: <strong>The Closer Tone</strong></p><div class="prompt" id="exprCloser">THE BIG CLOSER (Excited &amp; Triumphant) — wins + launches · pairs with The Closer Tone
+Highly animated facial expression. Breaking into a wide, authentic smile. Eyes bright and slightly widened with excitement. Joyful, high-energy lip movements, portraying a celebratory win.</div><button class="copybtn" data-copy="exprCloser">Copy full lock</button></div>
+    <div class="card"><span class="tag">Expression Lock</span><h3>The Strategist<br><span class="small">Consultative &amp; Pensive</span></h3><p class="small">Numbers + consults · Default pairing: <strong>The Consultative Tone</strong></p><div class="prompt" id="exprStrategist">THE STRATEGIST (Consultative &amp; Pensive) — numbers + consults · pairs with The Consultative Tone
+Calm, analytical facial expression. Slight narrowing of the eyes, slow and deliberate blinking. A subtle, reassuring micro-smile while speaking. Serious, focused, but highly approachable.</div><button class="copybtn" data-copy="exprStrategist">Copy full lock</button></div>
+  </div>
+
+  <h3 style="margin:22px 0 10px">Voice Direction Profiles</h3>
+  <div class="grid grid3">
+    <div class="card"><span class="tag olive">Voice Profile · Default</span><h3>Primary Brand Voice</h3><p class="small">Default pairing: <strong>The Deal Maker</strong></p><div class="prompt" id="voicePrimary">PRIMARY BRAND VOICE (default): Confident, polished, and warm. A female executive. The tone is authoritative but inviting, speaking at a deliberate pace with strategic pauses to emphasize high-value concepts.</div><button class="copybtn" data-copy="voicePrimary">Copy full profile</button></div>
+    <div class="card"><span class="tag olive">Voice Profile</span><h3>The Consultative Tone</h3><p class="small">Default pairing: <strong>The Strategist</strong></p><div class="prompt" id="voiceConsultative">THE CONSULTATIVE TONE: Lower pitch, slower cadence, exuding trust, patience, and deep market knowledge. Conversational but highly professional.</div><button class="copybtn" data-copy="voiceConsultative">Copy full profile</button></div>
+    <div class="card"><span class="tag olive">Voice Profile</span><h3>The Closer Tone</h3><p class="small">Default pairing: <strong>The Big Closer</strong></p><div class="prompt" id="voiceCloser">THE CLOSER TONE: Slightly higher pitch, increased pacing, infused with energetic warmth, congratulations, and celebration.</div><button class="copybtn" data-copy="voiceCloser">Copy full profile</button></div>
+  </div>
+
+  <div class="grid grid2" style="margin-top:14px">
+    <div class="card"><h3>Voice clone — of record</h3><dl class="spec">
+      <dt>Name</dt><dd><strong>“LaTosha Letchaw - PMRG”</strong> — use this clone for ALL voice-clone work (not “PATTY MAXINE”)</dd>
+      <dt>Find it</dt><dd>ElevenLabs — <strong>Patty Maxine Realty Group</strong> workspace (Starter plan). All production voice work — TTS and Voice Changer — happens in the PMRG workspace.</dd>
+      <dt>Avatar home</dt><dd>Same PMRG workspace · MAXINE avatar ID <strong>7dlKvf2QFfXGiadmMCMD</strong> · Live, ready, private · “LaTosha Letchaw - PMRG” is MAXINE's default voice</dd>
+      <dt>Built from</dt><dd>10 source images uploaded by LaTosha</dd>
+      <dt>Default voice</dt><dd>LaTosha Letchaw - PMRG</dd>
+      <dt>SAUCE</dt><dd><strong>SAUCE</strong> is a separate voice that lives in <strong>Haven's Workspace</strong> (Pay As You Go). It is not the LaTosha clone — never use SAUCE in place of “LaTosha Letchaw - PMRG.”</dd></dl></div>
+    <div class="card"><h3>Voice production rules</h3><ul class="tight">
+      <li><strong>One generation per approved line, ever.</strong> The audio file is the master; all retiming happens in the local edit at $0.</li>
+      <li>Lines ≤ ~120 characters. No test or speculative generations.</li>
+      <li><strong>Timing is measured, never guessed:</strong> word-level timestamps of the clone VO + the raw clip's speech envelope + a 1fps contact sheet, on every commercial.</li>
+      <li><strong>Sync method = PHRASE-WARP:</strong> measure both mouth and clone phrase windows, slice at silence midpoints, atempo each phrase to fit. Talking clips finish by Voice Changer first, phrase-warp as fallback.</li>
+      <li><strong>Credit guardrail:</strong> no agent browser work in ElevenLabs Image &amp; Video generation areas, ever — voice pages only (TTS / Voice Changer / Voices), one window at a time. LaTosha generates visuals herself.</li></ul></div>
+  </div>
+</section>
+
+<!-- SCENES -->
+<section id="scenes">
+  <div class="sec-head"><h2>Scene <span class="script">L</span>ibrary</h2><span class="kv" id="sceneCount"></span></div>
+  <p class="sub">22 rotating settings — different seating, indoor and outdoor, work and everyday life. Each scene line drops straight into a prompt after the identity lock. Search or filter, then copy.</p>
+  <div class="searchrow"><input id="sceneSearch" type="search" placeholder="Search scenes — try “chair”, “porch”, “classroom”…" aria-label="Search scenes"></div>
+  <div class="chips" id="sceneChips">
+    <button class="chipbtn on" data-filter="all">All</button>
+    <button class="chipbtn" data-filter="work">Work &amp; Office</button>
+    <button class="chipbtn" data-filter="teach">Classroom &amp; Stage</button>
+    <button class="chipbtn" data-filter="home">Home &amp; Everyday</button>
+    <button class="chipbtn" data-filter="out">Outdoor &amp; Community</button>
+  </div>
+  <div class="grid grid2" id="sceneGrid"></div>
+  <p class="small" id="noScenes" style="display:none">No scene matches that search — try a shorter word.</p>
+</section>
+
+<!-- ASSETS -->
+<section id="assets">
+  <div class="sec-head"><h2>Brand Kit &amp; <span class="script">A</span>sset Links</h2></div>
+  <p class="sub">Where everything lives. Drive and platform locations are named exactly as filed — open them from the named folder or workspace.</p>
+  <div class="card" style="padding:6px 18px">
+    <table>
+      <tr><th style="width:34%">Asset</th><th>Where it lives</th></tr>
+      <tr><td><strong>Avatar library — {MASTER} AVATARS</strong></td><td>Google Drive — <a href="https://drive.google.com/drive/folders/1FslUboSioeA1TVrscvy2MC2KvMN_GSyh" target="_blank" rel="noopener"><strong>{MASTER} AVATARS folder</strong></a> — 64 avatar PNGs (Series 1 + 2) plus the database CSVs; also the source uploads inside the ElevenLabs MAXINE avatar (PMRG workspace)</td></tr>
+      <tr><td><strong>MAXINE avatar</strong></td><td>ElevenLabs · Patty Maxine Realty Group workspace · Avatar ID 7dlKvf2QFfXGiadmMCMD · Status: ready, private · Default voice: LaTosha Letchaw - PMRG</td></tr>
+      <tr><td><strong>Voice clone</strong></td><td>ElevenLabs · <strong>Patty Maxine Realty Group</strong> workspace (Starter plan) · Voice name: “LaTosha Letchaw - PMRG” · MAXINE's default voice in the same workspace · All production voice work (TTS, Voice Changer) happens here</td></tr>
+      <tr><td><strong>SAUCE (separate voice)</strong></td><td>ElevenLabs · <strong>Haven's Workspace</strong> (Pay As You Go) · SAUCE only — not the LaTosha clone</td></tr>
+      <tr><td><strong>Outfit inspiration</strong></td><td>Instagram saved OOTD folders — personal <strong>@iamlatoshajanae</strong> and PMRG <strong>@pattymaxinerealtygroup</strong></td></tr>
+      <tr><td><strong>Video Prompt Library</strong></td><td>Sidebar Space “Video Prompt Library” — 35 self-contained prompts (5 per pillar + 5 HINDSIGHT), each with topic · outfit · scene · camera · VO · status, on Lock v3.2</td></tr>
+      <tr><td><strong>Brand assets (Drive)</strong></td><td>Google Drive — {MASTER} AVATARS and the Patty Maxine brand-asset folders, incl. HINDSIGHT covers of record (2026-11-09: front = white-blazer avatar on houndstooth; back = keys avatar + gold BUSINESS column)</td></tr>
+      <tr><td><strong>Finished commercials</strong></td><td>Media library working files in this app — masters H1, 1C, 2A rebuilt text-free 2026-11-11 (raw scene + clone VO only)</td></tr>
+    </table>
+  </div>
+  <div class="grid grid2" style="margin-top:14px">
+    <div class="card"><h3>Brand palette (site &amp; cover locks)</h3><dl class="spec">
+      <dt>Core</dt><dd>Black #161616 · White · Gold #C6A15B</dd>
+      <dt>Light grounds</dt><dd>White or <strong>Oyster #F3F1ED</strong> only — <strong>no oat, ever</strong> (no warm beige / ivory washes like #FAF6F1 on any page, cover, or graphic)</dd>
+      <dt>SHOP kit</dt><dd>Black #161616 · White · Deep olive #242B17 · bold display caps</dd>
+      <dt>PMU covers</dt><dd>All three colorways stand: green · deep plum #492E34 · white/camel — Patty chooses per placement</dd></dl></div>
+    <div class="card"><h3>Type lock</h3><ul class="tight">
+      <li>Headlines: <strong>Prata</strong>, stacked.</li>
+      <li>Script: <strong>Pinyon Script</strong> (Sloop in Canva) — oversized initials + single accent/payoff words only, each in its own font box, tucked close to the Prata letters. Never whole words, never on buttons.</li></ul></div>
+  </div>
+</section>
+
+<!-- RECREATE -->
+<section id="recreate">
+  <div class="sec-head"><h2>Recreate in a <span class="script">F</span>resh Account</h2><button class="copybtn gold" data-copy="recreateBlock">Copy full recreation prompt</button></div>
+  <p class="sub">If MAXINE and the voice ever have to be rebuilt from zero, this is the whole recipe.</p>
+  <div class="prompt" id="recreateBlock">RECREATE MAXINE + VOICE
+1) AVATAR: In ElevenLabs (PMRG workspace), create avatar from the 10 source images in Google Drive folder {MASTER} AVATARS. Describe her with the Face Block: Black woman, 38, warm medium-brown skin, soft glam makeup — defined brows, long lashes, warm contour, glossy nude-brown lip. Platinum finger-wave pixie, sculpted S-waves tight to scalp, deep side part, ALWAYS short. Young and fresh, no wrinkles, no aging. Do not change her face.
+2) VOICE: In the Patty Maxine Realty Group workspace on ElevenLabs (Starter plan), the clone is named "LaTosha Letchaw - PMRG" — use it for ALL voice-clone work, and do all production voice work (TTS, Voice Changer) in that same PMRG workspace. Set it as the avatar's Default Voice. Note: SAUCE is a separate voice in Haven's Workspace (Pay As You Go) — never use SAUCE in place of the LaTosha clone.
+3) EVERY GENERATION: paste Identity Lock v3.2 + one Closet outfit line + one Scene Library line + the Camera Spec, and ALWAYS attach the negative prompt: distorted hands, extra fingers, warped face, aging, wrinkles, long hair, changing hairstyle, readable text, letters, logos, watermark, cartoon, low quality.
+4) FINISH: completely text-free clips — no captions, overlays, titles, or end cards. One voice generation per approved line, ever; retime locally with PHRASE-WARP.</div>
+  <div class="card"><h3>Pre-flight checklist</h3>
+    <ul class="checklist">
+      <li>Identity Lock v3.2 pasted, with ONE outfit line chosen from the Closet (rotated from last time)</li>
+      <li>Earrings chosen for this scene — hoops, studs, diamond, or pearls · two thin gold chains in</li>
+      <li>Scene chosen from the Scene Library — different seating / setting from the last clip</li>
+      <li>Expression lock + voice profile paired (Deal Maker / Big Closer / Strategist)</li>
+      <li>Negative prompt attached</li>
+      <li>Camera spec attached — 10 sec, vertical 9:16, photorealistic 4K, no on-screen text</li>
+      <li>Voice line approved and ≤ ~120 characters — one generation only</li>
+      <li>Finished clip checked: zero text anywhere — no captions, no end card</li>
+    </ul></div>
+</section>
+
+<p class="foot">Avatar &amp; Voice Vault · Lock v3.2 (extended identity lock, rotating wardrobe &amp; earrings, text-free finish) · Companion: Video Prompt Library Space (35 prompts). This page is a reference record — it generates nothing and stores nothing.</p>
+</div>
+<div class="toast" id="toast">Copied ✓</div>
+
+<script>
+var SCENES=[
+["Brokerage office — desk","work","Seated at her brokerage office desk, laptop and blank papers, warm window light, seated upright facing camera."],
+["Boardroom — head of table","work","Seated at the head of a long boardroom table, chairs lined both sides, confident teaching posture."],
+["Office — armchair corner","work","Seated in a leather armchair in an office corner, side table, lamp glow, conversational angle."],
+["Standing listing walk-through","work","Standing in a bright empty home interior mid walk-through, gesturing to the space, no text on walls."],
+["Front porch — steps","out","Seated on front-porch steps of a suburban home, golden hour, neighborhood soft behind her."],
+["Classroom — front of room","teach","Standing at the front of a classroom, blank whiteboard behind her, rows of empty desks."],
+["Classroom — student desk","teach","Seated at a student desk in a classroom, notebook blank, relatability angle, eye-level camera."],
+["Stage — stool","teach","Seated on a tall stool on a small stage, warm spot light, audience out of frame."],
+["Podcast studio — mic","teach","Seated at a podcast desk with a blank mic, headphones around neck, cozy studio light."],
+["Bookstore — reading chair","home","Seated in a bookstore reading chair, shelves of blank-spined books behind her."],
+["Coffee shop — window table","home","Seated at a small coffee-shop window table, blank cup, street soft through glass."],
+["Grocery store — aisle","home","Standing in a grocery aisle with a cart, everyday errand scene, bright store light, no readable labels in focus."],
+["Kitchen island — home","home","Seated on a stool at a kitchen island at home, morning light, real-person casual scene."],
+["Living room — sofa","home","Seated on a sofa at home, cushions, warm lamp light, relaxed casual posture."],
+["Dining table — family style","home","Seated at a dining table set for a gathering, warm home light, community feel."],
+["Park bench","out","Seated on a park bench, trees and path soft behind her, natural daylight."],
+["Church fellowship hall — folding table","out","Seated at a folding table in a fellowship hall, community gathering energy, chairs stacked softly behind."],
+["Outdoor patio — café chair","out","Seated in a café chair on an outdoor patio, string lights above, evening warmth."],
+["Car — driver's seat (parked)","out","Seated in the driver's seat of a parked car, talking-to-camera car-chat framing, daylight."],
+["Library — study table","teach","Seated at a library study table, blank books stacked, quiet warm light."],
+["Coworking — standing huddle","work","Standing in a coworking lounge, sofas and blank boards behind, casual team energy."],
+["Hotel lobby — wingback chair","out","Seated in a wingback chair in a hotel lobby, travel-day scene, elegant warm light."]
+];
+var grid=document.getElementById('sceneGrid');
+function sceneCard(s,i){
+  var d=document.createElement('div'); d.className='card scene show'; d.setAttribute('data-cat',s[1]); d.setAttribute('data-text',(s[0]+' '+s[2]).toLowerCase());
+  d.innerHTML='<span class="tag">'+({work:'Work & Office',teach:'Classroom & Stage',home:'Home & Everyday',out:'Outdoor & Community'})[s[1]]+'</span><h3>'+(i+1)+'. '+s[0]+'</h3><p>'+s[2]+'</p>';
+  var b=document.createElement('button'); b.className='copybtn ghost'; b.textContent='Copy scene line';
+  b.setAttribute('data-copytext','Scene: '+s[2]+' Same woman in every scene, photorealistic 4K, 10 seconds, vertical 9:16, no readable text in frame.');
+  d.appendChild(b); return d;
+}
+SCENES.forEach(function(s,i){grid.appendChild(sceneCard(s,i));});
+document.getElementById('sceneCount').textContent=SCENES.length+' scenes';
+var curFilter='all';
+function applyFilter(){
+  var q=document.getElementById('sceneSearch').value.toLowerCase().trim(); var n=0;
+  document.querySelectorAll('.scene').forEach(function(el){
+    var ok=(curFilter==='all'||el.getAttribute('data-cat')===curFilter)&&(!q||el.getAttribute('data-text').indexOf(q)>-1);
+    el.classList.toggle('show',ok); if(ok)n++;
+  });
+  document.getElementById('noScenes').style.display=n?'none':'block';
+  document.getElementById('sceneCount').textContent=n+' of '+SCENES.length+' scenes';
+}
+document.getElementById('sceneSearch').addEventListener('input',applyFilter);
+document.querySelectorAll('#sceneChips .chipbtn').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#sceneChips .chipbtn').forEach(function(x){x.classList.remove('on')});
+  b.classList.add('on'); curFilter=b.getAttribute('data-filter'); applyFilter();
+});});
+function toast(){var t=document.getElementById('toast');t.classList.add('show');setTimeout(function(){t.classList.remove('show')},1600);}
+function copyText(txt){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(toast,function(){fallback()});}
+  else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast();}catch(e){}document.body.removeChild(ta);}
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-copy],[data-copytext]'); if(!b)return;
+  if(b.hasAttribute('data-copy')){var el=document.getElementById(b.getAttribute('data-copy')); if(el)copyText(el.textContent.trim());}
+  else copyText(b.getAttribute('data-copytext'));
+});
+</script>
+</body>
+</html>

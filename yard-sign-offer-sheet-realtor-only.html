@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Yard Sign Offer Sheet — REALTOR ONLY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Pinyon+Script&family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#C6A15B;
+    --gold-dark:#9A7C3F;
+    --bg:#FFFFFF;
+    --surface:#F3F1ED;
+    --surface-2:#FFFFFF;
+    --ink:#161616;
+    --ink-soft:#3A3A3A;
+    --muted:#6B675F;
+    --line:#DDD8CE;
+    --black:#111111;
+    --white:#FFFFFF;
+    --draft-bg:#111111;
+    --draft-ink:#FFFFFF;
+    --shadow:0 10px 30px rgba(22,22,22,.08);
+  }
+  
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans",system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  /* DRAFT banner */
+  .draft-bar{background:var(--draft-bg);color:var(--draft-ink);border-bottom:3px solid var(--gold);text-align:center;padding:12px 16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;line-height:1.5}
+  .draft-bar span{color:var(--gold)}
+  /* Hero */
+  .hero{padding:44px 0 8px;text-align:center}
+  .brand-line{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .brand-line b{color:var(--ink)}
+  .audience{display:inline-block;margin-top:16px;border:1.5px solid var(--gold);color:var(--ink);background:var(--surface);padding:8px 16px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;border-radius:999px}
+  .headline{margin:26px auto 0;max-width:760px}
+  .headline-row{display:flex;justify-content:center;align-items:flex-end;line-height:.95}
+  .script-init{font-family:"Pinyon Script",cursive;font-weight:400;color:var(--gold-dark);font-size:clamp(84px,16vw,138px);line-height:.7;display:inline-block;transform:translateX(10px) translateY(6px);margin-right:-14px;position:relative;z-index:2;pointer-events:none}
+  
+  .headline-rest{font-family:"Prata",serif;font-size:clamp(44px,9vw,76px);letter-spacing:.02em;text-transform:uppercase;line-height:.95}
+  .headline-line2{font-family:"Prata",serif;font-size:clamp(30px,6vw,52px);line-height:1.05;margin-top:6px}
+  .headline-line2 em{font-family:"Pinyon Script",cursive;font-style:normal;font-weight:400;color:var(--gold-dark);font-size:1.35em;line-height:.8;display:inline-block;transform:translateY(4px)}
+  
+  .hero-sub{max-width:640px;margin:20px auto 0;color:var(--ink-soft);font-size:17px}
+  .hero-sub strong{color:var(--ink)}
+  .hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+  .hero-meta span{border:1px solid var(--line);background:var(--surface-2);padding:8px 14px;font-size:13px;font-weight:600;border-radius:999px}
+  /* Sign mock */
+  .sign-stage{margin:38px auto 0;max-width:680px;padding:0 4px}
+  .sign{border:2px solid var(--gold);background:#111111;color:#fff;box-shadow:var(--shadow);padding:22px 22px 0;text-align:center}
+  .sign-top{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .sign-forsale{font-family:"Prata",serif;font-size:clamp(34px,7vw,52px);letter-spacing:.06em;line-height:1;margin:8px 0 2px}
+  .sign-name{font-size:15px;font-weight:700;margin-top:10px}
+  .sign-broker{font-size:13px;color:#D8D2C6}
+  .sign-contact{font-size:13px;color:#D8D2C6;margin-top:2px}
+  .sign-rider{display:inline-block;margin:14px 0 16px;background:var(--gold);color:#111111;font-weight:700;letter-spacing:.14em;font-size:12px;padding:7px 18px;text-transform:uppercase}
+  .sign-footer{border-top:1px solid var(--gold);margin:0 -22px;padding:10px 14px;font-size:10.5px;line-height:1.5;color:#CFC9BB;background:#181818}
+  .sign-footer b{color:#fff;letter-spacing:.06em}
+  .sign-posts{display:flex;justify-content:space-between;padding:0 60px}
+  .sign-posts i{display:block;width:10px;height:34px;background:var(--gold)}
+  .sign-caption{text-align:center;font-size:13px;color:var(--muted);margin-top:6px}
+  /* Sections */
+  section{padding:44px 0 4px}
+  .sec-head{text-align:center;max-width:680px;margin:0 auto 26px}
+  .sec-num{font-size:12px;letter-spacing:.22em;color:var(--gold-dark);font-weight:700;text-transform:uppercase}
+  
+  h2{font-family:"Prata",serif;font-weight:400;font-size:clamp(28px,5vw,38px);line-height:1.15;margin:8px 0 10px}
+  .sec-head p{color:var(--ink-soft);margin:0}
+  .gold-rule{width:64px;height:2px;background:var(--gold);margin:16px auto 0;border:0}
+  /* Options */
+  .options{display:grid;grid-template-columns:1fr;gap:18px}
+  @media(min-width:820px){.options{grid-template-columns:repeat(3,1fr)}}
+  .card{border:1.5px solid var(--gold);background:var(--surface-2);padding:26px 22px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+  .card .opt{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .card h3{font-family:"Prata",serif;font-weight:400;font-size:24px;line-height:1.2;margin:8px 0 6px}
+  .price{display:inline-block;align-self:flex-start;border:1px solid var(--gold);background:var(--surface);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;margin:6px 0 14px}
+  .card p{margin:0 0 12px;color:var(--ink-soft);font-size:15px}
+  .card ul{margin:0;padding:0;list-style:none}
+  .card li{position:relative;padding:6px 0 6px 22px;font-size:14.5px;border-top:1px solid var(--line)}
+  .card li::before{content:"";position:absolute;left:2px;top:14px;width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+  .card .best{margin-top:auto;padding-top:16px;font-size:13.5px;color:var(--muted)}
+  .card .best b{color:var(--ink)}
+  .card.featured{background:#111111;color:#F3F1ED;border-color:var(--gold)}
+  .card.featured p{color:#D8D2C6}
+  .card.featured li{border-top-color:#3A362E;color:#F3F1ED}
+  .card.featured .best{color:#B9B2A4}
+  .card.featured .best b{color:#fff}
+  .card.featured .price{background:#1C1C1A;color:#F3F1ED}
+  .card.featured .opt{color:var(--gold)}
+  .note-line{text-align:center;color:var(--muted);font-size:14px;margin-top:18px}
+  /* Riders */
+  .riders{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:760px;margin:0 auto}
+  .rider{border:1.5px solid var(--ink);padding:12px 18px;font-weight:700;letter-spacing:.1em;font-size:14px;text-transform:uppercase;background:var(--surface-2);min-height:44px;display:flex;align-items:center}
+  .rider.gold{border-color:var(--gold);background:#111111;color:#fff}
+  .riders-note{text-align:center;max-width:620px;margin:18px auto 0;color:var(--ink-soft);font-size:15px}
+  /* Supply list */
+  .supply{border:1.5px solid var(--gold);background:var(--surface);padding:8px 22px}
+  .supply ul{list-style:none;margin:0;padding:0}
+  .supply li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+  .supply li:last-child{border-bottom:0}
+  .supply .n{flex:0 0 30px;width:30px;height:30px;border:1.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:var(--surface-2)}
+  .supply b{display:block;font-size:15.5px}
+  .supply span{color:var(--ink-soft);font-size:14.5px}
+  .supply .req{color:var(--gold-dark);font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+  
+  /* TREC */
+  .trec{border:2px solid var(--gold);background:#111111;color:#F3F1ED;padding:30px 26px;text-align:center}
+  .trec .lock{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .trec h2{color:#fff}
+  .trec p{max-width:640px;margin:0 auto 12px;color:#D8D2C6;font-size:15.5px}
+  .trec p b{color:#fff}
+  .trec-grid{display:grid;grid-template-columns:1fr;gap:12px;max-width:760px;margin:20px auto 4px;text-align:left}
+  @media(min-width:720px){.trec-grid{grid-template-columns:repeat(3,1fr)}}
+  .trec-grid div{border:1px solid #4A4436;padding:14px 16px;font-size:14px}
+  .trec-grid b{display:block;color:var(--gold);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+  /* Steps */
+  .steps{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{border:1px solid var(--line);border-top:3px solid var(--gold);background:var(--surface-2);padding:20px}
+  .step .s{font-family:"Prata",serif;font-size:30px;color:var(--gold-dark)}
+  
+  .step h3{margin:4px 0 6px;font-size:17px}
+  .step p{margin:0;color:var(--ink-soft);font-size:14.5px}
+  /* Library */
+  .library{border:1px solid var(--line);background:var(--surface);padding:24px;text-align:center}
+  .library p{max-width:600px;margin:0 auto 16px;color:var(--ink-soft);font-size:15px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;font-family:"Noto Sans",sans-serif;font-size:15px;font-weight:700;text-decoration:none;border:1.5px solid var(--gold);cursor:pointer;border-radius:0}
+  .btn-gold{background:#C6A15B;color:#111111}
+  .btn-black{background:#111111;color:#FFFFFF}
+  .btn-white{background:#FFFFFF;color:#111111}
+  /* CTA */
+  .cta{border:2px solid var(--gold);background:var(--surface);padding:34px 26px;text-align:center;margin:44px 0 0}
+  .cta h2{margin-top:0}
+  .cta p{max-width:580px;margin:0 auto 20px;color:var(--ink-soft)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .copy-msg{font-size:13px;color:var(--muted);margin-top:14px;min-height:20px}
+  footer{padding:36px 0 44px;text-align:center;color:var(--muted);font-size:13px}
+  footer .fl{width:64px;height:2px;background:var(--gold);margin:0 auto 18px;border:0}
+  footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="brand-line">PM Productions &nbsp;·&nbsp; A <b>Patty Maxine</b> Offer</div>
+    <div><span class="audience">Licensed Realtors&reg; Only</span></div>
+
+    <div class="headline" aria-label="Yard Signs That Stop the Drive-By">
+      <div class="headline-row" aria-hidden="true">
+        <span class="script-init">Y</span><span class="headline-rest">ard Signs</span>
+      </div>
+      <div class="headline-line2" aria-hidden="true">That Stop the <em>Drive-By</em></div>
+    </div>
+
+    <p class="hero-sub">Custom yard signs and riders, designed for working agents — <strong>your name, your brokerage, your brand</strong> — built print-ready, printed and shipped, or handed to you as an editable Canva template you own.</p>
+
+    <div class="hero-meta">
+      <span>3 ways to buy</span>
+      <span>Price on inquiry</span>
+      <span>TREC footer locked in every design</span>
+    </div>
+
+    <div class="sign-stage" aria-label="Example yard sign layout">
+      <div class="sign">
+        <div class="sign-top">For Sale</div>
+        <div class="sign-forsale" style="font-size:clamp(20px,4vw,28px);letter-spacing:.02em">Your Name Here</div>
+        <div class="sign-name">Agent Name, REALTOR&reg;</div>
+        <div class="sign-broker">Brokerage Name — Exactly as Licensed</div>
+        <div class="sign-contact">(000) 000-0000 &nbsp;·&nbsp; yourwebsite.com</div>
+        <div><span class="sign-rider">Rider — Sold / Open House / QR</span></div>
+        <div class="sign-footer"><b>TREC FOOTER — LOCKED:</b> Broker name &nbsp;·&nbsp; Information About Brokerage Services (IABS) &nbsp;·&nbsp; License information. This space is built into every template and is never removed or covered.</div>
+      </div>
+      <div class="sign-posts" aria-hidden="true"><i></i><i></i></div>
+      <p class="sign-caption">Layout preview only — your licensed name, brokerage, and contact details are set at intake.</p>
+    </div>
+  </header>
+
+  <!-- THREE WAYS -->
+  <section id="options">
+    <div class="sec-head">
+      <div class="sec-num">Section 01</div>
+      <h2>Three Ways to Buy</h2>
+      <p>Same design standard, three levels of done-for-you. Pick the one that fits how you work.</p>
+      <hr class="gold-rule">
+    </div>
+
+    <div class="options">
+      <article class="card">
+        <div class="opt">Option A</div>
+        <h3>Design-Only<br>Print-Ready File</h3>
+        <span class="price">Price on inquiry</span>
+        <p>We design it, you print it. You receive a finished, press-ready file sized to your sign and ready to send to any printer.</p>
+        <ul>
+          <li>Custom design with your name, brokerage &amp; contact info</li>
+          <li>Print-ready file, sized to your sign specs</li>
+          <li>TREC footer built in and locked</li>
+          <li>One proof round before final file</li>
+        </ul>
+        <p class="best"><b>Best for:</b> Agents with a printer they already use and trust.</p>
+      </article>
+
+      <article class="card featured">
+        <div class="opt">Option B</div>
+        <h3>Design + Print<br>+ Ship</h3>
+        <span class="price">Price on inquiry</span>
+        <p>The full done-for-you route. We design it, print it, and ship the finished sign straight to your door.</p>
+        <ul>
+          <li>Everything in Design-Only</li>
+          <li>Professionally printed sign, ready to stake</li>
+          <li>Shipped to the address you give at intake</li>
+          <li>Nothing prints until you approve the proof</li>
+        </ul>
+        <p class="best"><b>Best for:</b> Agents who want it handled, start to finish.</p>
+      </article>
+
+      <article class="card">
+        <div class="opt">Option C</div>
+        <h3>Editable Canva<br>Template Pack</h3>
+        <span class="price">Price on inquiry</span>
+        <p>The design as a Canva template you can edit yourself — swap the photo, price, or rider text for every new listing.</p>
+        <ul>
+          <li>Editable Canva template, ready to duplicate</li>
+          <li>Your name &amp; brokerage set as the starting point</li>
+          <li>Rider layouts included in the pack</li>
+          <li>TREC footer locked — it cannot be deleted</li>
+        </ul>
+        <p class="best"><b>Best for:</b> Agents who list often and want control.</p>
+      </article>
+    </div>
+
+    <p class="note-line">Pricing is quoted per order at intake — sign size, quantity, and riders change the quote. No prices are published on this sheet.</p>
+  </section>
+
+  <!-- RIDERS -->
+  <section id="riders">
+    <div class="sec-head">
+      <div class="sec-num">Section 02</div>
+      <h2>Riders &amp; Add-Ons</h2>
+      <p>Add riders to any option. Mix and match per listing — order them with the sign or add them later.</p>
+      <hr class="gold-rule">
+    </div>
+    <div class="riders">
+      <span class="rider gold">Sold</span>
+      <span class="rider">Under Contract</span>
+      <span class="rider">Open House</span>
+      <span class="rider">Coming Soon</span>
+      <span class="rider">Price Rider</span>
+      <span class="rider gold">QR Rider</span>
+    </div>
+    <p class="riders-note">The <strong>QR rider</strong> points drivers straight to your listing page, tour video, or contact card — you supply the destination link at intake. Price riders are built to swap as the list price moves.</p>
+  </section>
+
+  <!-- WHAT YOU SUPPLY -->
+  <section id="supply">
+    <div class="sec-head">
+      <div class="sec-num">Section 03</div>
+      <h2>What You Supply</h2>
+      <p>Send these with your order intake. The design cannot start until the licensed details are in — they are printed exactly as you provide them.</p>
+      <hr class="gold-rule">
+    </div>
+
+    <div class="supply">
+      <ul>
+        <li><span class="n">1</span><div><b>Legal name, as licensed <span class="req">Required</span></b><span>Spelled exactly as it appears on your TREC license.</span></div></li>
+        <li><span class="n">2</span><div><b>Brokerage name, exactly as licensed <span class="req">Required</span></b><span>The full brokerage name as licensed — no shortenings or nicknames.</span></div></li>
+        <li><span class="n">3</span><div><b>Phone number <span class="req">Required</span></b><span>The number you want printed on the sign.</span></div></li>
+        <li><span class="n">4</span><div><b>Email and / or website <span class="req">Required</span></b><span>Whichever you want drivers to use to reach you.</span></div></li>
+        <li><span class="n">5</span><div><b>Logo file, if you have one</b><span>PNG or vector preferred. No logo? The design is built type-only.</span></div></li>
+        <li><span class="n">6</span><div><b>Headshot, if you want one on the sign</b><span>High-resolution photo. Optional — many agents run name-only.</span></div></li>
+        <li><span class="n">7</span><div><b>Property photo, if the sign is property-specific</b><span>For listing-specific signs and Coming Soon pieces.</span></div></li>
+        <li><span class="n">8</span><div><b>Sign size <span class="req">Required</span></b><span>Your panel size and frame style, or ask at intake and we will confirm standard sizing.</span></div></li>
+        <li><span class="n">9</span><div><b>Rider text</b><span>Which riders you want — SOLD, UNDER CONTRACT, OPEN HOUSE, COMING SOON, price, or QR — and the exact wording.</span></div></li>
+        <li><span class="n">10</span><div><b>QR destination, if ordering a QR rider</b><span>The exact link the code should open — listing page, video, or contact card.</span></div></li>
+        <li><span class="n">11</span><div><b>Shipping address <span class="req">Print + Ship only</span></b><span>Required for Option B — where the finished signs should be delivered.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TREC -->
+  <section id="trec">
+    <div class="trec">
+      <div class="lock">The TREC Footer Rule — Non-Negotiable</div>
+      <h2>Locked Into Every Template</h2>
+      <p>Every yard sign and rider template carries a <b>locked footer</b> with space for the <b>broker name</b>, the <b>Information About Brokerage Services (IABS)</b>, and <b>license information</b>.</p>
+      <p>That footer space is part of the design file itself. It is <b>never removed, never covered, and never shrunk</b> — not in the print-ready file, not in the printed sign, and not in the editable Canva template, where the footer layer stays locked.</p>
+      <div class="trec-grid">
+        <div><b>Broker Name</b>Printed in the footer, exactly as licensed.</div>
+        <div><b>IABS Space</b>Reserved space for the Information About Brokerage Services notice.</div>
+        <div><b>License Info</b>Reserved space for license information on every piece.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="process">
+    <div class="sec-head">
+      <div class="sec-num">Section 04</div>
+      <h2>How an Order Runs</h2>
+      <p>Three steps. Nothing is printed or shipped without a proof approval first.</p>
+      <hr class="gold-rule">
+    </div>
+    <div class="steps">
+      <div class="step"><div class="s">1</div><h3>Intake</h3><p>You send everything in the &ldquo;What You Supply&rdquo; list and pick your option. Your price quote comes back from the intake — size, quantity, and riders set the number.</p></div>
+      <div class="step"><div class="s">2</div><h3>Proof</h3><p>You receive a proof of the finished design — name, brokerage, contact details, riders, and the locked TREC footer — and approve it or send corrections.</p></div>
+      <div class="step"><div class="s">3</div><h3>Deliver</h3><p>On approval: the print-ready file is sent (Option A), the sign is printed and shipped (Option B), or your Canva template pack is released (Option C).</p></div>
+    </div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section id="library">
+    <div class="library">
+      <div class="sec-num">Behind the Offer</div>
+      <h2 style="font-size:26px">The Template Library Is Live</h2>
+      <p>The Canva template database is built — a master folder with 12 subfolders. <strong>01 · Yard Signs &amp; Riders</strong> is already seeded with the existing YARD SIGNS design, so the template pack (Option C) ships from a working library, not a promise.</p>
+      <a class="btn btn-black" href="https://www.canva.com/folder/FAHaomtmm90" target="_blank" rel="noopener">Open the Canva Master Folder</a>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta">
+    <div class="sec-num">Order Intake</div>
+    <h2>Request the<br>Order Intake</h2>
+    <p>Ready when you are. Copy the intake checklist, send your licensed details, and your quote comes back from intake — size, quantity, and riders set the number. Nothing prints until you approve the proof.</p>
+    <div class="cta-row">
+      <button class="btn btn-gold" type="button" id="copyBtn">Copy the Intake Checklist</button>
+      <a class="btn btn-white" href="#supply">Review What Agents Supply</a>
+    </div>
+    <div class="copy-msg" id="copyMsg" role="status" aria-live="polite"></div>
+  </div>
+
+  <footer>
+    <hr class="fl">
+    <p><b>PM Productions</b> · A Patty Maxine offer · Yard Signs &amp; Riders for licensed REALTORS&reg; only<br>
+    Price on inquiry on all options</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var btn = document.getElementById('copyBtn');
+  var msg = document.getElementById('copyMsg');
+  var text = [
+    'YARD SIGN ORDER INTAKE — WHAT TO SEND',
+    '1. Legal name, as licensed (required)',
+    '2. Brokerage name, exactly as licensed (required)',
+    '3. Phone number to print (required)',
+    '4. Email and/or website (required)',
+    '5. Logo file, if any',
+    '6. Headshot, if wanted on the sign',
+    '7. Property photo, if property-specific',
+    '8. Sign size (required)',
+    '9. Rider text — SOLD / UNDER CONTRACT / OPEN HOUSE / COMING SOON / price / QR',
+    '10. QR destination link, if ordering a QR rider',
+    '11. Shipping address (Option B — Design + Print + Ship only)',
+    'Option: A) Design-Only Print-Ready File  B) Design + Print + Ship  C) Editable Canva Template Pack — price on inquiry.'
+  ].join('\n');
+  btn.addEventListener('click', function(){
+    function done(){ msg.textContent = 'Intake checklist copied — paste it anywhere to start an order.'; }
+    function fail(){ msg.textContent = 'Copy did not work in this view — the full checklist is in Section 03 above.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fail);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){ fail(); }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>

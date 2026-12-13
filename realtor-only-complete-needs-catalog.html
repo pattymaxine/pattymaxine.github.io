@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light"/>
+<link rel="icon" href="data:,"/>
+<title>Realtor Only — Complete Needs Catalog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F3EC;--bg2:#FFFFFF;--ink:#161616;--muted:#5C5A54;--line:#E6DDCE;--olive:#242B17;--olive2:#3A4423;--gold:#B9975B;--gold2:#F0E6D2;--plum:#492E34;--card:#FFFFFF;--chip:#EFE9DC;--accent:#242B17}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.55}
+a{color:inherit}button,input,select{min-height:44px;font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 64px}
+.hero{padding:36px 0 8px}
+.eyebrow{letter-spacing:.18em;font-size:11px;font-weight:900;text-transform:uppercase;color:var(--gold)}
+h1,h2{font-family:"Playfair Display",Georgia,serif;line-height:.95;margin:0}
+h1{font-size:clamp(44px,9vw,84px);letter-spacing:-.02em}
+h1 em{color:var(--gold);font-style:italic}
+.lede{font-size:18px;color:var(--muted);max-width:720px;margin:18px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0}
+.stat{background:var(--olive);color:#fff;border-radius:18px;padding:18px}
+
+.stat b{font-size:32px;display:block;line-height:1}.stat span{font-size:13px;opacity:.85}
+.personas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 28px}
+.persona{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.persona h3{margin:0 0 6px;font-size:16px}.persona p{margin:0;color:var(--muted);font-size:14px}
+.persona .tag{display:inline-block;background:var(--gold2);padding:4px 8px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.spotlight{background:var(--ink);color:var(--bg);border-radius:24px;padding:26px;margin:10px 0 28px;overflow:hidden}
+
+.spotlight h2{font-size:36px}.spotlight p{opacity:.85;max-width:680px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.step{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:16px}
+
+.step b{font-size:22px;color:var(--gold)}.step h4{margin:6px 0}.step p{font-size:13.5px;margin:0}
+.controls{position:sticky;top:0;z-index:10;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.search{width:100%;padding:12px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:700;font-size:13.5px}
+.pill.active{background:var(--olive);color:#fff;border-color:var(--olive)}
+
+.meta{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px;gap:12px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column}
+.card h3{margin:8px 0 6px;font-size:17px;line-height:1.2}.card p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:5px 7px;border-radius:999px;background:var(--chip)}
+.badge.type{background:var(--gold);color:#fff}.badge.owner{background:var(--olive);color:#fff}
+.cardfoot{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.section{margin-top:48px}.section h2{font-size:36px;margin-bottom:8px}.section>p{color:var(--muted);max-width:720px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.panel h3{margin-top:0}.panel ul{margin:8px 0 0;padding-left:18px}.panel li{margin:6px 0;color:var(--muted);font-size:14.5px}.panel li b{color:var(--ink)}
+.folder{background:#161616;color:#F7F3EC;border-radius:18px;padding:22px;font-family:ui-monospace,monospace;font-size:13.5px;line-height:1.9;overflow:hidden;white-space:normal;word-break:break-word}
+.folder span{color:#D8C69A}
+.table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.table th,.table td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+.table th{background:var(--chip)}
+.check{list-style:none;padding:0;margin:0}.check li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:8px 0;display:flex;gap:12px}.num{width:32px;height:32px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-weight:900;flex-shrink:0}
+.cta{background:var(--plum);color:#fff;border-radius:22px;padding:26px;margin-top:36px}.cta h2{color:#fff}
+@media(max-width:860px){.stats,.personas,.steps{grid-template-columns:1fr 1fr}.grid,.two{grid-template-columns:1fr}}
+@media(max-width:520px){.stats,.personas,.steps{grid-template-columns:1fr}.table thead{display:none}.table td{display:block;border:0;padding:8px 14px}.table tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow">Patty Maxine • REALTOR ONLY Desk • Realtors-Exclusive — M&amp;M serves all industries, this desk serves realtors only</div>
+<h1>Everything a<br><em>Realtor</em> needs.<br>Mapped. Owned.<br>Ready to sell.</h1>
+<p class="lede">One complete catalog for four kinds of agents — the new modern agent, the legacy agent, the luxury agent, and the investor-agent. Every need is turned into a <b>Service</b> for Mission &amp; Marketplace, a <b>Tool</b> (AI or physical), or a <b>Template</b> — and assigned to the agent who delivers it.</p>
+<div class="stats"><div class="stat"><b id="countTotal">84</b><span>needs mapped in this catalog</span></div><div class="stat"><b>4</b><span>agent personas served</span></div><div class="stat"><b>6</b><span>owner agents / desks</span></div><div class="stat"><b>3</b><span>ways to buy: Service · Tool · Template</span></div></div>
+<div class="personas">
+<article class="persona"><span class="tag">✦ New Modern</span><h3>0–3 years • Digital-first</h3><p>Needs a brand, content system, CRM and confidence — fast, affordable, done-for-you where possible. Lives on phone + social.</p></article>
+<article class="persona"><span class="tag">◆ Legacy</span><h3>10+ years • Relationship-rich</h3><p>Has the sphere and the stories, needs modern systems without losing the personal touch. Referrals, past-client revival, succession.</p></article>
+<article class="persona"><span class="tag">● Luxury</span><h3>$750K+ • Presentation is product</h3><p>Needs cinematic media, white-glove print, private events and concierge-level client care. Everything must feel bespoke.</p></article>
+<article class="persona"><span class="tag">▲ Investor-Agent</span><h3>Deals + Doors</h3><p>Needs deal math, off-market flow, contractor &amp; capital connections, and portfolio tools — not just listing tools.</p></article>
+</div>
+</header>
+
+<section class="spotlight" id="yardsigns">
+<div class="eyebrow" style="color:var(--gold)">Worked example — start here</div>
+<h2>Yard Signs, Solved End-to-End</h2>
+<p>Your example, built out as the model for every item in this catalog. A realtor doesn’t just need “a sign” — she needs design, options, print, delivery, and a reusable template.</p>
+<div class="steps">
+<div class="step"><b>01</b><h4>Design — PM PRODUCTIONS</h4><p>Custom yard sign, rider, open-house &amp; directional designs in Canva. Brand-matched, photo + QR versions.</p></div>
+<div class="step"><b>02</b><h4>Template Database</h4><p>Searchable Canva folder library (see folder map below). Pick a template, swap name / photo / brokerage.</p></div>
+<div class="step"><b>03</b><h4>Print OR File</h4><p>Two offers in Mission &amp; Marketplace: <b>Print + Ship</b> (coroplast, H-stakes, riders) or <b>Print-Ready File</b> (PDF + PNG).</p></div>
+<div class="step"><b>04</b><h4>Reorder in 1 Tap</h4><p>Saved design + specs in the agent’s profile. Reorder for the next listing without starting over.</p></div>
+</div>
+<p style="margin-top:16px;font-size:14px"><b>Founding offer — 3 ways to buy:</b> Design-Only File · Design + Print + Ship · Editable Template Pack. <b>TREC footer locked</b> on every design. Price-on-inquiry until pricing is ruled — no invented prices.</p>
+</section>
+
+<div class="controls">
+<input class="search" id="search" type="search" placeholder="Search needs — try “CRM”, “luxury video”, “sign”, “investor math”…">
+<div class="pills" id="personaPills">
+<button class="pill active" data-persona="all">All agents</button><button class="pill" data-persona="new">New Modern</button><button class="pill" data-persona="legacy">Legacy</button><button class="pill" data-persona="luxury">Luxury</button><button class="pill" data-persona="investor">Investor-Agent</button>
+</div>
+<div class="pills" id="typePills">
+<button class="pill active" data-type="all">All types</button><button class="pill" data-type="Service">Services</button><button class="pill" data-type="AI Tool">AI Tools</button><button class="pill" data-type="Physical">Physical Products</button><button class="pill" data-type="Template">Templates</button>
+</div>
+<div class="pills" id="ownerPills">
+<button class="pill active" data-owner="all">All owners</button><button class="pill" data-owner="PM PRODUCTIONS">PM PRODUCTIONS</button><button class="pill" data-owner="Mission & Marketplace">Mission &amp; Marketplace</button><button class="pill" data-owner="PM University">PM University</button><button class="pill" data-owner="AI & Tech Desk">AI &amp; Tech Desk</button><button class="pill" data-owner="Investor Desk">Investor Desk</button><button class="pill" data-owner="P.L.A.C.E. Ops">P.L.A.C.E. Ops</button>
+</div>
+</div>
+
+<div class="meta"><strong id="resultLabel">Showing all needs</strong><span style="color:var(--muted);font-size:13.5px">Tap a card’s owner to see who fulfills it in Mission &amp; Marketplace.</span></div>
+<div class="grid" id="grid"></div>
+<p id="empty" style="display:none;text-align:center;padding:32px;color:var(--muted)">No needs match that filter — try clearing the search.</p>
+
+<section class="section">
+<h2>How this lands in Mission &amp; Marketplace</h2>
+<p>Every catalog item is mapped here as a listing ready to add to the app — Services in the Services section, Tools (AI + Physical) in the Tools section. The app keeps its NEED / GIVE heart, now with a Realtor-Only storefront.</p>
+<div class="two">
+<div class="panel"><h3>🏪 The Realtor-Only Storefront (Services)</h3><ul><li><b>Shop by moment:</b> “I just got a listing” · “I need leads” · “I’m going luxury” · “I’m buying a door”</li><li><b>Each listing shows:</b> what’s included, turnaround, print-or-file choice, price / bundle, owner agent</li><li><b>Fulfillment:</b> Book → brief form → proof in Canva → approve → print / deliver / launch</li><li><b>Bundles:</b> Listing Launch Kit, New Agent Starter Kit, Luxury Listing Suite, Investor Deal Kit</li></ul></div>
+<div class="panel"><h3>🤝 NEED / GIVE — Realtor Edition</h3><ul><li><b>Post a NEED:</b> “Need a stager in Mesquite Thursday” — matched vendors respond</li><li><b>Post a GIVE:</b> Mentoring, co-listing, referral, open-house hosting, contractor intro</li><li><b>Trusted vendor bench:</b> Photographers, stagers, cleaners, lenders, title, inspectors, printers</li><li><b>Written agreements</b> on every exchange — the Revenue Room standard, applied here</li></ul></div>
+</div>
+</section>
+
+<section class="section">
+<h2>The Canva Template Database</h2>
+<p>Created as the starting library — organized so any agent can find, duplicate, and edit a design in under two minutes. Canva first, always: agents edit there, we publish / print from there.</p>
+<div class="folder">
+📁 <span>REALTOR ONLY — Template Library (PM Productions)</span> — LIVE in Canva · Folder FAHaomtmm90<br>
+&nbsp;&nbsp;├─ 01_YARD_SIGNS &amp; RIDERS <span>← START HERE · Seeded with YARD SIGNS.pdf</span><br>
+&nbsp;&nbsp;├─ 02_BRAND · 03_LISTING_MARKETING · 04_LEAD_GEN · 05_CONTENT &amp; SOCIAL<br>
+&nbsp;&nbsp;├─ 06_BUYER · 07_TRANSACTION · 08_INVESTOR · 09_LUXURY<br>
+&nbsp;&nbsp;├─ 10_LEGACY · 11_NEW_MODERN · 12_EDUCATION<br>
+&nbsp;&nbsp;└─ 12 lanes matching the catalog — every template filed under its lane + persona
+</div>
+<p style="color:var(--muted);font-size:14px;margin-top:10px">Rule for every template: oversized script initial as its own element, headline stacked, one accent word in script only — per the Patty Maxine script-initial standard. No template ships with placeholder text.</p>
+</section>
+
+<section class="section">
+<h2>Who owns what — the Agent Map</h2>
+<p>“Mapped to the right agent” means every need has one accountable owner. No orphan items.</p>
+<div style="overflow:hidden;border-radius:18px"><table class="table"><thead><tr><th>Owner Agent</th><th>Owns</th><th>Delivers As</th></tr></thead><tbody>
+<tr><td><b>PM PRODUCTIONS CX</b><br><span style="color:var(--muted)">Design + Print Hub — hub for this catalog</span></td><td>Signs, print, photo/video direction, brand design, social content, podcast &amp; listing media</td><td>Design service · Printed product · File download</td></tr>
+<tr><td><b>Mission &amp; Marketplace</b><br><span style="color:var(--muted)">Tentmakers Club App</span></td><td>The storefront itself, NEED/GIVE matching, vendor bench, bundles, orders</td><td>Marketplace listing · Booking · Exchange</td></tr>
+<tr><td><b>PM University</b><br><span style="color:var(--muted)">Education</span></td><td>Courses, scripts training, AI &amp; Canva classes, mentorship, certification paths</td><td>Course · Live class · Playbook</td></tr>
+<tr><td><b>AI &amp; Tech Desk</b><br><span style="color:var(--muted)">Self-Made Tech Hub</span></td><td>CRM setup, AI assistants, automations, content AI, website / funnel tech help</td><td>AI tool · Setup service · Membership support</td></tr>
+<tr><td><b>Investor Desk</b></td><td>Deal analysis, off-market systems, capital &amp; contractor connections, portfolio tools</td><td>Calculator / tool · Deal review · Intro</td></tr>
+<tr><td><b>P.L.A.C.E. Ops</b><br><span style="color:var(--muted)">Concierge + Operations</span></td><td>Transaction coordination, client gifting, events, compliance checklists, retention</td><td>Done-for-you service · Kit · Checklist</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section">
+<h2>Build order — what to launch first</h2>
+<ul class="check">
+<li><span class="num">1</span><div><b>Yard Sign System (this week)</b> — Canva Lane 01 seeded with the existing YARD SIGNS file, Print-or-File offer mapped for Mission &amp; Marketplace under PM PRODUCTIONS.</div></li>
+<li><span class="num">2</span><div><b>Listing Launch Kit bundle</b> — Signs + flyer + social pack + photography booking. The one purchase every new listing needs.</div></li>
+<li><span class="num">3</span><div><b>New Agent Starter Kit</b> — Brand, CRM, content calendar, first-90-days course (PM University) bundled.</div></li>
+<li><span class="num">4</span><div><b>Luxury + Investor desks</b> — Lookbook / film services and deal-analysis tools as premium tiers.</div></li>
+<li><span class="num">5</span><div><b>Legacy Revival</b> — Past-client reactivation campaign + sphere CRM cleanup as a done-for-you service.</div></li>
+</ul>
+</section>
+
+<div class="cta"><h2>Realtors don’t need more random tools.<br>They need one place where every need is already mapped.</h2><p style="opacity:.9;max-width:640px">This catalog is that map. Filter it, share it with the team, and build Mission &amp; Marketplace listings straight from it — starting with yard signs.</p></div>
+<p style="text-align:center;color:var(--muted);font-size:13px;margin-top:24px">Realtor Only — Complete Needs Catalog • By Patty Maxine • For the realtor population only — not a public course or offer list. Course/template pricing follows the $9–$49 classroom standard where already ruled (e.g. AI &amp; Canva $49); yard signs &amp; print/services are price-on-inquiry until ruled.</p>
+</div>
+
+<script>
+var ITEMS=[
+["Yard Sign Design","Custom For Sale / Sold / Coming Soon signs, riders & directionals — brand-matched with photo + QR.","new legacy luxury","Template","PM PRODUCTIONS","Print or File"],
+["Yard Signs — Printed & Shipped","Coroplast signs + H-stakes, printed and delivered ready to install.","new legacy luxury investor","Physical","PM PRODUCTIONS","Ships"],
+["Open House Sign Kit","A-frames, directionals, welcome sign, sign-in sheets — the full open-house set.","new legacy luxury","Physical","PM PRODUCTIONS","Kit"],
+["Business Cards & Brand Kit","Logo refresh, cards, email signature, Link-in-bio page — one consistent identity.","new legacy","Template","PM PRODUCTIONS","File"],
+["Headshots & Brand Photo Day","Styled headshot + lifestyle shoot direction, outfit & backdrop guide.","new luxury legacy","Service","PM PRODUCTIONS","Booked Shoot"],
+["Social Content Pack (Monthly)","12 posts + 4 Reels covers + captions, made in Canva, ready to schedule.","new legacy luxury","Service","PM PRODUCTIONS","Monthly"],
+["Listing Launch Social Kit","Just Listed → Pending → Sold sequence with stories + Reel template.","new legacy luxury","Template","PM PRODUCTIONS","Canva Pack"],
+["Listing Photography & Video","Photo, drone, twilight, walkthrough video & property film booking.","new legacy luxury","Service","Mission & Marketplace","Vendor Booked"],
+["3D Tour / Floor Plan","Matterport-style tour + measured floor plan for every listing tier.","new luxury","Service","Mission & Marketplace","Vendor Booked"],
+["Staging Consultation","In-person or virtual staging plan, room-by-room checklist.","new legacy luxury","Service","Mission & Marketplace","Vendor Booked"],
+["Listing Flyer & Property Book","Print flyer + bound property book for showings and open houses.","new legacy luxury","Physical","PM PRODUCTIONS","Print or File"],
+["Luxury Property Lookbook","Magazine-grade lookbook — large format, matte finish, story-led copy.","luxury","Physical","PM PRODUCTIONS","Printed"],
+["Property Film & Cinematic Reel","Cinematic listing film, agent-on-camera intro, vertical cut for social.","luxury new","Service","PM PRODUCTIONS","Produced"],
+["Private Preview Event Kit","Invitations, signage, catering/vendor checklist for broker & buyer previews.","luxury legacy","Service","P.L.A.C.E. Ops","Event Kit"],
+["CRM Setup & Cleanup","CRM chosen, imported, tagged & automated — sphere, leads, past clients.","new legacy","Service","AI & Tech Desk","Done-For-You"],
+["AI Lead Follow-Up Assistant","AI drafts texts/emails, books showings, never lets a lead go cold.","new legacy luxury investor","AI Tool","AI & Tech Desk","Subscription"],
+["AI Listing Description Writer","MLS remarks + social captions from facts — fair-housing checked.","new legacy luxury","AI Tool","AI & Tech Desk","AI Tool"],
+["AI Content Assistant","Turns one voice note into a week of posts, emails & a blog draft.","new legacy","AI Tool","AI & Tech Desk","AI Tool"],
+["Speed-to-Lead Automation","New lead → instant text, email & CRM task in under 60 seconds.","new legacy","AI Tool","AI & Tech Desk","Automation"],
+["Past-Client Revival Campaign","We mine your old list: cleanup, 5-touch reactivation, referral ask.","legacy","Service","P.L.A.C.E. Ops","Campaign"],
+["Sphere & Referral System","Monthly touch plan, pop-bys, events & review requests — systematized.","legacy new","Template","P.L.A.C.E. Ops","System"],
+["Lead Magnet Funnel","Homebuying / selling guide + landing page + email nurture sequence.","new legacy","Service","AI & Tech Desk","Funnel"],
+["Buyer Consultation Kit","Buyer guide, agency docs walkthrough, tour sheets, offer explainer.","new legacy","Template","PM University","Canva Pack"],
+["First-Time Buyer Course (to share)","Homebuying 101 mini-course you can gift to your buyers under your brand.","new","Service","PM University","Course"],
+["Credit-Ready Buyer Referral","Warm handoff to HOMEgirl Credit Solutions for buyers who need credit work first.","new legacy","Service","Mission & Marketplace","Referral"],
+["Showing & Tour Kit (Physical)","Booties, lockbox, measuring tape, flashlight, listing binder — stocked bag.","new","Physical","Mission & Marketplace","Kit"],
+["Lockboxes, Riders & Hardware","Lockboxes, sign posts, brochure boxes, rider clips — hardware storefront.","new legacy investor","Physical","Mission & Marketplace","Ships"],
+["Door Hangers & Farming Kit","Neighborhood farming: hangers, postcards + route plan for one farm area.","new legacy","Physical","PM PRODUCTIONS","Print Kit"],
+["Direct Mail Postcard Campaign","Just Listed / Sold postcards designed, printed & mailed for you.","legacy new luxury","Service","PM PRODUCTIONS","Mailed"],
+["Email Newsletter Service","Monthly market + home-tips newsletter, written & sent under your name.","legacy new","Service","PM PRODUCTIONS","Monthly"],
+["Market Update Video Script","Monthly 60-second market script + teleprompter + Canva lower-thirds.","new legacy luxury","Template","PM University","Script Pack"],
+["Scripts & Objection Playbook","Listing, price-reduction, FSBO, expired & buyer-consult scripts.","new legacy","Template","PM University","Playbook"],
+["AI & Canva for Lead Gen Course","The flagship class — build your own content + lead system in Canva + AI.","new legacy","Service","PM University","Course $49"],
+["New Agent First-90-Days Plan","Week-by-week launch plan: brand, sphere, content, first listing.","new","Service","PM University","Course + Plan"],
+["Luxury Certification Path","Luxury presentation, pricing & negotiation training for $750K+ market.","luxury legacy","Service","PM University","Course"],
+["Investor-Agent Training","Analyze, offer & hold/sell strategy — agent as investor, ethically.","investor new","Service","PM University","Course"],
+["Transaction Coordination","Contract-to-close TC: deadlines, docs, lender/title chase — per file.","new legacy luxury investor","Service","P.L.A.C.E. Ops","Per File"],
+["Compliance & File Checklist","Broker-ready file checklist + audit before closing.","new legacy","Template","P.L.A.C.E. Ops","Checklist"],
+["Offer & Contract AI Review","AI flags missing initials, dates & clauses before you submit.","new legacy investor","AI Tool","AI & Tech Desk","AI Tool"],
+["Commission & Net Sheet Calculator","Seller net sheet + buyer cost sheet, branded & printable.","new legacy luxury","AI Tool","AI & Tech Desk","Calculator"],
+["CMA & Pricing Presentation","Branded CMA book + pricing strategy deck for listing appointments.","new legacy luxury","Template","PM PRODUCTIONS","Canva Pack"],
+["Pre-Listing Packet","Packet mailed / emailed before the appointment — why you, proof, process.","legacy luxury new","Physical","PM PRODUCTIONS","Print or File"],
+["Closing Gift Program","Curated closing gifts by tier, handwritten note, delivered on closing day.","new legacy luxury","Physical","P.L.A.C.E. Ops","Gift Service"],
+["Client Anniversary & Pop-By Kit","Home-anniversary cards, seasonal pop-bys, birthday system.","legacy new","Physical","P.L.A.C.E. Ops","Kit"],
+["Review & Referral Engine","Automated review requests + referral cards in every closing package.","new legacy","AI Tool","AI & Tech Desk","Automation"],
+["Investor Deal Analyzer","ARV, rehab, rent, cash-flow & flip math — one-page deal verdict.","investor","AI Tool","Investor Desk","Calculator"],
+["Off-Market Lead System","Probate, pre-foreclosure, absentee-owner lists + outreach sequences.","investor","Service","Investor Desk","System"],
+["Contractor & Vendor Bench","Vetted GCs, trades, cleaners, photographers — bookable in the app.","investor legacy","Service","Mission & Marketplace","Vendor Bench"],
+["Capital & Lender Intros","Hard-money, DSCR & investor-friendly lender introductions.","investor","Service","Investor Desk","Intro"],
+["Deal One-Pager Template","Investor packet: photos, numbers, exit — ready to send partners.","investor","Template","Investor Desk","Canva Pack"],
+["Rental Portfolio Tracker","Doors, rents, expenses, equity — portfolio dashboard template.","investor legacy","Template","Investor Desk","Sheet / Tool"],
+["Tenant & PM Referral Lane","Property-management referral for doors you don't self-manage.","investor","Service","Mission & Marketplace","Referral"],
+["Open House Host Matching","Need a host? Give a hosting slot? Matched inside the app.","new legacy","Service","Mission & Marketplace","Matching"],
+["Mentor Match (Legacy → New)","Legacy agents give mentoring; new agents get a named mentor.","new legacy","Service","Mission & Marketplace","Matching"],
+["Co-Listing & Referral Exchange","Post co-listing & out-of-area referral opportunities with agreements.","legacy luxury investor","Service","Mission & Marketplace","Exchange"],
+["Website & Funnel Build","One-page agent site + listing pages + lead capture, Canva/Wix-friendly.","new legacy luxury","Service","AI & Tech Desk","Build"],
+["Google Profile & SEO Setup","Google Business Profile, reviews plan, local search basics done.","new legacy","Service","AI & Tech Desk","Setup"],
+["Podcast & Video Studio Day","Batch-record a month of video / podcast in one studio session.","new luxury legacy","Service","PM PRODUCTIONS","Studio Day"],
+["Event Kit — Client Appreciation","Invites, signage, favors & follow-up for your appreciation event.","legacy luxury","Physical","P.L.A.C.E. Ops","Event Kit"],
+["Branded Merch & Apparel","Logo tees, hats, totes, closing-day shirts — print-on-demand.","new legacy","Physical","PM PRODUCTIONS","Print on Demand"],
+["Car & Office Essentials","Car magnets, name riders, desk signage, branded folders & pens.","new legacy","Physical","Mission & Marketplace","Ships"],
+["AI CMA Narrator","Turns CMA data into a seller-ready story + voiceover script.","luxury legacy","AI Tool","AI & Tech Desk","AI Tool"],
+["Voice-Cloned Market Update","Your cloned voice reads the monthly update — video in minutes.","legacy luxury","AI Tool","PM PRODUCTIONS","AI Tool"],
+["Fair-Housing & Ad Checker","AI scans copy, ads & descriptions for risky language before posting.","new legacy luxury investor","AI Tool","AI & Tech Desk","AI Tool"]
+];
+var grid=document.getElementById('grid'),empty=document.getElementById('empty'),label=document.getElementById('resultLabel');
+var state={persona:'all',type:'all',owner:'all',q:''};
+function personaName(p){return {new:'New Modern',legacy:'Legacy',luxury:'Luxury',investor:'Investor'}[p]||p}
+function render(){
+ var shown=0;grid.innerHTML='';
+ ITEMS.forEach(function(it){
+  var okP=state.persona==='all'||it[1+1] && it[2].indexOf(state.persona)>-1;
+  // it: [name,desc,personas,type,owner,delivery]
+  okP=state.persona==='all'||it[2].split(' ').indexOf(state.persona)>-1;
+  var okT=state.type==='all'||it[3]===state.type;
+  var okO=state.owner==='all'||it[4]===state.owner;
+  var okQ=!state.q||(it[0]+' '+it[1]+' '+it[3]+' '+it[4]).toLowerCase().indexOf(state.q)>-1;
+  if(!(okP&&okT&&okO&&okQ))return;shown++;
+  var badges=it[2].split(' ').map(function(p){return '<span class="badge">'+personaName(p)+'</span>'}).join('');
+  var el=document.createElement('article');el.className='card';
+  el.innerHTML='<div class="badges"><span class="badge type">'+it[3]+'</span><span class="badge owner">'+it[4]+'</span></div><h3>'+it[0]+'</h3><p>'+it[1]+'</p><div class="badges" style="margin-top:12px">'+badges+'</div><div class="cardfoot"><span>Delivery: <b>'+it[5]+'</b></span><span>For Mission & Marketplace</span></div>';
+  grid.appendChild(el);
+ });
+ empty.style.display=shown?'none':'block';
+ label.textContent='Showing '+shown+' of '+ITEMS.length+' needs';
+ document.getElementById('countTotal').textContent=ITEMS.length;
+}
+function bindPills(id,key,attr){document.querySelectorAll('#'+id+' .pill').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#'+id+' .pill').forEach(function(x){x.classList.remove('active')});b.classList.add('active');state[key]=b.getAttribute(attr);render();})})}
+bindPills('personaPills','persona','data-persona');bindPills('typePills','type','data-type');bindPills('ownerPills','owner','data-owner');
+document.getElementById('search').addEventListener('input',function(e){state.q=e.target.value.trim().toLowerCase();render()});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,1387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Yard Sign Recreation Pack — REALTOR ONLY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Pinyon+Script&family=Noto+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --gold:#C6A15B;
+    --gold-deep:#9A7B3F;
+    --black:#0B0B0B;
+    --white:#FFFFFF;
+    --oyster:#F3F1ED;
+    --bg:#F3F1ED;
+    --surface:#FFFFFF;
+    --surface-2:#F3F1ED;
+    --text:#141414;
+    --muted:rgba(20,20,20,.7);
+    --faint:rgba(20,20,20,.52);
+    --line:rgba(20,20,20,.14);
+    --gold-line:rgba(198,161,91,.65);
+    --shadow:0 14px 34px rgba(11,11,11,.09);
+    --btn-bg:#0B0B0B;
+    --btn-text:#FFFFFF;
+    --sidebar-bg:#0B0B0B;
+    --sidebar-text:#F3F1ED;
+    --sidebar-muted:rgba(243,241,237,.66);
+    --sidebar-line:rgba(243,241,237,.16);
+  }
+  
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:"Noto Sans",system-ui,sans-serif;
+    font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%}
+  a{color:inherit}
+  button,a.btn,a.navlink,a.pager-link,a.cardlink{min-height:44px}
+  h1,h2,h3{font-family:"Prata",Georgia,serif;font-weight:400;line-height:1.15;margin:0}
+  .gold{color:var(--gold-deep)}
+  
+  code.id{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;
+    background:var(--oyster);border:1px solid var(--gold-line);padding:1px 7px;white-space:nowrap;color:var(--text);
+  }
+  
+
+  /* Pinyon Script initials — INLINE + oversized, capitals only.
+     Swash letters (L / P / S): 1.15em, rotate(-3deg), .18em margin.
+     Stable letters: 1.45em. Never split, never on buttons. */
+  .init{
+    font-family:"Pinyon Script","Apple Chancery","Brush Script MT","Segoe Script",cursive;
+    display:inline-block;line-height:.7;color:var(--gold-deep);vertical-align:baseline;
+  }
+  
+  .init-st{font-size:1.45em;margin-right:.05em}
+  .init-sw{font-size:1.15em;transform:rotate(-3deg);margin-right:.18em}
+  .script-word{
+    font-family:"Pinyon Script","Apple Chancery","Brush Script MT","Segoe Script",cursive;
+    font-size:1.6em;line-height:.8;color:var(--gold-deep);padding:0 .04em;
+  }
+  
+
+  /* ---------- Layout ---------- */
+  .layout{display:flex;align-items:stretch;min-height:100vh}
+
+  /* ---------- Side menu (FORMED tracker pattern) ---------- */
+  .sidebar{
+    width:308px;flex:0 0 308px;background:var(--sidebar-bg);color:var(--sidebar-text);
+    border-right:3px solid var(--gold);
+    position:sticky;top:0;height:100vh;overflow-y:auto;
+    padding:26px 22px 30px;z-index:40;
+  }
+  .brand{display:flex;gap:14px;align-items:flex-start}
+  .monogram{
+    flex:0 0 58px;width:58px;height:58px;background:var(--gold);color:#0B0B0B;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Pinyon Script",cursive;font-size:1.9rem;line-height:.8;padding-top:6px;
+    border:1px solid var(--gold);
+  }
+  .brand .eyebrow{
+    font-size:.64rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+    display:block;margin-bottom:6px;line-height:1.5;
+  }
+  .brand h2{font-size:1.42rem;color:var(--white);line-height:1.22}
+  .brand .purpose{font-size:.84rem;color:var(--sidebar-muted);margin:8px 0 0;line-height:1.5}
+  .drawer-close{
+    display:none;margin-left:auto;flex:0 0 auto;
+    background:transparent;border:1px solid var(--gold);color:var(--gold);
+    width:44px;height:44px;font-size:1.15rem;cursor:pointer;line-height:1;
+  }
+  .status-card{
+    margin-top:22px;border:1px solid var(--gold);padding:15px 16px;background:rgba(198,161,91,.08);
+  }
+  .status-card .st{
+    font-size:.68rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:6px;
+  }
+  .status-card p{margin:0;font-size:.88rem;color:var(--sidebar-text);line-height:1.55}
+  .status-card p span{color:var(--sidebar-muted)}
+  .nav-label{
+    font-size:.66rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--sidebar-muted);margin:26px 0 10px;display:block;
+  }
+  .sidenav{list-style:none;margin:0;padding:0}
+  .sidenav > li{margin:0 0 2px}
+  a.navlink{
+    display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--sidebar-text);
+    padding:9px 10px 9px 12px;border-left:3px solid transparent;font-size:.94rem;
+  }
+  a.navlink .num{
+    font-family:"Prata",serif;color:var(--gold);font-size:.92rem;flex:0 0 26px;
+  }
+  a.navlink:hover{background:rgba(243,241,237,.06)}
+  a.navlink.active{
+    border-left:3px solid var(--gold);background:rgba(198,161,91,.13);color:var(--white);font-weight:700;
+  }
+  .subnav{list-style:none;margin:2px 0 8px;padding:0 0 0 37px}
+  .subnav li{margin:0}
+  a.subnavlink{
+    display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--sidebar-muted);
+    padding:7px 10px 7px 10px;border-left:3px solid transparent;font-size:.85rem;min-height:40px;
+  }
+  a.subnavlink .snum{color:var(--gold);font-size:.74rem;font-weight:800;flex:0 0 20px;letter-spacing:.04em}
+  a.subnavlink:hover{color:var(--sidebar-text)}
+  a.subnavlink.active{
+    border-left:3px solid var(--gold);background:rgba(198,161,91,.13);color:var(--white);font-weight:700;
+  }
+  .sidebar .side-foot{
+    margin-top:24px;padding-top:16px;border-top:1px solid var(--sidebar-line);
+    font-size:.78rem;color:var(--sidebar-muted);line-height:1.55;
+  }
+
+  /* ---------- Mobile top bar ---------- */
+  .topbar{
+    display:none;position:sticky;top:0;z-index:30;
+    background:var(--black);color:var(--white);border-bottom:3px solid var(--gold);
+    padding:10px 16px;align-items:center;gap:14px;
+  }
+  .topbar .tb-title{font-family:"Prata",serif;font-size:1.02rem;letter-spacing:.02em}
+  .topbar .tb-draft{font-size:.64rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .hamburger{
+    background:var(--gold);color:#0B0B0B;border:1px solid var(--gold);
+    width:46px;height:46px;cursor:pointer;font-size:1.25rem;line-height:1;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .scrim{
+    display:none;position:fixed;inset:0;background:rgba(11,11,11,.55);z-index:35;
+  }
+  .scrim.show{display:block}
+
+  /* ---------- Main / pages ---------- */
+  .main{flex:1 1 auto;min-width:0}
+  .page{display:none;padding:34px clamp(18px,4vw,52px) 10px;max-width:1020px;margin:0 auto}
+  .page.active{display:block}
+  .page-frame{
+    border:1px solid var(--gold);outline:1px solid var(--gold-line);outline-offset:5px;
+    background:var(--surface);box-shadow:var(--shadow);
+    padding:clamp(22px,4.5vw,44px);
+  }
+  .crumb{
+    font-size:.7rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep);
+    display:block;margin-bottom:14px;
+  }
+  
+  .page h1{font-size:clamp(1.9rem,5vw,3rem)}
+  .page h2{font-size:clamp(1.3rem,3.4vw,1.8rem)}
+  .lede{color:var(--muted);font-size:1.03rem;max-width:64ch;margin:16px 0 0}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+  .tag{
+    font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    border:1px solid var(--line);padding:5px 10px;color:var(--muted);display:inline-flex;align-items:center;min-height:28px;
+  }
+  .tag.status{border-color:var(--gold);color:var(--gold-deep)}
+  
+  .tag.live{background:var(--black);color:var(--white);border-color:var(--black)}
+  
+
+  .countrow{display:flex;flex-wrap:wrap;margin-top:28px;border:1px solid var(--line)}
+  .count{flex:1 1 140px;padding:15px 17px;border-right:1px solid var(--line);background:var(--surface-2)}
+  .count:last-child{border-right:none}
+  .count b{display:block;font-family:"Prata",serif;font-size:1.85rem;font-weight:400;line-height:1}
+  .count span{font-size:.72rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--faint)}
+
+  /* Source sign mock */
+  .source-grid{display:grid;grid-template-columns:1fr;gap:26px;margin-top:24px}
+  @media (min-width:820px){.source-grid{grid-template-columns:390px 1fr}}
+  .signmock{border:2px solid var(--black);background:var(--white);color:#141414;box-shadow:var(--shadow);max-width:410px;width:100%;margin:0 auto}
+  
+  .signmock .sm-head{background:var(--gold);color:#0B0B0B;text-align:center;padding:12px 10px 10px;border-bottom:2px solid #0B0B0B}
+  .signmock .sm-head .pm{font-family:"Pinyon Script",cursive;font-size:2.2rem;line-height:.8;display:block}
+  .signmock .sm-head .co{font-family:"Prata",serif;letter-spacing:.14em;font-size:.86rem;display:block;margin-top:2px}
+  .signmock .sm-band{background:#0B0B0B;color:#fff;text-align:center;padding:9px 8px}
+  .signmock .sm-band .nm{font-family:"Prata",serif;letter-spacing:.12em;font-size:1rem;display:block}
+  .signmock .sm-band .ph{color:var(--gold);font-weight:800;letter-spacing:.1em;font-size:.86rem}
+  .signmock .sm-body{background:var(--gold);padding:14px;display:flex;gap:12px;align-items:stretch}
+  .signmock .sm-photo{
+    flex:0 0 34%;background:#0B0B0B;color:var(--gold);
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:10px 6px;
+    border:1px solid rgba(11,11,11,.5);
+  }
+  .signmock .sm-tour{
+    flex:1;background:#fff;border:2px solid #0B0B0B;padding:10px;text-align:center;
+    display:flex;flex-direction:column;justify-content:center;gap:8px;
+  }
+  .signmock .sm-tour .t{font-family:"Prata",serif;font-size:.8rem;letter-spacing:.06em;line-height:1.3}
+  .signmock .qr{
+    width:52px;height:52px;margin:0 auto;background:
+      repeating-conic-gradient(#0B0B0B 0% 25%, #fff 0% 50%) 0 0/14px 14px;
+    border:2px solid #0B0B0B;
+  }
+  .signmock .sm-tour .site{font-size:.66rem;font-weight:800;letter-spacing:.08em}
+  .signmock .sm-foot{
+    background:#0B0B0B;color:rgba(255,255,255,.85);text-align:center;
+    font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:7px 8px;
+    border-top:2px solid var(--gold);
+  }
+
+  .spec-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .spec-list li{display:grid;grid-template-columns:120px 1fr;gap:6px 16px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .spec-list li:first-child{padding-top:0}
+  .spec-list .k{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);padding-top:3px}
+  .spec-list .v{min-width:0;overflow-wrap:anywhere}
+  .fields{list-style:none;margin:0;padding:0}
+  .fields li{display:grid;grid-template-columns:110px 1fr;gap:4px 14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .fields li:last-child{border-bottom:none}
+  .fields .k{font-size:.68rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);padding-top:4px}
+  .fields .v{overflow-wrap:anywhere;min-width:0}
+
+  .notice{border:1px solid var(--gold);border-left:6px solid var(--gold);background:var(--surface);padding:18px 20px;margin:24px 0 0}
+  .notice h3{font-size:1.05rem;margin-bottom:6px}
+  .notice p{margin:0;color:var(--muted)}
+  .notice p + p{margin-top:8px}
+
+  .rule-strip{
+    margin-top:24px;background:var(--black);color:var(--white);border:1px solid var(--gold);padding:16px 18px;
+    font-size:.88rem;line-height:1.6;
+  }
+  .rule-strip strong{color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-size:.72rem;display:block;margin-bottom:5px}
+  .rule-strip p{margin:0;color:rgba(255,255,255,.85)}
+
+  /* Index link cards */
+  .linkgrid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:24px}
+  @media (min-width:720px){.linkgrid{grid-template-columns:1fr 1fr}}
+  a.cardlink{
+    display:block;text-decoration:none;background:var(--surface);border:1px solid var(--gold);
+    padding:18px 20px;box-shadow:var(--shadow);
+  }
+  a.cardlink .cl-num{font-family:"Prata",serif;color:var(--gold-deep);font-size:.95rem;display:block;margin-bottom:4px}
+  
+  a.cardlink .cl-title{font-family:"Prata",serif;font-size:1.22rem;display:block;line-height:1.25}
+  a.cardlink .cl-desc{color:var(--muted);font-size:.9rem;display:block;margin-top:6px}
+  a.cardlink .cl-meta{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);display:block;margin-top:10px}
+  a.cardlink:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+  /* Previews / diagrams */
+  .preview{margin:22px 0 0;border:1px solid var(--line);padding:16px;background:var(--oyster)}
+  
+  .preview .cap{font-size:.72rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);text-align:center;margin-top:10px}
+  .mini{border:2px solid #0B0B0B;background:#fff;color:#141414;text-align:center;overflow:hidden;max-width:520px;margin:0 auto}
+  .mini .m-head{font-family:"Prata",serif;letter-spacing:.12em;font-size:.7rem;padding:8px 6px 6px}
+  .mini .m-main{font-family:"Prata",serif;font-size:1.3rem;letter-spacing:.06em;padding:14px 8px}
+  .mini .m-sub{font-size:.7rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;padding:0 8px 11px;color:rgba(20,20,20,.65)}
+  .mini .m-foot{background:#0B0B0B;color:rgba(255,255,255,.85);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;padding:6px}
+  .mini.white .m-head{border-bottom:1px solid var(--gold)}
+  .mini.white .m-main{color:#0B0B0B}
+  .mini.legacy .m-head{background:var(--gold);border-bottom:2px solid #0B0B0B}
+  .mini.lux{background:#0B0B0B;color:var(--oyster)}
+  .mini.lux .m-head{color:var(--gold);border-bottom:1px solid var(--gold)}
+  .mini.lux .m-sub{color:rgba(243,241,237,.72)}
+  .mini.lux .m-foot{border-top:1px solid var(--gold)}
+  .mini.inv .m-main{background:#0B0B0B;color:#fff;font-family:"Noto Sans",sans-serif;font-weight:800;font-size:1.7rem;letter-spacing:.02em}
+  .mini.inv .m-head{background:var(--gold)}
+  .mini.goldblock .m-head{background:var(--gold);border-bottom:2px solid #0B0B0B}
+  .mini.goldblock .m-main{background:#0B0B0B;color:#fff}
+  .mini.qrbig .m-qr{
+    width:110px;height:110px;margin:14px auto 4px;background:
+      repeating-conic-gradient(#0B0B0B 0% 25%, #fff 0% 50%) 0 0/22px 22px;
+    border:3px solid #0B0B0B;
+  }
+  .riders{display:grid;gap:6px;max-width:520px;margin:0 auto}
+  .rider{background:#0B0B0B;color:#fff;font-family:"Prata",serif;letter-spacing:.16em;font-size:.82rem;text-align:center;padding:9px 6px;border:1px solid var(--gold)}
+  .rider.alt{background:#fff;color:#0B0B0B}
+  .rider.goldr{background:var(--gold);color:#0B0B0B}
+  .diagram{display:flex;align-items:center;justify-content:center;min-height:130px;text-align:center;padding:10px 4px}
+  .diagram svg{overflow:visible}
+  .diagram .dlabel{font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:10px}
+
+  /* Buttons */
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font:inherit;font-size:.88rem;font-weight:700;letter-spacing:.04em;
+    padding:11px 19px;text-decoration:none;cursor:pointer;border:1px solid transparent;
+  }
+  .btn.primary{background:var(--btn-bg);color:var(--btn-text);border-color:var(--btn-bg)}
+  .btn.goldbtn{background:var(--gold);color:#0B0B0B;border-color:var(--gold)}
+  .btn.ghost{background:var(--surface);color:var(--text);border-color:var(--gold)}
+  .btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .price{
+    margin:20px 0 0;border:1px dashed var(--gold);padding:9px 12px;text-align:center;
+    font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+  }
+
+  /* Reference list */
+  .ref-list{list-style:none;margin:22px 0 0;padding:0;border:1px solid var(--line);background:var(--surface)}
+  .ref-list li{padding:15px 20px;border-bottom:1px solid var(--line);display:grid;gap:3px}
+  .ref-list li:last-child{border-bottom:none}
+  .ref-list .r-name{font-weight:800}
+  .ref-list .r-what{color:var(--muted);font-size:.92rem}
+  .ref-list .r-link{font-size:.86rem;overflow-wrap:anywhere}
+  .ref-list .r-link a{color:var(--gold-deep);font-weight:700}
+  
+  .reftag{font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep)}
+  
+  .rules-list{margin:14px 0 0;padding-left:20px}
+  .rules-list li{margin:7px 0;color:var(--muted)}
+  .rules-list li strong{color:var(--text)}
+
+  /* Per-page CTA — one per page */
+  .page-cta{
+    margin-top:28px;border:1px solid var(--gold);background:var(--surface-2);
+    padding:18px 20px;text-align:center;
+  }
+  .page-cta p{margin:0;color:var(--muted);font-size:.95rem}
+  .page-cta p strong{color:var(--text)}
+
+  /* Prev / Next pager */
+  .pager{
+    display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
+    margin:22px 0 34px;
+  }
+  a.pager-link{
+    flex:1 1 220px;display:block;text-decoration:none;border:1px solid var(--gold);
+    background:var(--surface);padding:13px 17px;box-shadow:var(--shadow);
+  }
+  a.pager-link.next{text-align:right}
+  a.pager-link .dir{font-size:.68rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep);display:block}
+  
+  a.pager-link .ttl{font-family:"Prata",serif;font-size:1.05rem;display:block;margin-top:3px}
+  .pager-spacer{flex:1 1 220px}
+
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);
+    background:var(--black);color:var(--white);border:1px solid var(--gold);
+    padding:12px 20px;font-size:.88rem;font-weight:700;opacity:0;transition:all .25s ease;
+    z-index:60;max-width:calc(100vw - 32px);text-align:center;
+  }
+  .toast.show{transform:translate(-50%,0);opacity:1}
+
+  /* ---------- Mobile: slide-in drawer ---------- */
+  @media (max-width:880px){
+    .topbar{display:flex}
+    .sidebar{
+      position:fixed;top:0;left:0;height:100dvh;width:min(320px,88vw);flex:none;
+      display:none;
+      box-shadow:0 0 60px rgba(11,11,11,.4);
+    }
+    .sidebar.open{display:block;animation:drawerIn .28s ease}
+    @keyframes drawerIn{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+    .drawer-close{display:flex;align-items:center;justify-content:center}
+    .page{padding:22px 14px 6px}
+    .spec-list li{grid-template-columns:1fr}
+    .fields li{grid-template-columns:1fr}
+    .count{flex:1 1 40%}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .toast{transition:none}
+    .sidebar.open{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <button class="hamburger" type="button" id="menuOpen" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">&#9776;</button>
+  <span class="tb-title">Yard Sign Recreation Pack</span>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<div class="layout">
+
+  <!-- ============ SIDE MENU ============ -->
+  <aside class="sidebar" id="sidebar" aria-label="Pack navigation">
+    <div class="brand">
+      <div class="monogram" aria-hidden="true">PM</div>
+      <div>
+        <span class="eyebrow">Realtor Only &middot; Patty Maxine Realty Group</span>
+        <h2>Yard Sign<br />Recreation<br />Pack</h2>
+        <p class="purpose">Twelve yard sign designs to review and approve &mdash; five live in Canva, seven ready as build specs.</p>
+      </div>
+      <button class="drawer-close" type="button" id="menuClose" aria-label="Close menu">&times;</button>
+    </div>
+
+    <div class="status-card">
+      <span class="st">In the Library</span>
+      <p><strong>5 live in Canva &middot; 7 build specs</strong><br /><span>Price on inquiry on every design.</span></p>
+    </div>
+
+    <span class="nav-label" id="navLabel">On this page</span>
+    <ul class="sidenav" aria-labelledby="navLabel">
+      <li>
+        <a class="navlink" href="#/overview" data-nav="overview"><span class="num">00</span>Overview</a>
+      </li>
+      <li>
+        <a class="navlink" href="#/live" data-nav="live"><span class="num">01</span>Live in Canva</a>
+        <ul class="subnav">
+          <li><a class="subnavlink" href="#/modern" data-nav="modern"><span class="snum">01</span>Modern</a></li>
+          <li><a class="subnavlink" href="#/legacy" data-nav="legacy"><span class="snum">02</span>Legacy / Classic</a></li>
+          <li><a class="subnavlink" href="#/luxury" data-nav="luxury"><span class="snum">03</span>Luxury Black-Gold</a></li>
+          <li><a class="subnavlink" href="#/investor" data-nav="investor"><span class="snum">04</span>Investor / Wholesale-Legal</a></li>
+          <li><a class="subnavlink" href="#/riders" data-nav="riders"><span class="snum">05</span>Open House Rider Set</a></li>
+        </ul>
+      </li>
+      <li>
+        <a class="navlink" href="#/specs" data-nav="specs"><span class="num">02</span>Build Specs</a>
+        <ul class="subnav">
+          <li><a class="subnavlink" href="#/bold-block" data-nav="bold-block"><span class="snum">06</span>For Sale &mdash; Bold Color Block</a></li>
+          <li><a class="subnavlink" href="#/directional" data-nav="directional"><span class="snum">07</span>Directional Arrow Set</a></li>
+          <li><a class="subnavlink" href="#/aframe" data-nav="aframe"><span class="snum">08</span>A-Frame</a></li>
+          <li><a class="subnavlink" href="#/feather" data-nav="feather"><span class="snum">09</span>Feather Flag</a></li>
+          <li><a class="subnavlink" href="#/lifecycle" data-nav="lifecycle"><span class="snum">10</span>Lifecycle Set</a></li>
+          <li><a class="subnavlink" href="#/lease" data-nav="lease"><span class="snum">11</span>For Lease / Commercial</a></li>
+          <li><a class="subnavlink" href="#/qrtour" data-nav="qrtour"><span class="snum">12</span>QR Virtual Tour</a></li>
+        </ul>
+      </li>
+      <li>
+        <a class="navlink" href="#/reference" data-nav="reference"><span class="num">03</span>Reference &amp; Rules</a>
+      </li>
+    </ul>
+
+    <p class="side-foot">Price on inquiry on all 12 designs &mdash; no prices are listed or implied. Copies only; originals never edited.</p>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main" id="main">
+
+  <!-- ============ 00 OVERVIEW ============ -->
+  <section class="page" id="page-overview" data-title="00 · Overview">
+    <div class="page-frame">
+      <span class="crumb">00 &middot; Overview</span>
+      <div class="tags">
+        <span class="tag live">Licensed Realtors&reg; Only</span>
+        <span class="tag">Folder 01 &mdash; Yard Signs &amp; Riders</span>
+      </div>
+      <h1><span class="init init-st">O</span>verview</h1>
+      <p class="lede">
+        Twelve designs, one brand. Five live Canva copies of your existing yard sign are built and filed,
+        and seven more recreation build specs cover every design family the specialist sign sites offer &mdash;
+        each one an original <span class="script-word">Patty Maxine</span> build in black, white, and gold.
+        Nothing here sends, prints, or ships. Your tap decides what moves.
+      </p>
+      <div class="countrow" aria-label="Pack contents">
+        <div class="count"><b>5</b><span>Live Canva copies</span></div>
+        <div class="count"><b>7</b><span>Build specs ready</span></div>
+        <div class="count"><b>12</b><span>Designs to approve</span></div>
+        <div class="count"><b>18&times;24</b><span>Main sign &middot; riders 24&times;6</span></div>
+      </div>
+
+      <h2 style="margin-top:34px">The source sign &mdash; duplicated, never edited</h2>
+      <p class="lede" style="margin-top:10px">
+        Every copy in this pack starts from the sign already in Canva folder
+        <strong>01 Yard Signs &amp; Riders</strong> (2304&times;2880). The original stays untouched;
+        all five recreations are separate live copies filed in the same folder &mdash; 6 items in total:
+        the source plus the 5 copies, verified live 2026-11-11.
+      </p>
+      <div class="source-grid">
+        <div class="signmock" role="img" aria-label="Schematic of the source yard sign: gold PM Patty Maxine Realty Group header, black band with LaTosha Letchaw and phone number, gold field with agent photo and a Schedule Your Private Tour Today box with QR code, website along the bottom, and a locked TREC footer strip.">
+          <div class="sm-head">
+            <span class="pm">PM</span>
+            <span class="co">PATTY MAXINE REALTY GROUP</span>
+          </div>
+          <div class="sm-band">
+            <span class="nm">LATOSHA LETCHAW</span>
+            <span class="ph">(940) 535-8977</span>
+          </div>
+          <div class="sm-body">
+            <div class="sm-photo">Agent<br />Photo</div>
+            <div class="sm-tour">
+              <span class="t">SCHEDULE YOUR PRIVATE TOUR TODAY</span>
+              <div class="qr" aria-hidden="true"></div>
+              <span class="site">www.pattymaxine.com</span>
+            </div>
+          </div>
+          <div class="sm-foot">Broker name &middot; IABS &middot; License information &mdash; locked footer</div>
+        </div>
+        <ul class="spec-list">
+          <li><span class="k">Design</span><span class="v">YARD SIGNS &mdash; design ID <code class="id">DAHAlk7rs34</code> &middot; 2304&times;2880</span></li>
+          <li><span class="k">Header</span><span class="v">Gold header &mdash; script PM monogram over PATTY MAXINE REALTY GROUP in Prata capitals</span></li>
+          <li><span class="k">Name band</span><span class="v">Black band &mdash; LATOSHA LETCHAW with (940) 535-8977 in gold</span></li>
+          <li><span class="k">Field</span><span class="v">Gold field with agent photo</span></li>
+          <li><span class="k">Call box</span><span class="v">SCHEDULE YOUR PRIVATE TOUR TODAY box, QR code, www.pattymaxine.com</span></li>
+          <li><span class="k">Folder</span><span class="v"><a href="https://www.canva.com/folder/FAHaoufiF40" target="_blank" rel="noopener">01 Yard Signs &amp; Riders on Canva</a> &mdash; 6 items: source + 5 copies, verified live 2026-11-11</span></li>
+          <li><span class="k">Status</span><span class="v">Original untouched &middot; 5 duplicates live &middot; Price on inquiry</span></li>
+        </ul>
+      </div>
+
+      <div class="notice" role="note">
+        <h3>What the pack is</h3>
+        <p>
+          A recreation pack, not a sales page: the 5 designs under <strong>01 Live in Canva</strong> are finished
+          Canva copies you can open, rename, and use today. The 7 under <strong>02 Build Specs</strong> are
+          specs only &mdash; layout, colors, fields, size, and audience, ready to build in Canva on your
+          approval. They are not built yet, and nothing here presents them as built.
+        </p>
+      </div>
+
+      <div class="rule-strip">
+        <strong>Standing rule &mdash; every design</strong>
+        <p>TREC footer space is locked on all 12: broker name + IABS + license info &mdash; never removed, never covered. Prices are never invented (price-on-inquiry until you rule). Main signs 18&times;24, riders 24&times;6. Copies only, originals never edited.</p>
+      </div>
+
+      <div class="page-cta">
+        <p><strong>Your call:</strong> approve the 12, or send the exact design-site links and the pack gets re-mapped to them. Reply in the chat &mdash; nothing prints or ships until you say so.</p>
+      </div>
+    </div>
+    <nav class="pager" aria-label="Page navigation"></nav>
+  </section>
+
+  <!-- ============ 01 LIVE INDEX ============ -->
+  <section class="page" id="page-live" data-title="01 · Live in Canva">
+    <div class="page-frame">
+      <span class="crumb">01 &middot; Live in Canva</span>
+      <h1><span class="init init-sw">L</span>ive in Canva</h1>
+      <p class="lede">
+        Five finished copies of the source sign, filed in Canva folder 01. Each design has its own page with
+        its exact Canva edit link, design ID, restyle spec, audience, and a Copy Link button. Open a design
+        below to review the actual Canva file &mdash; that link is the real deliverable.
+      </p>
+      <div class="notice" role="note">
+        <h3>One rename step is yours, in the Canva editor</h3>
+        <p>
+          All five copies still carry the title <strong>YARD SIGNS.pdf</strong> in Canva &mdash; the Canva tool
+          used to duplicate them has no rename step. Rename each copy in the Canva editor to the name on its
+          page (for example, REALTOR ONLY &mdash; Yard Sign &mdash; Modern) so the folder stays searchable.
+          Original source untouched; copies only for delivery.
+        </p>
+      </div>
+      <div class="linkgrid">
+        <a class="cardlink" href="#/modern">
+          <span class="cl-num">Design 01</span>
+          <span class="cl-title">Modern</span>
+          <span class="cl-desc">White ground, black Prata agent name, one gold rule, QR corner, photo right, minimal copy.</span>
+          <span class="cl-meta">DAHapihpGFE &middot; New / Modern &middot; Live copy</span>
+        </a>
+        <a class="cardlink" href="#/legacy">
+          <span class="cl-num">Design 02</span>
+          <span class="cl-title">Legacy / Classic</span>
+          <span class="cl-desc">Traditional serif, centered brokerage lockup, high contrast, no photo crop.</span>
+          <span class="cl-meta">DAHaprBhrCA &middot; Legacy &middot; Live copy</span>
+        </a>
+        <a class="cardlink" href="#/luxury">
+          <span class="cl-num">Design 03</span>
+          <span class="cl-title">Luxury Black-Gold</span>
+          <span class="cl-desc">Black ground, gold #C6A15B rules and borders, Prata editorial type, minimal copy.</span>
+          <span class="cl-meta">DAHapnnF9MQ &middot; Luxury &middot; Live copy</span>
+        </a>
+        <a class="cardlink" href="#/investor">
+          <span class="cl-num">Design 04</span>
+          <span class="cl-title">Investor / Wholesale-Legal</span>
+          <span class="cl-desc">Direct-response layout, large phone + QR, compliance-safe copy only.</span>
+          <span class="cl-meta">DAHapsUpBtI &middot; Investor &middot; Live copy</span>
+        </a>
+        <a class="cardlink" href="#/riders">
+          <span class="cl-num">Design 05</span>
+          <span class="cl-title">Open House Rider Set</span>
+          <span class="cl-desc">24&times;6 rider pack &mdash; OPEN HOUSE, SOLD, UNDER CONTRACT, COMING SOON, PRICE IMPROVED, QR rider.</span>
+          <span class="cl-meta">DAHapttY_Zs &middot; All &middot; Live copy</span>
+        </a>
+      </div>
+      <div class="page-cta">
+        <p><strong>Your call:</strong> approve the 12, or send the exact design-site links and the pack gets re-mapped to them.</p>
+      </div>
+    </div>
+    <nav class="pager" aria-label="Page navigation"></nav>
+  </section>
+
+  <!-- ============ 01 MODERN ============ -->
+  <section class="page" id="page-modern" data-title="01 · Modern">
+    <div class="page-frame">
+      <span class="crumb">01 &middot; Live in Canva &middot; Design 01</span>
+      <div class="tags">
+        <span class="tag live">Live copy in Canva</span>
+        <span class="tag">New / Modern</span>
+      </div>
+      <h1><span class="init init-st">M</span>odern</h1>
+      <p class="lede">The source sign, cleaned up for today&rsquo;s buyer: white ground, black Prata agent name, one gold rule, QR in the corner, photo right, minimal copy.</p>
+      <div class="preview" aria-hidden="true">
+        <div class="mini white">
+          <div class="m-head">PATTY MAXINE REALTY GROUP</div>
+          <div class="m-main">LaTosha Letchaw</div>
+          <div class="m-sub">(940) 535-8977 &middot; QR &mdash; corner &middot; Photo &mdash; right</div>
+          <div class="m-foot">Broker &middot; IABS &middot; License &mdash; locked</div>
+        </div>
+        <p class="cap">Layout schematic &mdash; the Canva link below is the real design</p>
+      </div>
+      <ul class="fields" style="margin-top:22px">
+        <li><span class="k">Design ID</span><span class="v"><code class="id">DAHapihpGFE</code></span></li>
+        <li><span class="k">Canva link</span><span class="v"><a href="https://www.canva.com/d/FbF-XiFy7L0KQNH" target="_blank" rel="noopener">https://www.canva.com/d/FbF-XiFy7L0KQNH</a></span></li>
+        <li><span class="k">Restyle spec</span><span class="v">White ground, black Prata agent name, one gold rule, QR corner, photo right, minimal copy</span></li>
+        <li><span class="k">Audience</span><span class="v">NEW / MODERN</span></li>
+        <li><span class="k">Size</span><span class="v">Main sign 18&times;24 &middot; matching riders 24&times;6</span></li>
+        <li><span class="k">Rename to</span><span class="v">REALTOR ONLY &mdash; Yard Sign &mdash; Modern</span></li>
+      </ul>
+      <div class="notice" role="note">
+        <h3>Rename in the Canva editor</h3>
+        <p>This copy still carries the title <strong>YARD SIGNS.pdf</strong> in Canva &mdash; rename it to <strong>REALTOR ONLY &mdash; Yard Sign &mdash; Modern</strong> in the Canva editor, because the Canva tool has no rename step. Original source untouched; copies only for delivery.</p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://www.canva.com/d/FbF-XiFy7L0KQNH" target="_blank" rel="noopener">Open in Canva</a>
+        <button class="btn ghost" type="button" data-copy="https://www.canva.com/d/FbF-XiFy7L0KQNH">Copy Canva Link</button>
+      </div>
+      <p class="price">Price on inquiry</p>
+      <div class="rule-strip">
+        <strong>Standing rule &mdash; this design</strong>
+        <p>TREC footer space locked (broker name + IABS + license info &mdash; never removed, never covered). Prices never invented. Copies only, originals never edited.</p>
+      </div>
+      <div class="page-cta">
+        <p><strong>Your call:</strong> approve the 12, or send the exact design-site links and the pack gets re-mapped to them.</p>
+      </div>
+    </div>
+    <nav class="pager" aria-label="Page navigation"></nav>
+  </section>
+
+  <!-- ============ 02 LEGACY ============ -->
+  <section class="page" id="page-legacy" data-title="02 · Legacy / Classic">
+    <div class="page-frame">
+      <span class="crumb">01 &middot; Live in Canva &middot; Design 02</span>
+      <div class="tags">
+        <span class="tag live">Live copy in Canva</span>
+        <span class="tag">Legacy</span>
+      </div>
+      <h1><span class="init init-sw">L</span>egacy / Classic</h1>
+      <p class="lede">The established-agent look: traditional serif, centered brokerage lockup, high contrast, no photo crop &mdash; carried straight from the source sign&rsquo;s gold header.</p>
+      <div class="preview" aria-hidden="true">
+        <div class="mini legacy">
+          <div class="m-head">PATTY MAXINE REALTY GROUP</div>
+          <div class="m-main">For Sale</div>
+          <div class="m-sub">LaTosha Letchaw &middot; (940) 535-8977 &middot; Centered lockup</div>
+          <div class="m-foot">Broker &middot; IABS &middot; License &mdash; locked</div>
+        </div>
+        <p class="cap">Layout schematic &mdash; the Canva link below is the real design</p>
+      </div>
+      <ul class="fields" style="margin-top:22px">
+        <li><span class="k">Design ID</span><span class="v"><code class="id">DAHaprBhrCA</code></span></li>
+        <li><span class="k">Canva link</span><span class="v"><a href="https://www.canva.com/d/j5jjYsNR_XV1BJl" target="_blank" rel="noopener">https://www.canva.com/d/j5jjYsNR_XV1BJl</a></span></li>
+        <li><span class="k">Restyle spec</span><span class="v">Traditional serif, centered brokerage lockup, high contrast, no photo crop</span></li>
+        <li><span class="k">Audience</span><span class="v">LEGACY</span></li>
+        <li><span class="k">Size</span><span class="v">Main sign 18&times;24 &middot; matching riders 24&times;6</span></li>
+        <li><span class="k">Rename to</span><span class="v">REALTOR ONLY &mdash; Yard Sign &mdash; Legacy Classic</span></li>
+      </ul>
+      <div class="notice" role="note">
+        <h3>Rename in the Canva editor</h3>
+        <p>This copy still carries the title <strong>YARD SIGNS.pdf</strong> in Canva &mdash; rename it to <strong>REALTOR ONLY &mdash; Yard Sign &mdash; Legacy Classic</strong> in the Canva editor, because the Canva tool has no rename step. Original source untouched; copies only for delivery.</p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://www.canva.com/d/j5jjYsNR_XV1BJl" target="_blank" rel="noopener">Open in Canva</a>
+        <button class="btn ghost" type="button" data-copy="https://www.canva.com/d/j5jjYsNR_XV1BJl">Copy Canva Link</button>
+      </div>
+      <p class="price">Price on inquiry</p>
+      <div class="rule-strip">
+        <strong>Standing rule &mdash; this design</strong>
+        <p>TREC footer space locked (broker name + IABS + license info &mdash; never removed, never covered). Prices never invented. Copies only, originals never edited.</p>
+      </div>
+      <div class="page-cta">
+        <p><strong>Your call:</strong> approve the 12, or send the exact design-site links and the pack gets re-mapped to them.</p>
+      </div>
+    </div>
+    <nav class="pager" aria-label="Page navigation"></nav>
+  </section>
+
+  <!-- ============ 03 LUXURY ============ -->
+  <section class="page" id="page-luxury" data-title="03 · Luxury Black-Gold">
+    <div class="page-frame">
+      <span class="crumb">01 &middot; Live in Canva &middot; Design 03</span>
+      <div class="tags">
+        <span class="tag live">Live copy in Canva</span>
+        <span class="tag">Luxury</span>
+      </div>
+      <h1><span class="init init-sw">L</span>uxury Black-Gold</h1>
+      <p class="lede">The premium listing presentation of the same sign: black ground, gold #C6A15B rules and borders, Prata editorial type, minimal copy &mdash; built for high-end farm areas and broker opens.</p>
+      <div class="preview" aria-hidden="true">
+        <div class="mini lux">
+          <div class="m-head">PATTY MAXINE REALTY GROUP</div>
+          <div class="m-main">FOR SALE</div>
+          <div class="m-sub">Private tours by appointment</div>
+          <div class="m-foot">Broker &middot; IABS &middot; License &mdash; locked</div>
+        </div>
+        <p class="cap">Layout schematic &mdash; the Canva link below is the real design</p>
+      </div>
+      <ul class="fields" style="margin-top:22px">
+        <li><span class="k">Design ID</span><span class="v"><code class="id">DAHapnnF9MQ</code></span></li>
+        <li><span class="k">Canva link</span><span class="v"><a href="https://www.canva.com/d/FGjsJ-SyuygqI3Y" target="_blank" rel="noopener">https://www.canva.com/d/FGjsJ-SyuygqI3Y</a></span></li>
+        <li><span class="k">Restyle spec</span><span class="v">Black ground, gold #C6A15B rules/borders, Prata editorial type, minimal copy</span></li>
+        <li><span class="k">Audience</span><span class="v">LUXURY</span></li>
+        <li><span class="k">Size</span><span class="v">Main sign 18&times;24 &middot; matching riders 24&times;6</span></li>
+        <li><span class="k">Rename to</span><span class="v">REALTOR ONLY &mdash; Yard Sign &mdash; Luxury</span></li>
+      </ul>
+      <div class="notice" role="note">
+        <h3>Rename in the Canva editor</h3>
+        <p>This copy still carries the title <strong>YARD SIGNS.pdf</strong> in Canva &mdash; rename it to <strong>REALTOR ONLY &mdash; Yard Sign &mdash; Luxury</strong> in the Canva editor, because the Canva tool has no rename step. Original source untouched; copies only for delivery.</p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://www.canva.com/d/FGjsJ-SyuygqI3Y" target="_blank" rel="noopener">Open in Canva</a>
+        <button class="btn ghost" type="button" data-copy="https://www.canva.com/d/FGjsJ-SyuygqI3Y">Copy Canva Link</button>
+      </div>
+      <p class="price">Price on inquiry</p>
+      <div class="rule-strip">
+        <strong>Standing rule &mdash; this design</strong>
+        <p>TREC footer space locked (broker name + IABS + license info &mdash; never removed, never covered). Prices never invented. Copies only, originals never edited.</p>
+      </div>
+      <div class="page-cta">
+        <p><strong>Your call:</strong> approve the 12, or send the exact design-site links and the pack gets re-mapped to them.</p>
+      </div>
+    </div>
+    <nav class="pager" aria-label="Page navigation"></nav>
+  </section>
+
+  <!-- ============ 04 INVESTOR ============ -->
+  <section class="page" id="page-investor" data-title="04 · Investor / Wholesale-Legal">
+    <div class="page-frame">
+      <span class="crumb">01 &middot; Live in Canva &middot; Design 04</span>
+      <div class="tags">
+        <span class="tag live">Live copy in Canva</span>
+        <span class="tag">Investor</span>
+      </div>
+      <h1><span class="init init-st">I</span>nvestor / Wholesale-Legal</h1>
+      <p class="lede">Direct-response layout with a large phone number and QR. Compliance-safe copy only &mdash; no guaranteed returns, no misleading wholesale claims.</p>
+      <div class="preview" aria-hidden="true">
+        <div class="mini inv">
+          <div class="m-head">PATTY MAXINE REALTY GROUP</div>
+          <div class="m-main">(940) 535-8977</div>
+          <div class="m-sub">Investor inquiries welcome &middot; call for details &middot; QR</div>
+          <div class="m-foot">Broker &middot; IABS &middot; License &mdash; locked</div>
+        </div>
+        <p class="cap">Layout schematic &mdash; the Canva link below is the real design</p>
+      </div>
+      <ul class="fields" style="margin-top:22px">
+        <li><span class="k">Design ID</span><span class="v"><code class="id">DAHapsUpBtI</code></span></li>
+        <li><span class="k">Canva link</span><span class="v"><a href="https://www.canva.com/d/DOruQlcx-dw8vn1" target="_blank" rel="noopener">https://www.canva.com/d/DOruQlcx-dw8vn1</a></span></li>
+        <li><span class="k">Restyle spec</span><span class="v">Direct-response, large phone + QR, compliance-safe copy only &mdash; no guaranteed returns, no misleading wholesale claims</span></li>
+        <li><span class="k">Audience</span><span class="v">INVESTOR</span></li>
+        <li><span class="k">Size</span><span class="v">Main sign 18&times;24 &middot; matching riders 24&times;6</span></li>
+        <li><span class="k">Rename to</span><span class="v">REALTOR ONLY &mdash; Yard Sign &mdash; Investor</span></li>
+      </ul>
+      <div class="notice" role="note">
+        <h3>Rename in the Canva editor</h3>
+        <p>This copy still carries the title <strong>YARD SIGNS.pdf</strong> in Canva &mdash; rename it to <strong>REALTOR ONLY &mdash; Yard Sign &mdash; Investor</strong> in the Canva editor, because the Canva tool has no rename step. Original source untouched; copies only for delivery.</p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://www.canva.com/d/DOruQlcx-dw8vn1" target="_blank" rel="noopener">Open in Canva</a>
+        <button class="btn ghost" type="button" data-copy="https://www.canva.com/d/DOruQlcx-dw8vn1">Copy Canva Link</button>
+      </div>
+      <p class="price">Price on inquiry</p>
+      <div class="rule-strip">
+        <strong>Standing rule &mdash; this design</strong>
+        <p>TREC footer space locked (broker name + IABS + license info &mdash; never removed, never covered). Prices never invented. Compliance-safe copy only. Copies only, originals never edited.</p>
+      </div>
+      <div class="page-cta">
+        <p><strong>Your call:</strong> approve the 12, or send the exact design-site links and the pack gets re-mapped to them.</p>
+      </div>
+    </div>
+    <nav class="pager" aria-label="Page navigation"></nav>
+  </section>
+
+  <!-- ============ 05 RIDER SET ============ -->
+  <section class="page" id="page-riders" data-title="05 · Open House Rider Set">
+    <div class="page-frame">
+      <span class="crumb">01 &middot; Live in Canva &middot; Design 05</span>
+      <div class="tags">
+        <span class="tag live">Live copy in Canva</span>
+        <span class="tag">All audiences</span>
+      </div>
+      <h1><span class="init init-st">O</span>pen House Rider Set</h1>
+      <p class="lede">The matched 24&times;6 rider family for designs 01&ndash;04 &mdash; swap the strip under the main sign as the listing moves, without reprinting the panel.</p>
+      <div class="preview" aria-hidden="true">
+        <div class="riders">
+          <div class="rider">OPEN HOUSE</div>
+          <div class="rider alt">SOLD</div>
+          <div class="rider goldr">UNDER CONTRACT</div>
+          <div class="rider alt">COMING SOON</div>
+          <div class="rider">PRICE IMPROVED</div>
+          <div class="rider goldr">QR RIDER &middot; SCAN FOR TOUR</div>
+        </div>
+        <p class="cap">Rider pack &mdash; sized to pair with designs 01&ndash;04</p>
+      </div>
+      <ul class="fields" style="margin-top:22px">
+        <li><span class="k">Design ID</span><span class="v"><code class="id">DAHapttY_Zs</code></span></li>
+        <li><span class="k">Canva link</span><span class="v"><a href="https://www.canva.com/d/bi_ZE5PNcm6bV_J" target="_blank" rel="noopener">https://www.canva.com/d/bi_ZE5PNcm6bV_J</a></span></li>
+        <li><span class="k">Restyle spec</span><span class="v">24&times;6 rider pack: OPEN HOUSE, SOLD, UNDER CONTRACT, COMING SOON, PRICE IMPROVED, QR rider; sized to pair with 01&ndash;04</span></li>
+        <li><span class="k">Audience</span><span class="v">ALL &mdash; pairs with Modern, Legacy, Luxury, and Investor panels</span></li>
+        <li><span class="k">Size</span><span class="v">Riders 24&times;6 &middot; pair with any 18&times;24 main sign</span></li>
+        <li><span class="k">Rename to</span><span class="v">REALTOR ONLY &mdash; Riders &mdash; Open House Set</span></li>
+      </ul>
+      <div class="notice" role="note">
+        <h3>Rename in the Canva editor</h3>
+        <p>This copy still carries the title <strong>YARD SIGNS.pdf</strong> in Canva &mdash; rename it to <strong>REALTOR ONLY &mdash; Riders &mdash; Open House Set</strong> in the Canva editor, because the Canva tool has no rename step. Original source untouched; copies only for delivery.</p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://www.canva.com/d/bi_ZE5PNcm6bV_J" target="_blank" rel="noopener">Open in Canva</a>
+        <button class="btn ghost" type="button" data-copy="https://www.canva.com/d/bi_ZE5PNcm6bV_J">Copy Canva Link</button>
+      </div>
+      <p class="price">Price on inquiry</p>
+      <div class="rule-strip">
+        <strong>Standing rule &mdash; this design</strong>
+        <p>TREC footer space locked (broker name + IABS + license info &mdash; never removed, never covered). Prices never invented. Copies only, originals never edited.</p>
+      </div>
+      <div class="page-cta">
+        <p><strong>Your call:</strong> approve the 12, or send the exact design-site links and the pack gets re-mapped to them.</p>
+      </div>
+    </div>
+    <nav class="pager" aria-label="Page navigation"></nav>
+  </section>
+
+  <!-- ============ 02 SPECS INDEX ============ -->
+  <section class="page" id="page-specs" data-title="02 · Build Specs">
+    <div class="page-frame">
+      <span class="crumb">02 &middot; Build Specs</span>
+      <h1><span class="init init-st">B</span>uild Specs</h1>
+      <p class="lede">
+        Seven recreation build specs covering the design families the specialist sign sites sell &mdash; rebuilt
+        as original PMRG specs in the brand lock, ready to build in Canva on your approval. Each spec lists its
+        layout, colors, fields, size, and audience. Status on all seven: <strong>Build Spec Ready</strong>.
+        These 7 are specs only &mdash; not yet built in Canva.
+      </p>
+      <div class="linkgrid">
+        <a class="cardlink" href="#/bold-block">
+          <span class="cl-num">Design 06</span>
+          <span class="cl-title">For Sale &mdash; Bold Color Block</span>
+          <span class="cl-desc">18&times;24 &mdash; gold block top, black FOR SALE band, agent name + phone, QR.</span>
+          <span class="cl-meta">Build Spec Ready &middot; All</span>
+        </a>
+        <a class="cardlink" href="#/directional">
+          <span class="cl-num">Design 07</span>
+          <span class="cl-title">Directional Arrow Set</span>
+          <span class="cl-desc">18&times;24 arrow + 12&times;18 arrow riders &mdash; OPEN HOUSE arrow, address, high-contrast.</span>
+          <span class="cl-meta">Build Spec Ready &middot; All</span>
+        </a>
+        <a class="cardlink" href="#/aframe">
+          <span class="cl-num">Design 08</span>
+          <span class="cl-title">A-Frame &mdash; Open House / For Sale</span>
+          <span class="cl-desc">Double-sided A-frame layout, same lockup both faces, QR on one face.</span>
+          <span class="cl-meta">Build Spec Ready &middot; All</span>
+        </a>
+        <a class="cardlink" href="#/feather">
+          <span class="cl-num">Design 09</span>
+          <span class="cl-title">Feather Flag &mdash; Open House</span>
+          <span class="cl-desc">Tall feather layout, vertical agent name + OPEN HOUSE, gold/black.</span>
+          <span class="cl-meta">Build Spec Ready &middot; New / Lux</span>
+        </a>
+        <a class="cardlink" href="#/lifecycle">
+          <span class="cl-num">Design 10</span>
+          <span class="cl-title">Lifecycle Set</span>
+          <span class="cl-desc">Coming Soon / Just Listed / Just Sold &mdash; 3 signs, one system, status band swaps, same lockup.</span>
+          <span class="cl-meta">Build Spec Ready &middot; All</span>
+        </a>
+        <a class="cardlink" href="#/lease">
+          <span class="cl-num">Design 11</span>
+          <span class="cl-title">For Lease / For Rent + Commercial</span>
+          <span class="cl-desc">18&times;24 &mdash; FOR LEASE band, rent/lease CTA, QR to application/tour.</span>
+          <span class="cl-meta">Build Spec Ready &middot; Inv / Leg</span>
+        </a>
+        <a class="cardlink" href="#/qrtour">
+          <span class="cl-num">Design 12</span>
+          <span class="cl-title">QR Virtual Tour &mdash; Modern Black/White</span>
+          <span class="cl-desc">18&times;24 &mdash; giant QR center, &ldquo;SCAN FOR VIRTUAL TOUR&rdquo;, agent name + phone, minimal.</span>
+          <span class="cl-meta">Build Spec Ready &middot; New / Lux</span>
+        </a>
+      </div>
+      <div class="page-cta">
+        <p><strong>Your call:</strong> approve the 12, or send the exact design-site links and the pack gets re-mapped to them.</p>
+      </div>
+    </div>
+    <nav class="pager" aria-label="Page navigation"></nav>
+  </section>
+
+  <!-- ============ 06 BOLD BLOCK ============ -->
+  <section class="page" id="page-bold-block" data-title="06 · For Sale — Bold Color Block">
+    <div class="page-frame">
+      <span class="crumb">02 &middot; Build Specs &middot; Design 06</span>
+      <div class="tags">
+        <span class="tag status">Build Spec Ready</span>
+        <span class="tag">All audiences</span>
+        <span class="tag">Spec only &mdash; not built in Canva</span>
+      </div>
+      <h1><span class="init init-st">F</span>or Sale &mdash; Bold Color Block</h1>
+      <p class="lede">The street-stopping panel every sign shop leads with: one huge message block, read from a moving car.</p>
+      <div class="preview" aria-hidden="true">
+        <div class="mini goldblock">
+          <div class="m-head">PATTY MAXINE REALTY GROUP</div>
+          <div class="m-main">FOR SALE</div>
+          <div class="m-sub">LaTosha Letchaw &middot; (940) 535-8977 &middot; QR</div>
+          <div class="m-foot">Broker &middot; IABS &middot; License &mdash; locked</div>
+        </div>
+        <p class="cap">Spec schematic &mdash; not yet built in Canva</p>
+      </div>
+      <ul class="fields" style="margin-top:22px">
+        <li><span class="k">Layout</span><span class="v">Gold block top with the brokerage lockup, black FOR SALE band at maximum scale, agent name + phone band below, QR corner</span></li>
+        <li><span class="k">Colors</span><span class="v">Gold #C6A15B block, black band, white type, black/white/gold only</span></li>
+        <li><span class="k">Fields</span><span class="v">FOR SALE &middot; agent name &middot; phone &middot; QR &middot; brokerage lockup &middot; website &middot; TREC footer space</span></li>
+        <li><span class="k">Size</span><span class="v">18&times;24 &middot; matching riders 24&times;6</span></li>
+        <li><span class="k">Audience</span><span class="v">ALL</span></li>
+        <li><span class="k">Status</span><span class="v">Build Spec Ready &mdash; spec only, not yet built in Canva</span></li>
+      </ul>
+      <p class="price">Price on inquiry</p>
+      <div class="rule-strip">
+        <strong>Standing rule &mdash; this design</strong>
+        <p>TREC footer space locked (broker name + IABS + license info &mdash; never removed, never covered). Prices never invented. Copies only, originals never edited.</p>
+      </div>
+      <div class="page-cta">
+        <p><strong>Your call:</strong> approve the 12, or send the exact design-site links and the pack gets re-mapped to them.</p>
+      </div>
+    </div>
+    <nav class="pager" aria-label="Page navigation"></nav>
+  </section>
+
+  <!-- ============ 07 DIRECTIONAL ============ -->
+  <section class="page" id="page-directional" data-title="07 · Directional Arrow Set">
+    <div class="page-frame">
+      <span class="crumb">02 &middot; Build Specs &middot; Design 07</span>
+      <div class="tags">
+        <span class="tag status">Build Spec Ready</span>
+        <span class="tag">All audiences</span>
+        <span class="tag">Spec only &mdash; not built in Canva</span>
+      </div>
+      <h1><span class="init init-st">D</span>irectional Arrow Set</h1>
+      <p class="lede">Corner-by-corner guidance from the main road to the front yard &mdash; the set that gets open-house traffic actually parked.</p>
+      <div class="preview">
+        <div class="diagram">
+          <div>
+            <svg width="190" height="64" viewBox="0 0 190 64" role="img" aria-label="Arrow sign pointing right reading Open House">
+              <rect x="2" y="10" width="128" height="44" fill="#0B0B0B"/>
+              <polygon points="130,4 184,32 130,60" fill="#0B0B0B"/>
+              <text x="66" y="39" text-anchor="middle" fill="#FFFFFF" font-family="Prata, serif" font-size="15" letter-spacing="2">OPEN HOUSE</text>
+            </svg>
+            <p class="dlabel">Left &middot; Right &middot; Straight variants</p>
+          </div>
+        </div>
+        <p class="cap">Spec schematic &mdash; not yet built in Canva</p>
+      </div>
+      <ul class="fields" style="margin-top:22px">
+        <li><span class="k">Layout</span><span class="v">Oversized arrow panel &mdash; OPEN HOUSE with the arrow pointing the way, address under the message; left, right, and straight-ahead variants in one matched set</span></li>
+        <li><span class="k">Colors</span><span class="v">Black panel, white type, gold #C6A15B edge rule &mdash; high-contrast for distance reading</span></li>
+        <li><span class="k">Fields</span><span class="v">OPEN HOUSE &middot; arrow &middot; address &middot; agent phone &middot; TREC footer space</span></li>
+        <li><span class="k">Size</span><span class="v">18&times;24 arrow signs + 12&times;18 arrow riders</span></li>
+        <li><span class="k">Audience</span><span class="v">ALL</span></li>
+        <li><span class="k">Status</span><span class="v">Build Spec Ready &mdash; spec only, not yet built in Canva</span></li>
+      </ul>
+      <p class="price">Price on inquiry</p>
+      <div class="rule-strip">
+        <strong>Standing rule &mdash; this design</strong>
+        <p>TREC footer space locked (broker name + IABS + license info &mdash; never removed, never covered). Prices never invented. Copies only, originals never edited.</p>
+      </div>
+      <div class="page-cta">
+        <p><strong>Your call:</strong> approve the 12, or send the exact design-site links and the pack gets re-mapped to them.</p>
+      </div>
+    </div>
+    <nav class="pager" aria-label="Page navigation"></nav>
+  </section>
+
+  <!-- ============ 08 A-FRAME ============ -->
+  <section class="page" id="page-aframe" data-title="08 · A-Frame">
+    <div class="page-frame">
+      <span class="crumb">02 &middot; Build Specs &middot; Design 08</span>
+      <div class="tags">
+        <span class="tag status">Build Spec Ready</span>
+        <span class="tag">All audiences</span>
+        <span class="tag">Spec only &mdash; not built in Canva</span>
+      </div>
+      <h1><span class="init init-st">A</span>-Frame &mdash; Open House / For Sale</h1>
+      <p class="lede">The sidewalk sandwich board for the listing&rsquo;s front walk and the model-home entrance &mdash; double-sided, so it works from both directions.</p>
+      <div class="preview">
+        <div class="diagram">
+          <div>
+            <svg width="130" height="94" viewBox="0 0 130 94" role="img" aria-label="A-frame sign">
+              <polygon points="65,4 108,90 84,90 65,42" fill="#0B0B0B"/>
+              <polygon points="65,4 22,90 46,90 65,42" fill="#C6A15B"/>
+              <rect x="42" y="38" width="46" height="28" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="2"/>
+              <text x="65" y="56" text-anchor="middle" fill="#0B0B0B" font-family="Prata, serif" font-size="10">OPEN</text>
+            </svg>
+            <p class="dlabel">Double-sided &middot; same lockup both faces &middot; QR one face</p>
+          </div>
+        </div>
+        <p class="cap">Spec schematic &mdash; not yet built in Canva</p>
+      </div>
+      <ul class="fields" style="margin-top:22px">
+        <li><span class="k">Layout</span><span class="v">Double-sided A-frame layout &mdash; the same lockup on both faces, QR on one face only; editorial Prata headline, gold frame lines, brokerage lockup at the base</span></li>
+        <li><span class="k">Colors</span><span class="v">Black frame, Oyster #F3F1ED insert, gold #C6A15B rules</span></li>
+        <li><span class="k">Fields</span><span class="v">OPEN HOUSE / FOR SALE &middot; date &amp; time &middot; address &middot; agent name &amp; phone &middot; QR (one face) &middot; TREC footer space</span></li>
+        <li><span class="k">Size</span><span class="v">A-frame panel, sized to pair with the 18&times;24 main-sign system &middot; riders 24&times;6 for the yard panel</span></li>
+        <li><span class="k">Audience</span><span class="v">ALL</span></li>
+        <li><span class="k">Status</span><span class="v">Build Spec Ready &mdash; spec only, not yet built in Canva</span></li>
+      </ul>
+      <p class="price">Price on inquiry</p>
+      <div class="rule-strip">
+        <strong>Standing rule &mdash; this design</strong>
+        <p>TREC footer space locked (broker name + IABS + license info &mdash; never removed, never covered). Prices never invented. Copies only, originals never edited.</p>
+      </div>
+      <div class="page-cta">
+        <p><strong>Your call:</strong> approve the 12, or send the exact design-site links and the pack gets re-mapped to them.</p>
+      </div>
+    </div>
+    <nav class="pager" aria-label="Page navigation"></nav>
+  </section>
+
+  <!-- ============ 09 FEATHER FLAG ============ -->
+  <section class="page" id="page-feather" data-title="09 · Feather Flag — Open House">
+    <div class="page-frame">
+      <span class="crumb">02 &middot; Build Specs &middot; Design 09</span>
+      <div class="tags">
+        <span class="tag status">Build Spec Ready</span>
+        <span class="tag">New / Lux</span>
+        <span class="tag">Spec only &mdash; not built in Canva</span>
+      </div>
+      <h1><span class="init init-st">F</span>eather Flag &mdash; Open House</h1>
+      <p class="lede">The tall, moving flag drivers spot two blocks away &mdash; vertical type, planted at the curb on open-house day.</p>
+      <div class="preview">
+        <div class="diagram">
+          <div>
+            <svg width="150" height="180" viewBox="0 0 150 180" role="img" aria-label="Feather flag reading Open House vertically, with the agent name">
+              <line x1="34" y1="10" x2="34" y2="172" stroke="#0B0B0B" stroke-width="4"/>
+              <path d="M34 10 C 84 16, 104 40, 100 78 C 96 112, 66 124, 34 124 Z" fill="#0B0B0B"/>
+              <text x="58" y="34" fill="#C6A15B" font-family="Prata, serif" font-size="15" letter-spacing="3" transform="rotate(90 58 34)">OPEN HOUSE</text>
+              <text x="84" y="34" fill="#F3F1ED" font-family="Noto Sans, sans-serif" font-weight="700" font-size="9" letter-spacing="2" transform="rotate(90 84 34)">LATOSHA LETCHAW</text>
+            </svg>
+            <p class="dlabel">Tall feather format &middot; reads in motion</p>
+          </div>
+        </div>
+        <p class="cap">Spec schematic &mdash; not yet built in Canva</p>
+      </div>
+      <ul class="fields" style="margin-top:22px">
+        <li><span class="k">Layout</span><span class="v">Tall feather layout &mdash; OPEN HOUSE reading vertically alongside the agent name, PM monogram at the crest, brokerage line at the foot</span></li>
+        <li><span class="k">Colors</span><span class="v">Black flag, gold #C6A15B OPEN HOUSE type, white agent name &mdash; gold/black</span></li>
+        <li><span class="k">Fields</span><span class="v">OPEN HOUSE (vertical) &middot; agent name (vertical) &middot; PM monogram &middot; brokerage name &middot; TREC line at the foot</span></li>
+        <li><span class="k">Size</span><span class="v">Tall feather-flag format &middot; pairs with the 18&times;24 main sign and 24&times;6 riders</span></li>
+        <li><span class="k">Audience</span><span class="v">NEW / LUX</span></li>
+        <li><span class="k">Status</span><span class="v">Build Spec Ready &mdash; spec only, not yet built in Canva</span></li>
+      </ul>
+      <p class="price">Price on inquiry</p>
+      <div class="rule-strip">
+        <strong>Standing rule &mdash; this design</strong>
+        <p>TREC footer space locked (broker name + IABS + license info &mdash; never removed, never covered). Prices never invented. Copies only, originals never edited.</p>
+      </div>
+      <div class="page-cta">
+        <p><strong>Your call:</strong> approve the 12, or send the exact design-site links and the pack gets re-mapped to them.</p>
+      </div>
+    </div>
+    <nav class="pager" aria-label="Page navigation"></nav>
+  </section>
+
+  <!-- ============ 10 LIFECYCLE ============ -->
+  <section class="page" id="page-lifecycle" data-title="10 · Lifecycle Set">
+    <div class="page-frame">
+      <span class="crumb">02 &middot; Build Specs &middot; Design 10</span>
+      <div class="tags">
+        <span class="tag status">Build Spec Ready</span>
+        <span class="tag">All audiences</span>
+        <span class="tag">Spec only &mdash; not built in Canva</span>
+      </div>
+      <h1><span class="init init-sw">L</span>ifecycle Set &mdash; Coming Soon / Just Listed / Just Sold</h1>
+      <p class="lede">One design system, three moments. The panel evolves with the listing so the farm sees the full story arc on the same sign.</p>
+      <div class="preview" aria-hidden="true">
+        <div class="riders">
+          <div class="rider goldr">COMING SOON</div>
+          <div class="rider alt">JUST LISTED</div>
+          <div class="rider">JUST SOLD</div>
+        </div>
+        <p class="cap">3 signs, one system &mdash; the status band swaps, the lockup stays</p>
+      </div>
+      <ul class="fields" style="margin-top:22px">
+        <li><span class="k">Layout</span><span class="v">3 signs, one system &mdash; a shared master panel where only the status band swaps (COMING SOON, then JUST LISTED, then JUST SOLD) over the same photo and the same lockup</span></li>
+        <li><span class="k">Colors</span><span class="v">Gold band for Coming Soon, white for Just Listed, black for Just Sold &mdash; gold #C6A15B frame throughout</span></li>
+        <li><span class="k">Fields</span><span class="v">Status headline &middot; property photo &middot; agent name &amp; phone &middot; brokerage lockup &middot; QR &middot; TREC footer space</span></li>
+        <li><span class="k">Size</span><span class="v">Main signs 18&times;24 (set of 3) &middot; status riders 24&times;6</span></li>
+        <li><span class="k">Audience</span><span class="v">ALL</span></li>
+        <li><span class="k">Status</span><span class="v">Build Spec Ready &mdash; spec only, not yet built in Canva</span></li>
+      </ul>
+      <p class="price">Price on inquiry</p>
+      <div class="rule-strip">
+        <strong>Standing rule &mdash; this design</strong>
+        <p>TREC footer space locked (broker name + IABS + license info &mdash; never removed, never covered). Prices never invented. Copies only, originals never edited.</p>
+      </div>
+      <div class="page-cta">
+        <p><strong>Your call:</strong> approve the 12, or send the exact design-site links and the pack gets re-mapped to them.</p>
+      </div>
+    </div>
+    <nav class="pager" aria-label="Page navigation"></nav>
+  </section>
+
+  <!-- ============ 11 LEASE ============ -->
+  <section class="page" id="page-lease" data-title="11 · For Lease / For Rent + Commercial">
+    <div class="page-frame">
+      <span class="crumb">02 &middot; Build Specs &middot; Design 11</span>
+      <div class="tags">
+        <span class="tag status">Build Spec Ready</span>
+        <span class="tag">Inv / Leg</span>
+        <span class="tag">Spec only &mdash; not built in Canva</span>
+      </div>
+      <h1><span class="init init-st">F</span>or Lease / For Rent + Commercial</h1>
+      <p class="lede">The rental and commercial counterpart to the For Sale panel &mdash; built for landlords, leasing agents, and investor portfolios.</p>
+      <div class="preview" aria-hidden="true">
+        <div class="mini goldblock">
+          <div class="m-head">PATTY MAXINE REALTY GROUP</div>
+          <div class="m-main">FOR LEASE</div>
+          <div class="m-sub">Call for terms &middot; QR to application / tour</div>
+          <div class="m-foot">Broker &middot; IABS &middot; License &mdash; locked</div>
+        </div>
+        <p class="cap">Spec schematic &mdash; not yet built in Canva</p>
+      </div>
+      <ul class="fields" style="margin-top:22px">
+        <li><span class="k">Layout</span><span class="v">Gold header lockup, FOR LEASE band, rent/lease call-to-action strip, QR to the application/tour, contact band at the base</span></li>
+        <li><span class="k">Colors</span><span class="v">Gold #C6A15B header, white field, black type and footer band</span></li>
+        <li><span class="k">Fields</span><span class="v">FOR LEASE / FOR RENT &middot; rent/lease CTA &middot; QR to application/tour &middot; address &middot; contact name &amp; phone &middot; brokerage lockup &middot; TREC footer space</span></li>
+        <li><span class="k">Size</span><span class="v">18&times;24 &middot; detail riders 24&times;6 (AVAILABLE NOW / SPACE AVAILABLE)</span></li>
+        <li><span class="k">Audience</span><span class="v">INV / LEG</span></li>
+        <li><span class="k">Status</span><span class="v">Build Spec Ready &mdash; spec only, not yet built in Canva</span></li>
+      </ul>
+      <p class="price">Price on inquiry</p>
+      <div class="rule-strip">
+        <strong>Standing rule &mdash; this design</strong>
+        <p>TREC footer space locked (broker name + IABS + license info &mdash; never removed, never covered). Prices and rents never invented. Copies only, originals never edited.</p>
+      </div>
+      <div class="page-cta">
+        <p><strong>Your call:</strong> approve the 12, or send the exact design-site links and the pack gets re-mapped to them.</p>
+      </div>
+    </div>
+    <nav class="pager" aria-label="Page navigation"></nav>
+  </section>
+
+  <!-- ============ 12 QR TOUR ============ -->
+  <section class="page" id="page-qrtour" data-title="12 · QR Virtual Tour">
+    <div class="page-frame">
+      <span class="crumb">02 &middot; Build Specs &middot; Design 12</span>
+      <div class="tags">
+        <span class="tag status">Build Spec Ready</span>
+        <span class="tag">New / Lux</span>
+        <span class="tag">Spec only &mdash; not built in Canva</span>
+      </div>
+      <h1><span class="init init-st">Q</span>R Virtual Tour &mdash; Modern Black/White</h1>
+      <p class="lede">The scan-first sign: a minimal black-and-white panel where the QR code is the headline act and the tour starts on the buyer&rsquo;s phone.</p>
+      <div class="preview" aria-hidden="true">
+        <div class="mini qrbig">
+          <div class="m-head">PATTY MAXINE REALTY GROUP</div>
+          <div class="m-qr"></div>
+          <div class="m-main" style="padding-top:6px">SCAN FOR VIRTUAL TOUR</div>
+          <div class="m-sub">LaTosha Letchaw &middot; (940) 535-8977</div>
+          <div class="m-foot">Broker &middot; IABS &middot; License &mdash; locked</div>
+        </div>
+        <p class="cap">Spec schematic &mdash; not yet built in Canva</p>
+      </div>
+      <ul class="fields" style="margin-top:22px">
+        <li><span class="k">Layout</span><span class="v">Modern black/white panel &mdash; giant QR at the center, &ldquo;SCAN FOR VIRTUAL TOUR&rdquo; under it, agent name + phone along the base, minimal copy throughout</span></li>
+        <li><span class="k">Colors</span><span class="v">Black / white only, single gold #C6A15B frame &mdash; no other color</span></li>
+        <li><span class="k">Fields</span><span class="v">SCAN FOR VIRTUAL TOUR &middot; giant QR (virtual tour link) &middot; agent name &amp; phone &middot; website &middot; brokerage lockup &middot; TREC footer space</span></li>
+        <li><span class="k">Size</span><span class="v">18&times;24 &middot; QR rider 24&times;6 for any panel in the pack</span></li>
+        <li><span class="k">Audience</span><span class="v">NEW / LUX</span></li>
+        <li><span class="k">Status</span><span class="v">Build Spec Ready &mdash; spec only, not yet built in Canva</span></li>
+      </ul>
+      <p class="price">Price on inquiry</p>
+      <div class="rule-strip">
+        <strong>Standing rule &mdash; this design</strong>
+        <p>TREC footer space locked (broker name + IABS + license info &mdash; never removed, never covered). Prices never invented. Copies only, originals never edited.</p>
+      </div>
+      <div class="page-cta">
+        <p><strong>Your call:</strong> approve the 12, or send the exact design-site links and the pack gets re-mapped to them.</p>
+      </div>
+    </div>
+    <nav class="pager" aria-label="Page navigation"></nav>
+  </section>
+
+  <!-- ============ 03 REFERENCE & RULES ============ -->
+  <section class="page" id="page-reference" data-title="03 · Reference & Rules">
+    <div class="page-frame">
+      <span class="crumb">03 &middot; Reference &amp; Rules</span>
+      <h1><span class="init init-st">R</span>eference &amp; Rules</h1>
+      <p class="lede">
+        <span class="reftag">Reference only &mdash; not LaTosha&rsquo;s links, not PMRG pages.</span><br />
+        These specialist sign sites were studied for the design families they sell, so the pack covers the
+        full range a realtor would expect to find.
+      </p>
+      <ul class="ref-list">
+        <li>
+          <span class="r-name">Signs.com &mdash; Real Estate Yard Signs</span>
+          <span class="r-what">Studied for: for sale signs, directional signs, open house signs, and rider signs.</span>
+          <span class="r-link"><a href="https://www.signs.com/real-estate-yard-signs/" target="_blank" rel="noopener">https://www.signs.com/real-estate-yard-signs/</a></span>
+        </li>
+        <li>
+          <span class="r-name">Vistaprint &mdash; Open-House Signs</span>
+          <span class="r-what">Studied for: yard signs, A-frame signs, feather flags, and directional signs for open houses.</span>
+        </li>
+        <li>
+          <span class="r-name">BuildASign</span>
+          <span class="r-what">Studied for: corrugated real-estate signs and standard real-estate panel formats.</span>
+        </li>
+        <li>
+          <span class="r-name">SignsOnTheCheap</span>
+          <span class="r-what">Studied for: budget yard-sign formats and rider pairings.</span>
+        </li>
+        <li>
+          <span class="r-name">Dee Sign</span>
+          <span class="r-what">Studied for: franchise-style brokerage sign systems and matched rider programs.</span>
+        </li>
+        <li>
+          <span class="r-name">Etsy &mdash; Canva Bundles</span>
+          <span class="r-what">Market reference only: how Canva yard-sign template bundles are packaged and priced by other sellers.</span>
+        </li>
+      </ul>
+
+      <div class="notice" role="note">
+        <h3>Stated plainly &mdash; originality</h3>
+        <p>
+          <strong>No artwork was copied from these sites.</strong> Only categories and layout types were
+          studied. Every PMRG version in this pack is an original build, drawn from your own source
+          sign and the brand lock &mdash; nothing here reproduces another company&rsquo;s design.
+        </p>
+      </div>
+
+      <div class="notice" role="note">
+        <h3>Stated plainly &mdash; the links you sent</h3>
+        <p>
+          LaTosha&rsquo;s exact digest-chat links were not found in the digest files/chats searched,
+          so this pack was mapped from the specialist sign sites above. If the sites she sent differ,
+          the pack gets re-mapped to them &mdash; send the exact design-site links and the re-map happens
+          design for design.
+        </p>
+      </div>
+
+      <h2 style="margin-top:32px">Standing rules &mdash; on every design</h2>
+      <ul class="rules-list">
+        <li><strong>TREC footer space locked:</strong> broker name + IABS + license info on every panel and rider layout &mdash; never removed, never covered by a rider, photo, or QR placement in any edit.</li>
+        <li><strong>Prices NEVER invented:</strong> price-on-inquiry on all 12 designs until LaTosha rules &mdash; no prices are listed, set, or implied.</li>
+        <li><strong>Sizes:</strong> main signs 18&times;24, riders 24&times;6 (directional arrow riders 12&times;18).</li>
+        <li><strong>Copies only:</strong> originals are never edited &mdash; the source sign DAHAlk7rs34 stays untouched; all delivery happens on duplicates.</li>
+        <li><strong>Investor copy:</strong> compliance-safe only &mdash; no guaranteed returns, no misleading wholesale claims.</li>
+      </ul>
+
+      <div class="rule-strip">
+        <strong>TREC footer &mdash; locked in all 12</strong>
+        <p>Broker Name &middot; IABS &middot; License Information &mdash; locked footer space on every template: the 5 live copies and the 7 build specs.</p>
+      </div>
+
+      <div class="page-cta">
+        <p><strong>Your call:</strong> approve the 12, or send the exact design-site links and the pack gets re-mapped to them. Reply in the chat &mdash; nothing prints or ships until you say so.</p>
+      </div>
+    </div>
+    <nav class="pager" aria-label="Page navigation"></nav>
+  </section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Canva link copied.</div>
+
+<script>
+  (function(){
+    /* ---------- Page order for Prev / Next ---------- */
+    var ORDER = [
+      { id:'overview',    label:'00 · Overview' },
+      { id:'live',        label:'01 · Live in Canva' },
+      { id:'modern',      label:'01 · Modern' },
+      { id:'legacy',      label:'02 · Legacy / Classic' },
+      { id:'luxury',      label:'03 · Luxury Black-Gold' },
+      { id:'investor',     label:'04 · Investor / Wholesale-Legal' },
+      { id:'riders',      label:'05 · Open House Rider Set' },
+      { id:'specs',       label:'02 · Build Specs' },
+      { id:'bold-block',  label:'06 · For Sale — Bold Color Block' },
+      { id:'directional', label:'07 · Directional Arrow Set' },
+      { id:'aframe',      label:'08 · A-Frame' },
+      { id:'feather',     label:'09 · Feather Flag' },
+      { id:'lifecycle',   label:'10 · Lifecycle Set' },
+      { id:'lease',       label:'11 · For Lease / Commercial' },
+      { id:'qrtour',      label:'12 · QR Virtual Tour' },
+      { id:'reference',   label:'03 · Reference & Rules' }
+    ];
+
+    /* Build Prev / Next links into every page */
+    var pages = {};
+    ORDER.forEach(function(p){ pages[p.id] = document.getElementById('page-' + p.id); });
+    ORDER.forEach(function(p, i){
+      var page = pages[p.id];
+      if (!page) return;
+      var pager = page.querySelector('.pager');
+      if (!pager) return;
+      var html = '';
+      if (i > 0){
+        var prev = ORDER[i-1];
+        html += '<a class="pager-link prev" href="#/' + prev.id + '"><span class="dir">&larr; Previous page</span><span class="ttl">' + prev.label + '</span></a>';
+      } else {
+        html += '<span class="pager-spacer"></span>';
+      }
+      if (i < ORDER.length - 1){
+        var next = ORDER[i+1];
+        html += '<a class="pager-link next" href="#/' + next.id + '"><span class="dir">Next page &rarr;</span><span class="ttl">' + next.label + '</span></a>';
+      } else {
+        html += '<span class="pager-spacer"></span>';
+      }
+      pager.innerHTML = html;
+    });
+
+    /* ---------- Routing: one page at a time ---------- */
+    var navLinks = document.querySelectorAll('[data-nav]');
+    function currentId(){
+      var h = (location.hash || '').replace(/^#\/?/, '');
+      for (var i = 0; i < ORDER.length; i++){ if (ORDER[i].id === h) return h; }
+      return 'overview';
+    }
+    function showPage(){
+      var id = currentId();
+      ORDER.forEach(function(p){
+        if (pages[p.id]) pages[p.id].classList.toggle('active', p.id === id);
+      });
+      for (var i = 0; i < navLinks.length; i++){
+        navLinks[i].classList.toggle('active', navLinks[i].getAttribute('data-nav') === id);
+      }
+      closeDrawer();
+      window.scrollTo(0, 0);
+      var main = document.getElementById('main');
+      if (main) main.scrollTop = 0;
+    }
+    window.addEventListener('hashchange', showPage);
+
+    /* ---------- Mobile drawer ---------- */
+    var sidebar = document.getElementById('sidebar');
+    var scrim = document.getElementById('scrim');
+    var openBtn = document.getElementById('menuOpen');
+    var closeBtn = document.getElementById('menuClose');
+    function openDrawer(){
+      sidebar.classList.add('open');
+      scrim.classList.add('show');
+      openBtn.setAttribute('aria-expanded','true');
+    }
+    function closeDrawer(){
+      sidebar.classList.remove('open');
+      scrim.classList.remove('show');
+      openBtn.setAttribute('aria-expanded','false');
+    }
+    openBtn.addEventListener('click', openDrawer);
+    closeBtn.addEventListener('click', closeDrawer);
+    scrim.addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeDrawer(); });
+
+    showPage();
+
+    /* ---------- Copy Link buttons ---------- */
+    var toast = document.getElementById('toast');
+    var toastTimer = null;
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2400);
+    }
+    function copyText(text, done){
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+      } else { fallback(); }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch(e){}
+        document.body.removeChild(ta);
+        done();
+      }
+    }
+    var copyBtns = document.querySelectorAll('[data-copy]');
+    for (var i = 0; i < copyBtns.length; i++){
+      copyBtns[i].addEventListener('click', function(){
+        var link = this.getAttribute('data-copy');
+        copyText(link, function(){ showToast('Canva link copied: ' + link); });
+      });
+    }
+  })();
+</script>
+</body>
+</html>
