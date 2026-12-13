@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>LaTosha Letchaw — Buy &amp; Sell in DFW | Patty Maxine Realty Group</title>
+    <meta name="description" content="LaTosha Letchaw, Associate Broker and Founder of Patty Maxine Realty Group, powered by eXp Realty, LLC. Client-facing page for DFW buyers and sellers — with detailed buyer and seller lists and FAQ. Mesquite, TX · Serving Dallas–Fort Worth." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pinyon+Script&family=Prata&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --white:#FFFFFF;
+        --oyster:#F3F1ED;
+        --oyster-deep:#EDEEEB;
+        --line:#DDDCD6;
+        --ink:#1A1A1A;
+        --ink-soft:#454545;
+        --ink-faint:#6B6B66;
+        --gold:#C6A15B;
+        --gold-dark:#9A7B3F;
+        --black:#111111;
+        --serif:"Prata", Georgia, serif;
+        --script:"Pinyon Script", "Apple Chancery", "Brush Script MT", "Segoe Script", cursive;
+        --sans:"Noto Sans", -apple-system, "Segoe UI", sans-serif;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0; background:var(--oyster); color:var(--ink);
+        font-family:var(--sans); font-size:16px; line-height:1.65;
+        -webkit-font-smoothing:antialiased;
+      }
+      img{max-width:100%; display:block}
+      a{color:var(--ink)}
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+      .wrap{max-width:1100px; margin:0 auto; padding:0 24px}
+
+      /* Script initial — inline, capital glyph, on the emphasis word only.
+         Always the UPPERCASE letter: Pinyon Script's lowercase glyphs render
+         tiny and illegible at headline size (p reads as a slash, s as a J),
+         which is why the exported HTML looked different from the Space. */
+      .si{font-family:var(--script); font-weight:400; color:var(--gold-dark);
+          font-size:1.5em; line-height:.7; margin-right:.05em; vertical-align:baseline}
+      .on-dark .si{color:var(--gold)}
+
+      /* ---------- Top strip ---------- */
+      .strip{background:var(--black); color:var(--white); text-align:center; padding:11px 16px;
+        font-size:12px; font-weight:600; letter-spacing:.22em}
+      .strip .dot{color:var(--gold); padding:0 4px}
+
+      /* ---------- Frame ---------- */
+      .frame{background:var(--white); border-top:3px solid var(--gold)}
+
+      /* ---------- Hero ---------- */
+      .hero{padding:52px 0 0}
+      .hero-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:start}
+      .lockup{font-family:var(--serif); letter-spacing:.28em; font-size:13px; margin:0}
+      .lockup-rule{width:64px; height:2px; background:var(--gold); margin:12px 0 28px}
+      .hero h1{font-family:var(--serif); font-weight:400; font-size:clamp(40px,6vw,62px);
+        line-height:1.12; margin:0 0 6px}
+      .hero .name-line{font-family:var(--serif); font-size:clamp(21px,3vw,26px); margin:0 0 4px}
+      .hero .role{font-size:13px; font-weight:700; letter-spacing:.18em; color:var(--gold-dark); margin:0 0 20px}
+      .hero .lede{font-size:18px; color:var(--ink-soft); max-width:560px; margin:0 0 26px}
+      .hero .lede strong{color:var(--ink)}
+      .cred-row{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 30px; padding:0; list-style:none}
+      .cred-row li{font-size:13px; font-weight:600; letter-spacing:.04em; border:1px solid var(--line);
+        padding:8px 13px; background:var(--white)}
+      .cred-row li b{color:var(--gold-dark); font-weight:700}
+      .cta-row{display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:44px}
+      .btn{display:inline-flex; align-items:center; justify-content:center; text-decoration:none;
+        font-weight:700; font-size:15.5px; padding:14px 28px; min-height:52px; cursor:pointer; border:0}
+      .btn-gold{background:var(--gold); color:var(--black)}
+      .btn-gold:hover{background:#B28F4C}
+      .btn-outline{background:var(--white); color:var(--ink); border:1.5px solid var(--ink)}
+      .btn-outline:hover{border-color:var(--gold-dark); color:var(--gold-dark)}
+      .btn:active{transform:scale(.98)}
+      .hero-photo{margin:0}
+      .hero-photo img{width:100%; height:520px; object-fit:cover; object-position:top center;
+        border:1px solid var(--line); border-bottom:0}
+      .hero-photo figcaption{font-size:13px; color:var(--ink-faint); padding:10px 2px 0; text-align:left}
+      .path-bar{display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--line); border-bottom:0; margin-top:40px}
+      .path-bar a{display:flex; align-items:center; justify-content:space-between; gap:12px;
+        text-decoration:none; padding:20px 24px; min-height:64px; background:var(--oyster)}
+      .path-bar a + a{border-left:1px solid var(--line)}
+      .path-bar .t{font-family:var(--serif); font-size:20px}
+      .path-bar .s{display:block; font-family:var(--sans); font-size:13.5px; color:var(--ink-soft)}
+      .path-bar .arrow{color:var(--gold-dark); font-size:22px; font-weight:700}
+
+      /* ---------- Sections ---------- */
+      section{padding:68px 0}
+      .bg-oyster{background:var(--oyster)}
+      .bg-white{background:var(--white)}
+      .sec-head{max-width:700px; margin-bottom:38px}
+      .sec-head.center{margin-left:auto; margin-right:auto; text-align:center}
+      .sec-head.center .lockup-rule{margin-left:auto; margin-right:auto}
+      .kicker{font-size:12.5px; font-weight:700; letter-spacing:.22em; color:var(--gold-dark); margin:0 0 12px}
+      .sec-head h2{font-family:var(--serif); font-weight:400; font-size:clamp(30px,4.4vw,42px); line-height:1.18; margin:0 0 12px}
+      .sec-head p{margin:0; color:var(--ink-soft); font-size:17px}
+      .gold-rule{height:1px; background:var(--gold); border:0; margin:0}
+
+      /* ---------- Watch / Video ---------- */
+      .watch-grid{display:grid; grid-template-columns:.82fr 1.18fr; gap:48px; align-items:center}
+      .video-card{margin:0; max-width:420px}
+      .video-frame{border:1px solid var(--gold); background:var(--black); padding:8px}
+      .video-frame video{width:100%; aspect-ratio:4/5; max-height:560px; object-fit:cover; display:block; background:var(--black)}
+      .video-card figcaption{font-size:13.5px; color:var(--ink-faint); padding-top:12px}
+      .video-card figcaption strong{color:var(--ink)}
+      .watch-copy .sec-head{margin-bottom:20px}
+      .watch-points{list-style:none; margin:0 0 28px; padding:0; display:grid; gap:0; border-top:1px solid var(--line)}
+      .watch-points li{padding:15px 0 15px 20px; border-bottom:1px solid var(--line); position:relative; color:var(--ink-soft); font-size:15.5px}
+      .watch-points li::before{content:""; position:absolute; left:0; top:24px; width:7px; height:7px; background:var(--gold); transform:rotate(45deg)}
+      .watch-points li strong{color:var(--ink); font-family:var(--serif); font-weight:400; font-size:17px; margin-right:6px}
+      .silent-note{font-size:13px; font-weight:700; letter-spacing:.16em; color:var(--gold-dark); margin:0 0 14px}
+
+      /* ---------- Path toggle ---------- */
+      .toggle{display:flex; gap:0; border:1.5px solid var(--ink); width:fit-content; max-width:100%; margin-bottom:36px; background:var(--white)}
+      .toggle button{flex:1 1 auto; border:0; background:transparent; font-family:var(--sans);
+        font-size:15.5px; font-weight:700; padding:13px 26px; min-height:52px; cursor:pointer; color:var(--ink)}
+      .toggle button[aria-selected="true"]{background:var(--black); color:var(--white)}
+      .toggle button:focus-visible, a:focus-visible, .btn:focus-visible{outline:2px solid var(--gold-dark); outline-offset:2px}
+      .panel[hidden]{display:none}
+      .panel-grid{display:grid; grid-template-columns:.9fr 1.1fr; gap:44px; align-items:start}
+      .panel-photo{margin:0; position:sticky; top:24px}
+      .panel-photo img{width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; border:1px solid var(--line)}
+      .panel-photo figcaption{font-size:13.5px; color:var(--ink-faint); padding-top:10px}
+      .panel-photo figcaption strong{color:var(--ink)}
+      .steps{list-style:none; margin:0; padding:0; counter-reset:step}
+      .steps li{position:relative; padding:0 0 26px 64px}
+      .steps li:last-child{padding-bottom:4px}
+      .steps li::before{content:""; position:absolute; left:21px; top:46px; bottom:2px; width:1px; background:var(--line)}
+      .steps li:last-child::before{display:none}
+      .steps .node{position:absolute; left:0; top:0; width:43px; height:43px; border-radius:50%;
+        background:var(--white); border:1.5px solid var(--gold); color:var(--gold-dark);
+        display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:18px}
+      .steps h3{font-family:var(--serif); font-weight:400; font-size:22px; margin:4px 0 5px}
+      .steps p{margin:0; color:var(--ink-soft); font-size:15.5px; max-width:520px}
+      .panel-note{margin-top:8px; border:1px solid var(--gold); background:var(--oyster); padding:18px 20px; font-size:15.5px}
+      .panel-note strong{font-family:var(--serif); font-weight:400; font-size:18px; display:block; margin-bottom:4px}
+      .panel-note p{margin:0; color:var(--ink-soft)}
+
+      /* ---------- Specialties ---------- */
+      .spec-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:0; border:1px solid var(--line); background:var(--white)}
+      .spec{padding:28px 26px 30px; border-left:1px solid var(--line)}
+      .spec:first-child{border-left:0}
+      .spec .num{font-family:var(--serif); color:var(--gold-dark); font-size:15px; letter-spacing:.08em}
+      .spec h3{font-family:var(--serif); font-weight:400; font-size:22px; margin:8px 0 8px}
+      .spec p{margin:0; color:var(--ink-soft); font-size:15px}
+
+      /* ---------- About ---------- */
+      .about-grid{display:grid; grid-template-columns:1fr 1.35fr; gap:48px; align-items:start}
+      .about-photo{margin:0}
+      .about-photo img{width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; border:1px solid var(--line)}
+      .about-photo figcaption{font-size:13.5px; color:var(--ink-faint); padding-top:10px}
+      .about-copy p{margin:0 0 16px; color:var(--ink-soft); font-size:16.5px}
+      .about-copy p strong{color:var(--ink)}
+      .about-copy .pull{font-family:var(--serif); font-size:23px; line-height:1.4; color:var(--ink);
+        border-left:3px solid var(--gold); padding-left:20px; margin:26px 0}
+      .fact-list{list-style:none; margin:22px 0 0; padding:20px 0 0; border-top:1px solid var(--line);
+        display:grid; grid-template-columns:1fr 1fr; gap:10px 28px}
+      .fact-list li{font-size:14.5px; color:var(--ink-soft); padding-left:18px; position:relative}
+      .fact-list li::before{content:""; position:absolute; left:0; top:9px; width:7px; height:7px; background:var(--gold); transform:rotate(45deg)}
+      .fact-list li strong{color:var(--ink)}
+
+      /* ---------- Areas ---------- */
+      .areas{display:flex; flex-wrap:wrap; gap:9px; list-style:none; margin:0; padding:0}
+      .areas li{border:1px solid var(--line); background:var(--white); padding:10px 16px; font-size:14.5px; font-weight:600}
+      .areas li.home{border-color:var(--gold); background:var(--black); color:var(--white)}
+      .areas li.home b{color:var(--gold)}
+
+      /* ---------- FAQ ---------- */
+      .faq{max-width:820px}
+      .faq details{border-bottom:1px solid var(--line); background:var(--white); padding:0 22px}
+      .faq details:first-of-type{border-top:1px solid var(--line)}
+      .faq summary{cursor:pointer; font-family:var(--serif); font-size:19px; padding:18px 30px 18px 0;
+        position:relative; list-style:none; min-height:52px; display:flex; align-items:center}
+      .faq summary::-webkit-details-marker{display:none}
+      .faq summary::after{content:"+"; position:absolute; right:2px; color:var(--gold-dark); font-size:24px; font-family:var(--sans)}
+      .faq details[open ] summary::after{content:"–"}
+      .faq details p{margin:0; padding:0 0 20px; color:var(--ink-soft); font-size:15.5px; max-width:680px}
+
+      /* ---------- CTA band ---------- */
+      .cta-band{background:var(--black); color:var(--white)}
+      .cta-band .wrap{text-align:center}
+      .cta-band h2{font-family:var(--serif); font-weight:400; font-size:clamp(30px,4.6vw,44px); line-height:1.18; margin:0 auto 14px; max-width:700px}
+      .cta-band p{color:#CFCFC9; max-width:580px; margin:0 auto 28px; font-size:17px}
+      .cta-band .call-line{margin:16px 0 0; font-size:15px; color:#CFCFC9}
+      .cta-band .call-line a{color:var(--white); font-weight:700; text-decoration:none}
+      .cta-band .mail-line{margin:4px 0 0; font-size:15px; color:#CFCFC9}
+      .cta-band .mail-line a{color:var(--gold); font-weight:600}
+
+      /* ---------- Footer ---------- */
+      footer{background:var(--oyster); padding:34px 0 40px}
+      footer .exact{font-size:14px; font-weight:600; text-align:center; margin:0 0 10px}
+      footer .fine{font-size:12.5px; color:var(--ink-faint); margin:0 auto; max-width:840px; text-align:center}
+
+      /* ---------- Responsive ---------- */
+      @media (max-width:900px){
+        .watch-grid{grid-template-columns:1fr; gap:30px}
+        .video-card{max-width:400px}
+        .hero-grid{grid-template-columns:1fr; gap:28px}
+        .hero-photo{max-width:480px}
+        .hero-photo img{height:400px}
+        .panel-grid{grid-template-columns:1fr; gap:28px}
+        .panel-photo{position:static; max-width:560px}
+        .spec-grid{grid-template-columns:1fr}
+        .spec{border-left:0; border-top:1px solid var(--line)}
+        .spec:first-child{border-top:0}
+        .about-grid{grid-template-columns:1fr; gap:28px}
+      }
+      @media (max-width:620px){
+        body{font-size:15.5px}
+        section{padding:50px 0}
+        .hero{padding-top:36px}
+        .path-bar{grid-template-columns:1fr}
+        .path-bar a + a{border-left:0; border-top:1px solid var(--line)}
+        .toggle{width:100%}
+        .toggle button{padding:13px 10px; font-size:14.5px}
+        .fact-list{grid-template-columns:1fr}
+        .cta-row{margin-bottom:32px}
+        .strip{font-size:10.5px; letter-spacing:.14em}
+      }
+
+      /* ---------- Detailed checklists (in Two Paths) ---------- */
+      .detail-check{margin-top:28px; background:var(--white); border:1px solid var(--line); padding:24px 24px 8px}
+      .detail-check h3{font-family:var(--serif); font-weight:400; font-size:22px; margin:0 0 4px}
+      .detail-check .dc-intro{color:var(--ink-soft); font-size:15px; margin:0 0 18px}
+      .check-grid{display:grid; grid-template-columns:1fr 1fr; gap:0 28px}
+      @media(max-width:700px){.check-grid{grid-template-columns:1fr}}
+      .check-group{margin-bottom:18px}
+      .check-group h4{font-size:12.5px; font-weight:700; letter-spacing:.16em; color:var(--gold-dark); margin:0 0 10px; padding-bottom:8px; border-bottom:1px solid var(--line)}
+      .check-list{list-style:none; margin:0; padding:0}
+      .check-list li{position:relative; padding:7px 0 7px 22px; font-size:14.5px; color:var(--ink-soft); border-bottom:1px solid #EFEDE8}
+      .check-list li:last-child{border-bottom:0}
+      .check-list li::before{content:""; position:absolute; left:2px; top:13px; width:7px; height:7px; background:var(--gold); transform:rotate(45deg)}
+      .check-list li strong{color:var(--ink)}
+
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        .btn{transition:none}
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="strip">PATTY MAXINE REALTY GROUP <span class="dot">|</span> BUY <span class="dot">•</span> INVEST <span class="dot">•</span> SELL</div>
+
+    <div class="frame">
+      <!-- ============ HERO / AGENT PROFILE ============ -->
+      <header class="hero">
+        <div class="wrap">
+          <div class="hero-grid">
+            <div>
+              <p class="lockup">PATTY MAXINE REALTY GROUP</p>
+              <div class="lockup-rule" aria-hidden="true"></div>
+              <h1><span class="si">H</span>omes built on legacy.</h1>
+              <p class="name-line">LaTosha Letchaw</p>
+              <p class="role">ASSOCIATE BROKER · FOUNDER · YOUR FAVORITE HOMEGIRL</p>
+              <p class="lede">I help Dallas–Fort Worth <strong>buyers</strong> get ready — credit, budget, and a plan — and <strong>sellers</strong> launch with a strategy, not just a listing. From Mesquite, serving the whole metroplex.</p>
+              <ul class="cred-row">
+                <li>TX Broker Lic <b>#706083-B</b></li>
+                <li>Powered by <b>eXp Realty, LLC</b></li>
+                <li>Mesquite, TX · <b>Serving DFW</b></li>
+              </ul>
+              <div class="cta-row">
+                <a class="btn btn-gold" href="https://www.pattymaxine.com/book">Book Your Free Consult</a>
+                <a class="btn btn-outline" href="tel:+19405358977">Call (940) 535-8977</a>
+              </div>
+            </div>
+            <figure class="hero-photo">
+              <img src="https://pattymaxine.github.io/assets/agent-webpage-buyers-sellers-af72c4ccc629.jpg" alt="LaTosha Letchaw, Associate Broker with Patty Maxine Realty Group, seated at her desk in a black blazer, smiling with open hands" width="1290" height="1613" />
+              <figcaption>LaTosha Letchaw — Patty Maxine Realty Group, powered by eXp Realty, LLC.</figcaption>
+            </figure>
+          </div>
+
+          <nav class="path-bar" aria-label="Choose your path">
+            <a href="#path">
+              <span><span class="t">I'm Buying</span><span class="s">First home, new construction, or your next move — start with a readiness plan.</span></span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#path">
+              <span><span class="t">I'm Selling</span><span class="s">The Legacy Listing approach — priced, prepared, and launched on purpose.</span></span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <!-- ============ IN ACTION — SILENT VIDEO ============ -->
+      <section class="bg-white" id="watch" aria-labelledby="watch-h" style="padding-bottom:56px">
+        <div class="wrap">
+          <div class="watch-grid">
+            <figure class="video-card">
+              <div class="video-frame">
+                <video id="work-video" autoplay muted loop playsinline controls preload="metadata" poster="https://pattymaxine.github.io/assets/agent-webpage-buyers-sellers-d37d5723bd8f.jpg" aria-label="Silent video of LaTosha Letchaw working as a realtor — welcoming buyers at a home's front door and reviewing paperwork with clients at a closing table">
+                  <source src="https://pattymaxine.github.io/assets/agent-webpage-buyers-sellers-b62613fce356.mp4" type="video/mp4" />
+                  Your browser does not support video playback. LaTosha Letchaw welcomes buyers at a DFW home and works with clients at the closing table.
+                </video>
+              </div>
+              <figcaption><strong>At work, not on stage.</strong> Welcoming buyers at the front door and sitting with clients at the closing table — the two moments this work is really about.</figcaption>
+            </figure>
+            <div class="watch-copy">
+              <div class="sec-head">
+                <p class="kicker">PATTY MAXINE REALTY GROUP · IN ACTION</p>
+                <h2 id="watch-h">See me <span class="si">W</span>orking for my clients</h2>
+                <p>Patty Maxine Realty Group — named for my grandmothers, Patty Johnson and Maxine Rogers, and powered by eXp Realty, LLC — exists for one thing: helping DFW families buy, invest, and sell their way into legacy. No sound needed. This is the work, as it actually happens.</p>
+              </div>
+              <p class="silent-note">SILENT FILM · LOOPS · NO CAPTIONS BURNED IN</p>
+              <ul class="watch-points">
+                <li><strong>For buyers</strong> — readiness first: credit, budget, and a plan, then tours and offers written to protect your equity.</li>
+                <li><strong>For sellers</strong> — the Legacy Listing: priced, prepared, and launched on purpose, from front-door first impression to closing.</li>
+                <li><strong>For investors</strong> — local guidance across Mesquite and the metroplex, focused on long-term, legacy wealth.</li>
+              </ul>
+              <a class="btn btn-gold" href="https://www.pattymaxine.com/book">Book Your Free Consult</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="gold-rule" />
+
+      <!-- ============ BUYER / SELLER PATHS ============ -->
+      <section class="bg-oyster" id="path" aria-labelledby="path-h">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker">TWO PATHS · ONE STANDARD OF CARE</p>
+            <h2 id="path-h">Pick your <span class="si">P</span>ath</h2>
+            <p>Buying and selling run on different playbooks. Choose yours and see exactly what happens, step by step — no guesswork, no silence.</p>
+          </div>
+
+          <div class="toggle" role="tablist" aria-label="Buyer or seller path">
+            <button role="tab" id="tab-buy" aria-selected="true" aria-controls="panel-buy">FOR BUYERS</button>
+            <button role="tab" id="tab-sell" aria-selected="false" aria-controls="panel-sell">FOR SELLERS</button>
+          </div>
+
+          <!-- BUYERS -->
+          <div class="panel" id="panel-buy" role="tabpanel" aria-labelledby="tab-buy">
+            <div class="panel-grid">
+              <figure class="panel-photo">
+                <img src="https://pattymaxine.github.io/assets/agent-webpage-buyers-sellers-a9ac7dff3d42.jpg" alt="A newly built two-story brick home in a Dallas–Fort Worth subdivision on a bright day" width="1500" height="1000" loading="lazy" />
+                <figcaption><strong>New construction is a specialty.</strong> I work with first-time buyers building with DFW builders — from lot and floor plan to design selections and closing day.</figcaption>
+              </figure>
+              <div>
+                <ol class="steps">
+                  <li>
+                    <span class="node" aria-hidden="true">1</span>
+                    <h3>Readiness first</h3>
+                    <p>We start where you actually are. A credit snapshot and an honest budget conversation turn "not yet" into a dated, step-by-step plan — I have walked this road myself.</p>
+                  </li>
+                  <li>
+                    <span class="node" aria-hidden="true">2</span>
+                    <h3>Pre-approval &amp; your numbers</h3>
+                    <p>You connect with a trusted local lender, get pre-approved, and know your payment, cash-to-close, and price range before we ever tour a home.</p>
+                  </li>
+                  <li>
+                    <span class="node" aria-hidden="true">3</span>
+                    <h3>Tour with a strategy</h3>
+                    <p>Resale, new construction, or both — we tour homes that fit the plan, compare builder incentives honestly, and read each home for value, not just finishes.</p>
+                  </li>
+                  <li>
+                    <span class="node" aria-hidden="true">4</span>
+                    <h3>Offer &amp; negotiation</h3>
+                    <p>A clean, competitive offer written to win without overpaying — and negotiation that protects your earnest money, your timeline, and your equity from day one.</p>
+                  </li>
+                  <li>
+                    <span class="node" aria-hidden="true">5</span>
+                    <h3>Contract to keys</h3>
+                    <p>Inspections, appraisal, and closing milestones explained as they happen, in plain English. Then keys in hand — and a HOMEgirl for life, not just for the transaction.</p>
+                  </li>
+                </ol>
+                <div class="panel-note">
+                  <strong>Not ready yet? That's my favorite starting point.</strong>
+                  <p>Book a free Credit Snapshot call and leave with your personal roadmap to "ready" — no pressure, no obligation to buy on any timeline but yours.</p>
+                </div>
+                <div class="detail-check" aria-label="Full buyer checklist">
+                  <h3>The full buyer list — nothing left to guess</h3>
+                  <p class="dc-intro">Every item LaTosha walks through with her buyers, in order. You do not need to have it all figured out before the first call — the plan is built with you.</p>
+                  <div class="check-grid">
+                    <div class="check-group">
+                      <h4>GETTING READY</h4>
+                      <ul class="check-list">
+                        <li><strong>Credit Snapshot</strong> — where your scores stand today and what is actually pulling them down</li>
+                        <li><strong>Budget reality check</strong> — comfortable monthly payment, not just a lender maximum</li>
+                        <li><strong>Savings plan</strong> — down payment, closing costs, and reserves, with a target date</li>
+                        <li><strong>Debt &amp; timeline review</strong> — what to pay down, dispute, or document first</li>
+                        <li><strong>Program fit</strong> — first-time buyer, down-payment assistance, and builder incentive options in DFW</li>
+                      </ul>
+                    </div>
+                    <div class="check-group">
+                      <h4>PRE-APPROVAL &amp; SEARCH</h4>
+                      <ul class="check-list">
+                        <li><strong>Lender introduction</strong> — trusted local lender and full pre-approval, not a quick pre-qual</li>
+                        <li><strong>Documents gathered</strong> — ID, pay stubs, bank statements, tax returns, and explanations ready</li>
+                        <li><strong>Must-haves vs. nice-to-haves</strong> — areas, schools, commute, layout, and lot priorities ranked</li>
+                        <li><strong>Resale + new construction compared</strong> — price, incentives, timelines, taxes, and HOA side by side</li>
+                        <li><strong>Builder-visit rule</strong> — bring your broker before the first builder visit so you are represented</li>
+                      </ul>
+                    </div>
+                    <div class="check-group">
+                      <h4>TOURS, OFFER &amp; NEGOTIATION</h4>
+                      <ul class="check-list">
+                        <li><strong>Tour strategy</strong> — each home read for value, condition, resale, and hidden costs — not just finishes</li>
+                        <li><strong>Comparable sales review</strong> — what similar homes actually sold for before you offer</li>
+                        <li><strong>Offer terms explained</strong> — earnest money, option period, title, survey, and deadlines in plain English</li>
+                        <li><strong>Negotiation that protects equity</strong> — price, repairs, appraisal gap, and seller concessions handled on purpose</li>
+                      </ul>
+                    </div>
+                    <div class="check-group">
+                      <h4>CONTRACT TO KEYS</h4>
+                      <ul class="check-list">
+                        <li><strong>Inspection &amp; appraisal</strong> — what to expect, what matters, and what to negotiate</li>
+                        <li><strong>New-build checkpoints</strong> — framing, design selections, walk-throughs, and builder deadlines tracked</li>
+                        <li><strong>Closing milestones</strong> — clear updates at every step, no silence between contract and closing</li>
+                        <li><strong>Keys &amp; beyond</strong> — closing day walkthrough, documents, and a HOMEgirl for life after the sale</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SELLERS -->
+          <div class="panel" id="panel-sell" role="tabpanel" aria-labelledby="tab-sell" hidden>
+            <div class="panel-grid">
+              <figure class="panel-photo">
+                <img src="https://pattymaxine.github.io/assets/agent-webpage-buyers-sellers-3cad6eda2096.jpg" alt="A modern two-story brick home in Dallas photographed at twilight with warm light glowing from the windows" width="2560" height="1706" loading="lazy" />
+                <figcaption><strong>The twilight hero shot.</strong> Every Legacy Listing leads with professional photography — the image buyers see first, everywhere your home appears.</figcaption>
+              </figure>
+              <div>
+                <ol class="steps">
+                  <li>
+                    <span class="node" aria-hidden="true">1</span>
+                    <h3>Prepare &amp; position</h3>
+                    <p>A room-by-room staging walkthrough, a written prep plan, and a pricing strategy session built on current DFW comparable sales — we diagnose the disconnect before we list.</p>
+                  </li>
+                  <li>
+                    <span class="node" aria-hidden="true">2</span>
+                    <h3>Coming Soon</h3>
+                    <p>Legacy signage goes up with a Coming Soon rider, teaser content goes out, and my buyer network hears about your home first — anticipation before your first impression is spent.</p>
+                  </li>
+                  <li>
+                    <span class="node" aria-hidden="true">3</span>
+                    <h3>Launch day</h3>
+                    <p>Your home goes live on the MLS and across the major search sites with its full professional photo set and listing copy written to sell your home's story — not just its square footage.</p>
+                  </li>
+                  <li>
+                    <span class="node" aria-hidden="true">4</span>
+                    <h3>Open house weekend</h3>
+                    <p>A hosted open house, promoted like the event it is — to buyers, neighbors, and agents — with visitor feedback collected and shared with you straight.</p>
+                  </li>
+                  <li>
+                    <span class="node" aria-hidden="true">5</span>
+                    <h3>Contract to closing</h3>
+                    <p>Offers negotiated to protect your equity and maximize your net, then steady milestone updates — option period, inspection, appraisal, clear to close — until the keys change hands.</p>
+                  </li>
+                </ol>
+                <div class="panel-note">
+                  <strong>Sold before, or sat on the market?</strong>
+                  <p>When a home fails to sell, it's rarely the property — it's the strategy. Book a free listing consult and I'll show you exactly how the Legacy Listing plan would relaunch your home.</p>
+                </div>
+                <div class="detail-check" aria-label="Full seller checklist">
+                  <h3>The full seller list — the Legacy Listing, item by item</h3>
+                  <p class="dc-intro">Every item in a Legacy Listing launch, in order — so you know exactly what is done for your home before, during, and after it hits the market.</p>
+                  <div class="check-grid">
+                    <div class="check-group">
+                      <h4>PREPARE &amp; PRICE</h4>
+                      <ul class="check-list">
+                        <li><strong>Room-by-room staging walkthrough</strong> — what stays, what goes, and what to fix (and what not to spend on)</li>
+                        <li><strong>Written prep plan</strong> — repairs, paint, landscaping, and deep-clean priorities with deadlines</li>
+                        <li><strong>Pricing strategy session</strong> — current DFW comparable sales, competition, and buyer psychology</li>
+                        <li><strong>Net-proceeds conversation</strong> — what you would actually walk away with at different price points</li>
+                        <li><strong>Disclosure &amp; documents ready</strong> — seller disclosure, survey, and HOA paperwork gathered early</li>
+                      </ul>
+                    </div>
+                    <div class="check-group">
+                      <h4>PRESENTATION</h4>
+                      <ul class="check-list">
+                        <li><strong>Professional photography</strong> — full photo set led by the twilight hero shot</li>
+                        <li><strong>Staging guidance</strong> — luxury eye on every room buyers see first, in person and online</li>
+                        <li><strong>Listing copy written to sell the story</strong> — your home&rsquo;s life and location, not just square footage</li>
+                        <li><strong>Legacy signage</strong> — yard sign with Coming Soon rider installed before launch</li>
+                      </ul>
+                    </div>
+                    <div class="check-group">
+                      <h4>LAUNCH &amp; OPEN HOUSE</h4>
+                      <ul class="check-list">
+                        <li><strong>Coming Soon build-up</strong> — teaser content and first notice to LaTosha&rsquo;s buyer network</li>
+                        <li><strong>MLS + major search sites live</strong> — full photo set and copy live everywhere buyers search</li>
+                        <li><strong>Hosted open house weekend</strong> — promoted to buyers, neighbors, and agents like the event it is</li>
+                        <li><strong>Feedback shared straight</strong> — showing and open-house visitor feedback collected and reported to you</li>
+                      </ul>
+                    </div>
+                    <div class="check-group">
+                      <h4>OFFERS TO CLOSING</h4>
+                      <ul class="check-list">
+                        <li><strong>Every offer reviewed with you</strong> — price, terms, financing strength, and risk compared clearly</li>
+                        <li><strong>Negotiation to protect your net</strong> — repairs, appraisal, timelines, and possession handled on purpose</li>
+                        <li><strong>Milestone updates</strong> — option period, inspection, appraisal, and clear-to-close, step by step</li>
+                        <li><strong>Closing &amp; keys</strong> — final walkthrough, closing day coordination, and keys handed over cleanly</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="gold-rule" />
+
+      <!-- ============ SPECIALTIES ============ -->
+      <section class="bg-white" aria-labelledby="spec-h">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker">HOW I WORK</p>
+            <h2 id="spec-h">A strategist, not just a <span class="si">S</span>ign in the yard</h2>
+            <p>Three specialties run through every client relationship at Patty Maxine Realty Group.</p>
+          </div>
+          <div class="spec-grid">
+            <div class="spec">
+              <span class="num">01</span>
+              <h3>Credit-Readiness Roadmapping</h3>
+              <p>For buyers, the work starts before the search. I map the credit and savings steps that turn a "not yet" into a closing date — from my own journey, not a script.</p>
+            </div>
+            <div class="spec">
+              <span class="num">02</span>
+              <h3>Strategic Pricing Psychology</h3>
+              <p>For sellers, price is a strategy, not a guess. Pricing that creates urgency and competition instead of skepticism and silence — backed by current DFW data.</p>
+            </div>
+            <div class="spec">
+              <span class="num">03</span>
+              <h3>Negotiation That Protects Equity</h3>
+              <p>For both sides of the table: aggressive, prepared negotiation engineered to protect your equity and your net — one strategy, one showing, one offer at a time.</p>
+            </div>
+          </div>
+
+          <figure style="margin:44px 0 0">
+            <img src="https://pattymaxine.github.io/assets/agent-webpage-buyers-sellers-5e10bdd3e4a5.jpg" alt="A bright, professionally staged living room with high ceilings, a stone fireplace, and layered neutral furnishings" width="2560" height="1440" style="width:100%; height:420px; object-fit:cover; border:1px solid var(--line)" />
+            <figcaption style="font-size:13.5px; color:var(--ink-faint); padding-top:10px"><strong style="color:var(--ink)">Presentation is strategy.</strong> Staging guidance and luxury photography are built into every Legacy Listing — because buyers fall in love with the pictures first.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ ABOUT ============ -->
+      <section class="bg-oyster" aria-labelledby="about-h">
+        <div class="wrap">
+          <div class="about-grid">
+            <div>
+              <div class="sec-head" style="margin-bottom:18px">
+                <p class="kicker">MEET YOUR BROKER</p>
+                <h2 id="about-h">About <span class="si">L</span>aTosha</h2>
+              </div>
+              <figure class="about-photo">
+                <img src="https://pattymaxine.github.io/assets/agent-webpage-buyers-sellers-af72c4ccc629.jpg" alt="Portrait of LaTosha Letchaw in a black blazer at her desk" width="1290" height="1613" loading="lazy" style="aspect-ratio:4/3.2; object-position:top center" />
+                <figcaption>Born and raised in Wichita, Kansas — building legacy in Dallas–Fort Worth.</figcaption>
+              </figure>
+            </div>
+            <div class="about-copy">
+              <p>Hi there — I'm <strong>LaTosha Letchaw</strong>, your favorite HOMEgirl. I know exactly what it feels like to want a home and have the numbers say "not yet." On my own road to buying, I walked the credit-rebuilding journey myself — the disputing, the documenting, the unglamorous work nobody posts about — while building a brokerage to guide others down that same road. <strong>I don't teach homeownership from a pedestal. I teach it from the path.</strong></p>
+              <p>I founded <strong>Patty Maxine Realty Group</strong> — named for my grandmothers, Patty Johnson and Maxine Rogers — to make homeownership reachable for the buyers the industry overlooks, and to give sellers a true strategist. My stride is first-time new-construction buyers, expired listings that deserve a second, smarter launch, and DFW investors building legacy wealth.</p>
+              <p class="pull">Houses are ministry. Every closing isn't just a transaction — it's a family building their own legacy.</p>
+              <p>When I'm not negotiating deals, I'm an author (<em>HINDSIGHT</em>), founder of the P.L.A.C.E. Book Club + Bible Study community, and a luxury staging eye through NDULGE. I live in Dallas with my husband, LaMarquis, and our crew — Luna, Luther, and Lola.</p>
+              <ul class="fact-list">
+                <li><strong>Licensed TX Broker</strong> — Lic #706083-B</li>
+                <li><strong>Founder</strong> — Patty Maxine Realty Group, est. 2017</li>
+                <li><strong>Author</strong> — <em>HINDSIGHT</em></li>
+                <li><strong>Mentor</strong> — Rosemary Lewis, the Real Estate Bestie</li>
+                <li><strong>Focus</strong> — First-time buyers · New construction · Sellers · Investors</li>
+                <li><strong>Home base</strong> — Mesquite, TX · Serving all of DFW</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ AREAS ============ -->
+      <section class="bg-white" aria-labelledby="areas-h" style="padding:52px 0">
+        <div class="wrap">
+          <div class="sec-head" style="margin-bottom:24px">
+            <p class="kicker">SERVICE AREA</p>
+            <h2 id="areas-h" style="font-size:clamp(26px,3.6vw,34px)">Dallas–Fort Worth, covered</h2>
+            <p>Based in Mesquite and working across the metroplex — buying, building, and selling in communities including:</p>
+          </div>
+          <ul class="areas">
+            <li class="home">Mesquite <b>· Home Base</b></li>
+            <li>Dallas</li>
+            <li>Garland</li>
+            <li>Rockwall</li>
+            <li>Forney</li>
+            <li>Midlothian</li>
+            <li>McKinney</li>
+            <li>Princeton</li>
+            <li>Plano</li>
+            <li>Frisco</li>
+            <li>Arlington</li>
+            <li>Fort Worth</li>
+          </ul>
+        </div>
+      </section>
+
+      <hr class="gold-rule" />
+
+      <!-- ============ FAQ ============ -->
+      <section class="bg-white" aria-labelledby="faq-h">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker">QUICK ANSWERS</p>
+            <h2 id="faq-h">Before you <span class="si">A</span>sk</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>I'm a first-time buyer and my credit isn't ready. Can you still help?</summary>
+              <p>Yes — that's where I do some of my best work. We start with a free Credit Snapshot call, look at where your credit stands honestly, and build a dated roadmap to "ready." When the numbers are right, we house-hunt. No pressure to buy before you're ready.</p>
+            </details>
+            <details>
+              <summary>Do you work with new construction?</summary>
+              <p>Yes — first-time new-construction buyers are a specialty. I help you compare builders and incentives, choose a lot and floor plan, navigate design selections, and stay protected through the build to closing day. Bring your broker before your first builder visit so you're represented from the start.</p>
+            </details>
+            <details>
+              <summary>My home didn't sell with another agent. What would you do differently?</summary>
+              <p>We diagnose the disconnect first — price, presentation, or promotion — then relaunch with the Legacy Listing plan: staging guidance, luxury photography, strategic pricing, a Coming Soon build-up, and a hosted launch. A fresh campaign built for your home, not a relist of the old one.</p>
+            </details>
+            <details>
+              <summary>What does it cost to talk to you?</summary>
+              <p>Nothing. Your first consult — buyer readiness, Credit Snapshot, or listing consult — is free. We talk through your goals and your numbers, and you decide if we're the right fit before anything is signed.</p>
+            </details>
+            <details>
+              <summary>Which areas do you serve?</summary>
+              <p>I am based in Mesquite and serve the Dallas–Fort Worth metroplex — including Dallas, Garland, Rockwall, Forney, Midlothian, McKinney, Princeton, Plano, Frisco, Arlington, and Fort Worth. If your city is not listed, ask — if I am not the right fit, I will point you to someone who is.</p>
+            </details>
+            <details>
+              <summary>Do you work with investors?</summary>
+              <p>Yes. I guide DFW investors buying for long-term, legacy wealth — local pricing, rental demand, and resale in Mesquite and across the metroplex. Book a free consult and we will talk through your goals and your numbers first.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CTA ============ -->
+      <section class="cta-band on-dark" aria-labelledby="cta-h">
+        <div class="wrap">
+          <h2 id="cta-h">Let's build your <span class="si">N</span>ext move.</h2>
+          <p>Buying, selling, or still getting ready — your free consult covers where you stand, what matters most, and the exact next step. One conversation, a real plan.</p>
+          <a class="btn btn-gold" href="https://www.pattymaxine.com/book">Book Your Free Consult</a>
+          <p class="call-line">Prefer to talk first? Call or text <a href="tel:+19405358977">(940) 535-8977</a></p>
+          <p class="mail-line">Email <a href="mailto:info@pattymaxine.com">info@pattymaxine.com</a> · <a href="https://www.pattymaxine.com">PattyMaxine.com</a></p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ FOOTER ============ -->
+    <footer>
+      <div class="wrap">
+        <p class="exact">Patty Maxine Realty Group | Powered by eXp Realty, LLC · TX Broker #706083-B · (940) 535-8977 · PattyMaxine.com</p>
+        <p class="fine">LaTosha Letchaw, Associate Broker, REALTOR®. This page describes real estate services offered in the Dallas–Fort Worth metroplex. Marketing and guidance support your purchase or sale — they are not a promise or guarantee of a price, an offer, financing approval, or a timeline, which always depend on the market, lenders, and the parties involved. Equal Housing Opportunity.</p>
+      </div>
+    </footer>
+    <script>
+      (function () {
+        // Silent work video — respect reduced-motion: don't autoplay
+        var workVideo = document.getElementById('work-video');
+        if (workVideo && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          workVideo.removeAttribute('autoplay');
+          workVideo.pause();
+        }
+
+        // Buyer / Seller path toggle
+        var tabBuy = document.getElementById('tab-buy');
+        var tabSell = document.getElementById('tab-sell');
+        var panelBuy = document.getElementById('panel-buy');
+        var panelSell = document.getElementById('panel-sell');
+        function show(which) {
+          var buy = which === 'buy';
+          tabBuy.setAttribute('aria-selected', buy ? 'true' : 'false');
+          tabSell.setAttribute('aria-selected', buy ? 'false' : 'true');
+          panelBuy.hidden = !buy;
+          panelSell.hidden = buy;
+        }
+        tabBuy.addEventListener('click', function () { show('buy'); });
+        tabSell.addEventListener('click', function () { show('sell'); });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
+<link rel="icon" href="data:," />
+<title>LaTosha Letchaw — Patty Maxine Realty Group | PM University · The Boardroom · Sponsored Activation Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Pinyon+Script&family=Noto+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  /* ============ PMRG BRAND LOCK 2026-11-05 — LIGHT version, adaptive light/dark ============
+     Gold #C6A15B · Oyster #F3F1ED · Black #000000 · White #FFFFFF
+     Prata headlines · Pinyon Script (Sloop stand-in) oversized INLINE initials
+     + single accent words · Noto Sans body. This version LEADS with the LIGHT
+     theme (White + Oyster, black text) for phone visibility; the device setting
+     still switches the page to the styled black variant in Dark Mode. */
+  :root{
+    color-scheme: light;
+    --gold:#C6A15B;
+    --oyster:#F3F1ED;
+    --black:#000000;
+    --white:#FFFFFF;
+    --green:#07271E;
+    --bg:#FFFFFF;
+    --bg-alt:#F3F1ED;
+    --surface:#FFFFFF;
+    --ink:#000000;
+    --body:#1C1B17;
+    --muted:#59564C;
+    --line:#E2DCC9;
+    --line-strong:#C6A15B;
+    --nav-bg:rgba(255,255,255,.96);
+    --nav-ink:#000000;
+    --nav-link:#2A2822;
+    --band:#000000;
+    --band-ink:#FFFFFF;
+    --band-body:#D8D3C6;
+    --band-panel:rgba(255,255,255,.05);
+    --input-bg:#FFFFFF;
+    --shadow:0 14px 34px rgba(0,0,0,.10);
+    --serif:"Prata", Georgia, "Times New Roman", serif;
+    --script:"Pinyon Script", cursive;
+    --sans:"Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  }
+  
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0; background:var(--bg); color:var(--body);
+    font-family:var(--sans); font-weight:400; font-size:17px; line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; }
+  h1,h2,h3{ font-family:var(--serif); font-weight:400; line-height:1.14; margin:0; color:var(--ink); }
+  p{ margin:0; }
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 24px; }
+  .narrow{ max-width:760px; margin:0 auto; padding:0 24px; }
+  section[id], header[id]{ scroll-margin-top:80px; }
+
+  /* C1/C3 — oversized script initial INLINE with Prata caps + script accent words */
+  .si{
+    font-family:var(--script); font-weight:400; color:var(--gold);
+    font-size:1.9em; line-height:0; vertical-align:-.22em; letter-spacing:0;
+  }
+  .sw{
+    font-family:var(--script); font-weight:400; color:var(--gold);
+    font-size:1.55em; line-height:0; vertical-align:-.18em; letter-spacing:0;
+  }
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:sticky; top:0; z-index:60;
+    background:var(--nav-bg); backdrop-filter:blur(8px);
+    border-bottom:2px solid var(--gold);
+  }
+  .nav-in{ max-width:1120px; margin:0 auto; padding:12px 24px; display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+  .nav-name{ font-family:var(--serif); color:var(--nav-ink); font-size:20px; letter-spacing:.04em; text-decoration:none; white-space:nowrap; }
+  .nav-name .si{ font-size:1.7em; }
+  .nav-links{ display:flex; gap:4px; flex-wrap:wrap; margin-left:auto; }
+  .nav-links a{
+    color:var(--nav-link); text-decoration:none; font-family:var(--sans); font-size:12.5px; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+    padding:8px 11px; border-radius:999px; transition:background .25s, color .25s;
+  }
+  .nav-links a:hover{ background:var(--gold); color:#000000; }
+
+  /* ---------- Hamburger + mobile menu ---------- */
+  .nav-burger{
+    display:none; margin-left:auto; background:var(--surface); border:2px solid var(--gold); border-radius:10px;
+    width:52px; height:48px; cursor:pointer; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:0;
+  }
+  .nav-burger span{ display:block; width:24px; height:2px; background:var(--ink); }
+  .mobile-menu{
+    position:fixed; inset:0; z-index:100; background:var(--bg); overflow-y:auto;
+    transform:translateY(-102%); visibility:hidden; transition:transform .35s ease, visibility .35s;
+    display:flex; flex-direction:column; padding:0 0 28px;
+  }
+  .mobile-menu.open{ transform:none; visibility:visible; }
+  .mm-head{ display:flex; align-items:center; justify-content:space-between; padding:14px 24px; border-bottom:2px solid var(--gold); }
+  .mm-name{ font-family:var(--serif); font-size:20px; color:var(--ink); }
+  .mm-name .si{ font-size:1.7em; }
+  .mm-close{
+    background:var(--surface); border:2px solid var(--gold); border-radius:10px; width:52px; height:48px;
+    font-size:28px; line-height:1; cursor:pointer; color:var(--ink); font-family:var(--sans);
+  }
+  .mm-links{ display:flex; flex-direction:column; }
+  .mm-links a{
+    text-decoration:none; font-family:var(--serif); font-size:24px; color:var(--ink);
+    padding:15px 24px; min-height:60px; display:flex; align-items:center; border-bottom:1px solid var(--line);
+  }
+  .mm-links a:active{ background:var(--bg-alt); }
+  .mm-call{ margin:26px 24px 0; text-align:center; }
+
+  /* ---------- Hero / Introduction — host section on OYSTER (never black behind her photo) ---------- */
+  .hero{ background:var(--oyster); color:var(--body); position:relative; overflow:hidden; border-bottom:2px solid var(--gold); }
+  
+  .hero-in{
+    max-width:1120px; margin:0 auto; padding:64px 24px 72px;
+    display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center; position:relative; z-index:1;
+  }
+  .hero-photo{
+    border:3px solid var(--gold); padding:10px; background:var(--white);
+    box-shadow:var(--shadow); will-change:transform;
+  }
+  
+  .hero-photo img{ width:100%; height:auto; }
+  .hero-photo figcaption{
+    font-family:var(--sans); font-size:12px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--muted); text-align:center; padding:10px 4px 2px;
+  }
+  /* C5 — gold chip label */
+  .chip{
+    display:inline-block; background:var(--gold); color:#000000;
+    font-family:var(--sans); font-weight:700; font-size:12.5px; letter-spacing:.18em; text-transform:uppercase;
+    padding:8px 16px; margin-bottom:20px;
+  }
+  .hero h1{ font-size:clamp(40px, 6vw, 64px); color:var(--ink); }
+  .hero-sub{ margin-top:20px; font-size:19px; font-weight:300; color:var(--body); max-width:34em; }
+  .hero-sub strong{ font-weight:600; color:var(--ink); }
+  .hero-line{
+    margin-top:26px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+    font-size:13px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--ink);
+  }
+  .hero-line .goldword{ color:var(--gold); }
+  .hero-line span.dot{ color:var(--gold); letter-spacing:0; }
+  .hero-ctas{ margin-top:34px; display:flex; gap:14px; flex-wrap:wrap; }
+
+  /* Buttons — plain Noto Sans, ONE uniform treatment, explicit text color (iOS Safari law) */
+  .btn{
+    display:inline-block; text-decoration:none; font-family:var(--sans); font-weight:600;
+    letter-spacing:.12em; text-transform:uppercase; font-size:14px;
+    padding:15px 30px; border-radius:999px; border:2px solid var(--gold);
+    transition:transform .25s, box-shadow .25s, background .25s, color .25s; cursor:pointer;
+  }
+  .btn-gold{ background:var(--gold); color:#000000; }
+  .btn-gold:hover{ transform:translateY(-3px); box-shadow:0 12px 26px rgba(0,0,0,.22); background:#D3B26E; color:#000000; }
+  .btn-ghost{ background:transparent; color:var(--ink); }
+  .btn-ghost:hover{ transform:translateY(-3px); background:rgba(198,161,91,.16); color:var(--ink); }
+  .btn-dark{ background:#000000; border-color:#000000; color:#FFFFFF; }
+  .btn-dark:hover{ transform:translateY(-3px); box-shadow:0 12px 26px rgba(0,0,0,.25); color:#FFFFFF; }
+  
+  .btn-on-dark{ background:transparent; color:#FFFFFF; }
+  .btn-on-dark:hover{ transform:translateY(-3px); background:rgba(198,161,91,.18); color:#FFFFFF; }
+
+  /* ---------- Sections ---------- */
+  section{ padding:88px 0; }
+  /* C6 — tracked micro-label */
+  .kicker{
+    font-family:var(--sans); letter-spacing:.3em; text-transform:uppercase; font-size:12.5px; font-weight:700;
+    color:var(--gold); margin-bottom:14px; display:flex; align-items:center; gap:14px;
+  }
+  .kicker::after{ content:""; height:1px; width:56px; background:var(--gold); }
+  .kicker.center{ justify-content:center; }
+  .kicker.center::before{ content:""; height:1px; width:56px; background:var(--gold); }
+  h2.big{ font-size:clamp(32px, 4.4vw, 46px); margin-bottom:18px; }
+  .lede{ font-size:19px; font-weight:300; color:var(--muted); max-width:46em; }
+  .lede strong, .body-copy strong{ color:var(--ink); font-weight:600; }
+  .body-copy{ font-weight:300; max-width:46em; }
+  .body-copy + .body-copy{ margin-top:14px; }
+  .dark-sec{ background:var(--band); color:var(--band-body); }
+  .dark-sec h2, .dark-sec h3{ color:var(--band-ink); }
+  .dark-sec .lede, .dark-sec .body-copy{ color:var(--band-body); }
+  .dark-sec .lede strong, .dark-sec .body-copy strong{ color:#FFFFFF; }
+  .tint-sec{ background:var(--bg-alt); }
+  .grey-sec{ background:var(--bg-alt); }
+
+  /* ---------- Reveal ---------- */
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    .mobile-menu{ transition:none; }
+    html{ scroll-behavior:auto; }
+  }
+
+  /* ---------- Media — avatar portraits & brand illustrations ---------- */
+  .media-cap{
+    font-family:var(--sans); font-size:12px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--muted); text-align:center; margin-top:14px;
+  }
+  .band-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:22px; margin-top:44px; }
+  .band-card{ margin:0; }
+  .band-card .print{
+    background:#FFFFFF; border:1px solid var(--line); border-top:4px solid var(--gold);
+    padding:8px; box-shadow:var(--shadow);
+  }
+  .band-card img{ width:100%; height:340px; object-fit:cover; object-position:top center; }
+  .band-card figcaption{
+    font-family:var(--sans); font-size:12.5px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--muted); text-align:center; margin-top:12px;
+  }
+  .illus{ margin:44px 0 0; }
+  .illus .frame{ border:3px solid var(--gold); padding:10px; background:#FFFFFF; box-shadow:var(--shadow); }
+  
+  .illus img{ width:100%; height:auto; }
+  .side-media{ margin:0; }
+  .side-media .frame{ border:3px solid var(--gold); padding:8px; background:#FFFFFF; box-shadow:var(--shadow); }
+  .side-media img{ width:100%; height:auto; }
+  .fd-img{ width:118px; height:118px; object-fit:cover; object-position:top center; border-radius:50%; border:3px solid var(--gold); flex:0 0 auto; }
+
+  /* ---------- Start Here hub ---------- */
+  .hub-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:22px; margin-top:44px; }
+  .hub-col h3{ font-size:21px; margin-bottom:6px; }
+  .hub-col .hub-sub{ font-size:14px; color:var(--muted); margin-bottom:16px; font-weight:300; }
+  .hub-link{
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+    text-decoration:none; padding:14px 16px; margin-bottom:10px;
+    border:1px solid var(--line); border-radius:12px; background:var(--surface);
+    font-size:15px; font-weight:500; transition:transform .25s, border-color .25s, box-shadow .25s;
+  }
+  .hub-link:hover{ transform:translateY(-3px); border-color:var(--gold); box-shadow:0 10px 24px rgba(0,0,0,.10); }
+  .hub-link .arr{ color:var(--gold); font-size:18px; }
+
+  /* ---------- Need routing ---------- */
+  .route-strip{ background:var(--bg-alt); padding:44px 0; border-bottom:1px solid var(--line); }
+  .route-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; }
+  .route-card{
+    display:block; text-decoration:none; background:var(--surface); border:1px solid var(--line);
+    border-top:4px solid var(--gold); border-radius:14px; padding:26px 24px;
+    transition:transform .25s, box-shadow .25s;
+  }
+  .route-card:hover{ transform:translateY(-4px); box-shadow:0 14px 30px rgba(0,0,0,.12); }
+  .route-card .r-who{ font-size:12.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); font-weight:700; }
+  .route-card .r-to{ font-family:var(--serif); font-size:22px; display:block; margin-top:6px; color:var(--ink); }
+  .route-card .r-benefit{ display:block; font-size:15px; font-weight:300; color:var(--muted); line-height:1.5; margin-top:6px; }
+  .route-card .r-arr{ color:var(--gold); font-size:20px; display:inline-block; margin-top:8px; }
+
+  /* ---------- Signup (mini + band) ---------- */
+  .signup-form{ display:flex; gap:10px; flex-wrap:wrap; margin-top:4px; }
+  .signup-form input{ flex:1 1 180px; min-width:0; }
+  .signup-btn{
+    background:var(--gold); color:#000000; border:2px solid var(--gold); border-radius:999px;
+    font-family:var(--sans); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:13px;
+    padding:12px 22px; cursor:pointer; transition:background .25s, transform .25s; white-space:nowrap;
+  }
+  .signup-btn:hover{ background:#D3B26E; color:#000000; transform:translateY(-2px); }
+  .signup-note{ font-size:13px; color:var(--muted); font-weight:300; margin-top:10px; line-height:1.5; }
+  .signup-note a{ color:var(--gold); font-weight:600; text-decoration:none; white-space:nowrap; }
+  .signup-done{
+    display:none; margin-top:12px; border:1px solid var(--gold); border-radius:10px;
+    padding:12px 14px; background:var(--bg-alt); font-size:14px; font-weight:300; color:var(--body);
+  }
+  .hub-workline{
+    margin-top:34px; padding:16px 20px; border:1px solid var(--line); border-radius:12px;
+    background:var(--surface); text-align:center; font-weight:300; font-size:15px;
+  }
+  .hub-workline a{ color:var(--gold); font-weight:600; text-decoration:none; white-space:nowrap; }
+
+  /* ---------- Why I built this strip ---------- */
+  .why-strip{ background:var(--bg); border-bottom:1px solid var(--line); padding:48px 0; }
+  .why-in{ display:flex; gap:30px; align-items:center; }
+  .why-photo{ flex:0 0 138px; border:3px solid var(--gold); padding:6px; background:#FFFFFF; box-shadow:var(--shadow); margin:0; }
+  
+  .why-photo img{ width:100%; height:auto; }
+  .why-copy{ font-weight:300; max-width:44em; }
+  .why-copy strong{ font-weight:600; color:var(--ink); }
+  .why-sign{ margin-top:12px; font-family:var(--serif); font-size:20px; color:var(--ink); }
+  .why-sign .sw{ font-size:1.6em; }
+
+  /* ---------- PM Insider band ---------- */
+  .insider-band{ background:var(--band); color:var(--band-body); text-align:center; }
+  .insider-band h2{ color:#FFFFFF; }
+  .insider-band .cadence{
+    margin-top:14px; font-family:var(--serif); font-size:21px; color:var(--gold);
+  }
+  .insider-band .cadence .sw{ font-size:1.5em; }
+  .insider-band .gift{ margin:14px auto 0; max-width:44em; font-weight:300; color:var(--band-body); }
+  .insider-band .gift strong{ color:#FFFFFF; font-weight:600; }
+  .insider-band .signup-form{ max-width:560px; margin:30px auto 0; }
+  .insider-band .signup-form input{ background:#171512; color:#F2EFE6; border-color:#3A372F; }
+  .insider-band .signup-note{ color:#B7B1A0; max-width:40em; margin-left:auto; margin-right:auto; }
+  .insider-band .signup-note a{ color:var(--gold); }
+  .insider-band .signup-done{ background:rgba(198,161,91,.14); color:#F2EFE6; text-align:left; }
+
+  /* ---------- Free front doors ---------- */
+  .free-door{
+    margin-top:28px; border:2px solid var(--gold); border-radius:14px; background:var(--surface);
+    padding:28px 30px; display:flex; align-items:center; gap:24px; flex-wrap:wrap;
+  }
+  .free-door .fd-tag{
+    font-size:12px; letter-spacing:.2em; text-transform:uppercase; font-weight:700; color:var(--gold); display:block; margin-bottom:6px;
+  }
+  .free-door h3{ font-size:24px; }
+  .free-door p{ font-weight:300; color:var(--muted); max-width:38em; margin-top:6px; }
+  .free-door .fd-cta{ margin-left:auto; }
+  .free-door.on-dark{ background:var(--band-panel); border-color:var(--gold); text-align:left; }
+  .free-door.on-dark h3{ color:#FFFFFF; }
+  .free-door.on-dark p{ color:var(--band-body); }
+
+  /* ---------- Offer index ---------- */
+  .offer-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:26px; margin-top:46px; }
+  .offer-group h3{ font-size:23px; padding-bottom:10px; border-bottom:2px solid var(--gold); margin-bottom:8px; }
+  .offer-row{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:12px 0; border-bottom:1px dashed var(--line); }
+  .offer-row:last-child{ border-bottom:none; }
+  .offer-row .o-name{ font-weight:500; }
+  .offer-row .o-name a{ text-decoration:none; border-bottom:2px solid var(--gold); }
+  .offer-row .o-name small{ display:block; font-weight:300; color:var(--muted); font-size:14px; }
+  .offer-row .o-price{ font-family:var(--serif); font-size:20px; color:var(--gold); white-space:nowrap; text-align:right; }
+  .offer-row .o-price small{ display:block; font-family:var(--sans); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+
+  /* ---------- Program cards ---------- */
+  .cards{ display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:26px; margin-top:46px; }
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-top:4px solid var(--gold);
+    border-radius:14px; padding:34px 30px;
+    transition:transform .3s, box-shadow .3s;
+  }
+  .card:hover{ transform:translateY(-8px); box-shadow:0 22px 44px rgba(0,0,0,.14); }
+  .card .num{ font-family:var(--sans); font-size:12.5px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); }
+  .card h3{ font-size:27px; margin:8px 0 12px; }
+  .card p{ font-weight:300; color:var(--muted); font-size:16px; }
+  .card .price{ margin-top:16px; font-family:var(--serif); font-size:22px; color:var(--ink); }
+  .card .price small{ font-family:var(--sans); font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); display:block; }
+  .card a.card-cta{
+    display:inline-block; margin-top:18px; text-decoration:none; font-weight:600; font-size:14px;
+    letter-spacing:.12em; text-transform:uppercase; color:var(--gold);
+    border-bottom:2px solid var(--gold); padding-bottom:3px;
+  }
+  .card.green{ border-top-color:var(--green); }
+  
+  .card.on-dark{ background:var(--band-panel); border-color:rgba(198,161,91,.55); color:var(--band-body); }
+  .card.on-dark h3{ color:#FFFFFF; }
+  .card.on-dark p{ color:var(--band-body); }
+  .card.on-dark a{ color:var(--gold); }
+
+  /* ---------- Split layouts ---------- */
+  .split{ display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+  .split .panel{
+    border:1px solid var(--line); border-radius:14px; padding:36px; background:var(--surface);
+  }
+  .split .panel.on-dark{ background:var(--band-panel); border-color:rgba(198,161,91,.55); }
+  .panel h3{ font-size:24px; margin-bottom:14px; }
+  .checklist{ list-style:none; margin:0; padding:0; }
+  .checklist li{ padding:9px 0 9px 30px; position:relative; font-weight:300; border-bottom:1px dashed var(--line); }
+  .checklist li:last-child{ border-bottom:none; }
+  .checklist li::before{ content:"◆"; position:absolute; left:2px; color:var(--gold); font-size:12px; top:14px; }
+  .fact-row{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:18px; margin-top:40px; }
+  .fact{ text-align:center; padding:22px 10px; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
+  .fact .fv{ font-family:var(--serif); font-size:26px; color:var(--gold); display:block; }
+  .fact .fl{ font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+
+  /* ---------- Tiers ---------- */
+  .tiers-band{ background:var(--band); margin-top:52px; padding:56px 0; }
+  .tiers{ display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:24px; }
+  .tier{
+    border:1px solid rgba(198,161,91,.6); border-radius:14px; padding:34px 28px; text-align:center;
+    background:var(--band-panel); transition:transform .3s, background .3s;
+  }
+  .tier:hover{ transform:translateY(-8px); background:rgba(198,161,91,.10); }
+  .tier .tname{ letter-spacing:.26em; text-transform:uppercase; font-size:13px; font-weight:700; color:var(--gold); }
+  .tier .tprice{ font-family:var(--serif); font-size:44px; color:#FFFFFF; margin:10px 0 4px; }
+  .tier p{ font-weight:300; color:var(--band-body); font-size:15px; }
+
+  /* ---------- Proof / verified reviews ---------- */
+  .review-grid{ display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:40px; }
+  .review-card{
+    background:var(--surface); border:1px solid var(--line); border-top:4px solid var(--gold);
+    border-radius:14px; padding:32px 30px;
+  }
+  .review-stars{ color:var(--gold); font-size:20px; letter-spacing:.18em; }
+  .review-quote{ font-family:var(--serif); font-size:22px; line-height:1.45; margin-top:14px; color:var(--ink); }
+  .review-meta{ margin-top:18px; font-size:14px; letter-spacing:.05em; color:var(--muted); font-weight:300; }
+  .review-meta strong{ color:var(--ink); font-weight:600; }
+  .award-badge{
+    display:inline-block; margin-top:28px; border:2px solid var(--gold); border-radius:999px;
+    padding:10px 24px; font-family:var(--serif); font-size:18px;
+    color:var(--ink); background:var(--bg-alt);
+  }
+  .award-badge span{ color:var(--gold); margin-right:8px; }
+  .proof-link{ margin-top:30px; font-weight:300; }
+  .proof-link a{ color:var(--gold); font-weight:600; text-decoration:none; border-bottom:2px solid var(--gold); padding-bottom:2px; }
+
+  /* ---------- Book ---------- */
+  .book-badge{
+    display:inline-block; background:var(--green); color:#FFFFFF; font-size:12.5px; letter-spacing:.16em;
+    text-transform:uppercase; padding:8px 16px; border-radius:999px; margin-bottom:20px; font-weight:600; font-family:var(--sans);
+  }
+  
+  .book-line{ font-family:var(--serif); font-size:21px; color:var(--gold); margin-top:4px; }
+
+  /* ---------- Forms ---------- */
+  .form-sec{ background:var(--bg); }
+  .form-head{ text-align:center; margin-bottom:8px; }
+  .form-head h2{ font-size:clamp(32px,4.4vw,44px); }
+  .form-head p{ color:var(--muted); font-weight:300; max-width:44em; margin:14px auto 0; }
+  .form-head p strong{ color:var(--ink); }
+  form{ margin-top:40px; }
+  fieldset{ border:none; margin:0 0 10px; padding:0; }
+  legend{
+    font-family:var(--serif); font-size:22px; padding:0; margin:26px 0 6px;
+    color:var(--ink);
+  }
+  .fgrid{ display:grid; grid-template-columns:1fr 1fr; gap:18px 22px; }
+  .field{ display:flex; flex-direction:column; }
+  .field.full{ grid-column:1 / -1; }
+  label{ font-size:14px; font-weight:500; letter-spacing:.04em; margin-bottom:6px; color:var(--ink); }
+  label .req{ color:var(--gold); font-weight:400; font-size:13px; }
+  input, select, textarea{
+    font-family:var(--sans); font-size:16px; font-weight:300; color:var(--body);
+    background:var(--input-bg); border:1px solid var(--line); border-radius:8px;
+    padding:12px 14px; width:100%;
+  }
+  input:focus, select:focus, textarea:focus{ outline:2px solid var(--gold); outline-offset:1px; border-color:var(--gold); }
+  textarea{ min-height:110px; resize:vertical; }
+  .helper{ font-size:13px; color:var(--muted); font-weight:300; margin-top:5px; }
+  .submit-row{ text-align:center; margin-top:34px; }
+  .submit-btn{
+    background:var(--gold); color:#000000; border:2px solid var(--gold); border-radius:999px;
+    font-family:var(--sans); font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:15px;
+    padding:16px 46px; cursor:pointer; transition:transform .25s, box-shadow .25s, background .25s;
+  }
+  .submit-btn:hover{ transform:translateY(-3px); background:#D3B26E; color:#000000; box-shadow:0 12px 26px rgba(0,0,0,.22); }
+  .form-note{ text-align:center; font-size:14px; color:var(--muted); font-weight:300; margin-top:18px; }
+  .form-note a{ color:var(--gold); font-weight:600; text-decoration:none; }
+  .form-done{
+    display:none; margin-top:26px; border:1px solid var(--gold); border-radius:12px;
+    padding:22px 26px; text-align:center; background:var(--bg-alt); font-weight:300; color:var(--body);
+  }
+  .form-done strong{ font-family:var(--serif); font-size:20px; display:block; margin-bottom:6px; color:var(--ink); }
+
+  /* ---------- Footer — C10 lockup, logo FLOATS on dark ---------- */
+  footer{ background:#000000; color:#D9D2BF; padding:70px 0 40px; border-top:3px solid var(--gold); }
+  footer .logo{ max-width:420px; margin:0 auto 26px; }
+  footer .logo img{ width:100%; height:auto; }
+  .foot-line{ text-align:center; letter-spacing:.24em; text-transform:uppercase; font-size:13px; font-weight:600; color:var(--gold); }
+  .foot-contact{ text-align:center; margin-top:20px; font-weight:300; }
+  .foot-contact a{ color:#FFFFFF; text-decoration:none; border-bottom:1px solid var(--gold); }
+  .foot-legal{ text-align:center; margin-top:34px; font-size:13px; color:#9A937E; font-weight:300; max-width:60em; margin-left:auto; margin-right:auto; }
+  .foot-nav{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-top:26px; }
+  .foot-nav a{ color:#D9D2BF; text-decoration:none; font-size:12.5px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; padding:6px 10px; }
+  .foot-nav a:hover{ color:var(--gold); }
+
+  /* ---------- HINDSIGHT Testimonials — BreAhnna Roberts (same block as the hub) ---------- */
+  .th-section{
+    background:#F3F1ED; /* Oyster */
+    padding:88px 0 72px; overflow:hidden;
+    border-top:2px solid #C6A15B; border-bottom:2px solid #C6A15B;
+  }
+  
+  .th-wrap{ max-width:1120px; margin:0 auto; padding:0 24px; text-align:center; }
+  .th-kicker{
+    font-family:"Noto Sans", var(--sans); letter-spacing:.28em; text-transform:uppercase;
+    font-size:12px; font-weight:700; color:#C6A15B; margin-bottom:14px;
+  }
+  .th-heading{
+    font-family:"Prata", var(--serif); font-weight:400; font-size:clamp(32px,4.6vw,50px);
+    line-height:1.08; color:var(--ink); margin:0;
+  }
+  .th-heading .th-script{
+    font-family:"Pinyon Script", cursive; font-size:1.9em; line-height:0;
+    color:#C6A15B; display:inline; vertical-align:-.22em; margin:0 .04em;
+    font-weight:400; letter-spacing:0; text-transform:none;
+  }
+  .th-intro{
+    font-family:"Noto Sans", var(--sans); font-weight:300; font-size:17px; line-height:1.7;
+    color:var(--muted); max-width:46em; margin:20px auto 0;
+  }
+  .th-intro strong{ color:var(--ink); font-weight:600; }
+  .th-byline{
+    margin-top:18px; display:inline-flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:center;
+    font-family:"Noto Sans", var(--sans); font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink);
+  }
+  .th-byline .th-dot{ width:36px; height:1px; background:#C6A15B; display:inline-block; }
+  .th-marquee{
+    margin-top:44px; overflow:hidden; position:relative;
+    -webkit-mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+            mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+  .th-track{
+    display:flex; gap:22px; width:max-content; padding:6px 0 10px;
+    animation:th-scroll 68s linear infinite;
+  }
+  .th-marquee:hover .th-track, .th-marquee:focus-within .th-track{ animation-play-state:paused; }
+  @keyframes th-scroll{ to{ transform:translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce){
+    .th-track{ animation:none; flex-wrap:wrap; width:auto; justify-content:center; }
+    .th-marquee{ -webkit-mask-image:none; mask-image:none; overflow:visible; }
+  }
+  .th-card{
+    flex:0 0 340px; max-width:340px; text-align:left;
+    background:#FFFFFF; border:1px solid #E9E2D0; border-top:4px solid #C6A15B;
+    border-radius:16px; padding:28px 26px 24px; display:flex; flex-direction:column;
+    box-shadow:0 10px 28px rgba(0,0,0,.06);
+  }
+  
+  .th-card .th-mark{ font-family:"Prata", serif; font-size:36px; line-height:1; color:#C6A15B; height:22px; }
+  .th-quote{
+    font-family:"Prata", var(--serif); font-size:19px; line-height:1.55; color:var(--ink); margin-top:14px; flex:1;
+  }
+  .th-quote em{ font-style:italic; }
+  .th-attr{
+    margin-top:20px; padding-top:14px; border-top:1px dashed #E7DFC9;
+    font-family:"Noto Sans", var(--sans); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
+  }
+  .th-attr strong{ display:block; font-size:13px; letter-spacing:.08em; color:var(--ink); font-weight:600; text-transform:none; margin-bottom:2px; }
+  .th-note{
+    max-width:44em; margin:28px auto 0; font-family:"Noto Sans", var(--sans);
+    font-size:13px; font-weight:300; line-height:1.6; color:var(--muted); text-align:center;
+  }
+  @media (max-width:640px){ .th-card{ flex-basis:288px; max-width:288px; } .th-section{ padding:64px 0 56px; } }
+
+  /* ---------- Sticky mobile call bar ---------- */
+  .mobile-callbar{ display:none; }
+  @media (max-width:768px){
+    .nav-links{ display:none; }
+    .nav-burger{ display:flex; }
+    .why-in{ flex-direction:column; align-items:flex-start; }
+    .mobile-callbar{
+      display:block; position:fixed; left:0; right:0; bottom:0; z-index:70;
+      background:var(--gold); border-top:2px solid #000000;
+      padding-bottom:env(safe-area-inset-bottom);
+    }
+    .mobile-callbar a{
+      display:block; text-align:center; text-decoration:none; color:#000000;
+      font-weight:700; letter-spacing:.1em; text-transform:uppercase; font-size:15px; padding:16px 12px;
+    }
+    body{ padding-bottom:64px; }
+  }
+
+  @media (max-width:860px){
+    .hero-in{ grid-template-columns:1fr; padding:48px 24px 56px; gap:40px; }
+    .hero-photo{ max-width:440px; margin:0 auto; }
+    .split{ grid-template-columns:1fr; gap:36px; }
+    .route-grid{ grid-template-columns:1fr; }
+    .band-grid{ grid-template-columns:1fr; }
+    .band-card img{ height:auto; max-height:420px; }
+    .free-door .fd-cta{ margin-left:0; }
+    .fgrid{ grid-template-columns:1fr; }
+    .review-grid{ grid-template-columns:1fr; }
+    section{ padding:64px 0; }
+    .th-section{ padding:64px 0 56px; }
+    .nav-links{ margin-left:0; }
+  }
+
+  /* ---------- Small phones: text wraps clean, nothing scrolls sideways ---------- */
+  @media (max-width:480px){
+    .hub-link, .foot-contact, .foot-legal, .offer-row .o-name, .signup-note, .helper, .form-note{
+      overflow-wrap:break-word; word-break:normal;
+    }
+    .hub-link{ min-width:0; }
+    .hub-link .arr{ flex:0 0 auto; }
+    .offer-row{ flex-wrap:wrap; }
+    .offer-row .o-price{ white-space:normal; }
+    .foot-contact a, .hub-workline a, .signup-note a{ white-space:normal; overflow-wrap:break-word; }
+    .hero-line{ line-height:1.6; }
+    .btn, .signup-btn, .submit-btn{ white-space:normal; text-align:center; }
+    input, select, textarea{ font-size:16px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a class="nav-name" href="#top"><span class="si">L</span>aTosha Letchaw</a>
+    <div class="nav-links">
+      <a href="#start-here">Start Here</a>
+      <a href="#pm-university">PM University</a>
+      <a href="#boardroom">The Boardroom</a>
+      <a href="#sponsors">Sponsors</a>
+      <a href="#book">The Book</a>
+      <a href="#brokerage">Brokerage</a>
+      <a href="#press">Press</a>
+      <a href="#speaking">Speaking</a>
+      <a href="#interview">Interview</a>
+    </div>
+    <button class="nav-burger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mm-head">
+    <span class="mm-name"><span class="si">L</span>aTosha Letchaw</span>
+    <button class="mm-close" id="mmClose" type="button" aria-label="Close menu">&times;</button>
+  </div>
+  <nav class="mm-links" aria-label="Mobile">
+    <a href="#start-here">Start Here</a>
+    <a href="#pm-university">PM University</a>
+    <a href="#boardroom">The Boardroom</a>
+    <a href="#sponsors">Sponsors</a>
+    <a href="#book">The Book</a>
+    <a href="#brokerage">Brokerage</a>
+    <a href="#press">Press</a>
+    <a href="#speaking">Speaking</a>
+    <a href="#interview">Interview</a>
+  </nav>
+  <a class="btn btn-gold mm-call" href="tel:+19405358977">Call / Text (940) 535-8977</a>
+</div>
+
+<!-- ================= HERO / INTRODUCTION — Oyster host section, real photo ================= -->
+<header class="hero" id="top">
+  <div class="hero-in">
+    <div>
+      <span class="chip">Patty Maxine Realty Group · Mesquite, Texas</span>
+      <h1>Heya, I'm <span class="si">L</span>aTosha.</h1>
+      <p class="hero-sub">Texas broker, author, and founder of <strong>Patty Maxine Realty Group</strong> — a minority woman-owned brokerage powered by eXp Realty, LLC, serving Dallas–Fort Worth. Everything I build runs on one mission: <strong>community, homeownership, and legacy.</strong></p>
+      <div class="hero-line">
+        <span>Buy</span><span class="dot">•</span><span>Invest</span><span class="dot">•</span><span>Sell</span>
+      </div>
+      <div class="hero-line" style="margin-top:8px;">
+        <span class="goldword">Luxury</span><span class="dot">•</span><span class="goldword">Legacy</span><span class="dot">•</span><span class="goldword">Location</span>
+      </div>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="#start-here">Start Here</a>
+        <a class="btn btn-ghost" href="#speaking">Book Me to Speak</a>
+      </div>
+    </div>
+    <figure class="hero-photo" id="heroPhoto" style="margin:0;">
+      <img src="https://pattymaxine.github.io/assets/latosha-letchaw-personal-brand-website-white-0100dc058485.jpg" alt="LaTosha Letchaw — real portrait, platinum hair, green blazer, holding gold keys" />
+      <figcaption>LaTosha Letchaw · Texas Broker</figcaption>
+    </figure>
+  </div>
+</header>
+
+<!-- ================= NEED ROUTING (P3) ================= -->
+<div class="route-strip">
+  <div class="wrap">
+    <div class="route-grid">
+      <a class="route-card reveal" href="#brokerage">
+        <span class="r-who">Buying or selling in DFW</span>
+        <span class="r-to">Brokerage + Private Vault</span>
+        <span class="r-benefit">First-time buyers, sellers, and investors — served with farm-level data and a legacy mindset.</span>
+        <span class="r-arr">→</span>
+      </a>
+      <a class="route-card reveal" href="#pm-university">
+        <span class="r-who">An agent building a business</span>
+        <span class="r-to">PM University</span>
+        <span class="r-benefit">Agent education and buyer courses built from real DFW deals, not theory.</span>
+        <span class="r-arr">→</span>
+      </a>
+      <a class="route-card reveal" href="#boardroom">
+        <span class="r-who">Here for the show</span>
+        <span class="r-to">The Boardroom</span>
+        <span class="r-benefit">Season one follows a new agent's first 100 days — new episodes Mondays &amp; Thursdays, 6PM CT.</span>
+        <span class="r-arr">→</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= START HERE ================= -->
+<section id="start-here">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker">The Lay of the Land</p>
+      <h2 class="big"><span class="si">N</span>ew here? Start with the <span class="sw">good</span> stuff.</h2>
+      <p class="lede">This is my whole world in one tidy place — the show, the school, the book, and the rooms where it all happens. Pick a door. Every one of them opens somewhere good.</p>
+    </div>
+    <div class="hub-grid">
+      <div class="hub-col reveal">
+        <h3>Watch Now</h3>
+        <p class="hub-sub">The Boardroom, live twice a week.</p>
+        <a class="hub-link" href="#boardroom">The Boardroom <span class="arr">→</span></a>
+        <a class="hub-link" href="https://www.youtube.com/@pattymaxinerealtygroup" target="_blank" rel="noopener">YouTube — @pattymaxinerealtygroup <span class="arr">→</span></a>
+        <a class="hub-link" href="https://www.instagram.com/pattymaxinerealtygroup" target="_blank" rel="noopener">Instagram — @pattymaxinerealtygroup <span class="arr">→</span></a>
+      </div>
+      <div class="hub-col reveal">
+        <h3>The PM Insider</h3>
+        <p class="hub-sub">My email list — new every Monday + Thursday, Boardroom days.</p>
+        <form class="signup-form" id="miniSignupForm" novalidate>
+          <input type="email" name="email" required autocomplete="email" placeholder="Your email address" aria-label="Email address for The PM Insider" />
+          <button class="signup-btn" type="submit">Join</button>
+        </form>
+        <div class="signup-done" id="miniSignupDone" role="status">Founding signups are open — call or text <a href="tel:+19405358977">(940) 535-8977</a> and we'll put you on The PM Insider list first.</div>
+        <p class="signup-note">Founding signups are open — call or text <a href="tel:+19405358977">(940) 535-8977</a> and we'll put you on The PM Insider list first.</p>
+      </div>
+      <div class="hub-col reveal">
+        <h3>Start Free</h3>
+        <p class="hub-sub">One free front door per flagship.</p>
+        <a class="hub-link" href="#pm-university">Homebuying 101 <span class="arr">→</span></a>
+        <a class="hub-link" href="#pm-insider">The First 100 Days Checklist <span class="arr">→</span></a>
+        <a class="hub-link" href="#sponsors">The Sponsor One-Sheet <span class="arr">→</span></a>
+      </div>
+      <div class="hub-col reveal">
+        <h3>Programs</h3>
+        <p class="hub-sub">The three flagships.</p>
+        <a class="hub-link" href="#pm-university">PM University <span class="arr">→</span></a>
+        <a class="hub-link" href="#boardroom">The Boardroom <span class="arr">→</span></a>
+        <a class="hub-link" href="#sponsors">Sponsored Activation Blueprint <span class="arr">→</span></a>
+      </div>
+      <div class="hub-col reveal">
+        <h3>Resources</h3>
+        <p class="hub-sub">The book, the rooms, and everything in one place.</p>
+        <a class="hub-link" href="#book">HINDSIGHT — the book <span class="arr">→</span></a>
+        <a class="hub-link" href="#place">The P.L.A.C.E. <span class="arr">→</span></a>
+        <a class="hub-link" href="#brokerage">Private Vault <span class="arr">→</span></a>
+        <a class="hub-link" href="#offers">Everything in one place <span class="arr">→</span></a>
+      </div>
+      <div class="hub-col reveal">
+        <h3>Latest Episodes</h3>
+        <p class="hub-sub">The newest from The Boardroom.</p>
+        <a class="hub-link" href="https://www.youtube.com/@pattymaxinerealtygroup" target="_blank" rel="noopener">Latest Boardroom episodes on YouTube <span class="arr">→</span></a>
+        <a class="hub-link" href="#boardroom">About Season One — First 100 Days <span class="arr">→</span></a>
+      </div>
+    </div>
+    <p class="hub-workline reveal">Working together on a home, a stage, or a partnership → <a href="#brokerage">Brokerage</a> · <a href="#speaking">Speaking Request</a> · <a href="#interview">Interview Request</a></p>
+
+    <div class="band-grid reveal" aria-label="Patty Maxine avatar portraits">
+      <figure class="band-card">
+        <div class="print"><img src="https://pattymaxine.github.io/assets/latosha-letchaw-personal-brand-website-white-3bc6835892ef.jpg" alt="Brand avatar portrait of LaTosha — burgundy velvet blazer, arms crossed, confident power pose" loading="lazy" /></div>
+        <figcaption>The Power Pose</figcaption>
+      </figure>
+      <figure class="band-card">
+        <div class="print"><img src="https://pattymaxine.github.io/assets/latosha-letchaw-personal-brand-website-white-af8204c9dd57.jpg" alt="Brand avatar portrait of LaTosha — black blazer, seated at a desk, palms open in a warm welcome" loading="lazy" /></div>
+        <figcaption>The Welcome</figcaption>
+      </figure>
+      <figure class="band-card">
+        <div class="print"><img src="https://pattymaxine.github.io/assets/latosha-letchaw-personal-brand-website-white-c492926a806f.jpg" alt="Brand avatar portrait of LaTosha — burgundy velvet blazer, holding a leather journal, smiling" loading="lazy" /></div>
+        <figcaption>The Journal</figcaption>
+      </figure>
+    </div>
+    <p class="media-cap">Brand avatar portraits · Patty Maxine avatar library</p>
+  </div>
+</section>
+
+<!-- ================= WHY I BUILT THIS ================= -->
+<div class="why-strip">
+  <div class="wrap why-in reveal">
+    <figure class="why-photo">
+      <img src="https://pattymaxine.github.io/assets/latosha-letchaw-personal-brand-website-white-727b5f55da06.jpg" alt="Brand avatar portrait of LaTosha — black blazer and turtleneck, laughing in front of a bookshelf" loading="lazy" />
+    </figure>
+    <div>
+      <p class="kicker">Why I Built This</p>
+      <p class="why-copy">Texas broker, author, and founder of <strong>Patty Maxine Realty Group</strong> — a minority woman-owned brokerage powered by eXp Realty, LLC, serving Dallas–Fort Worth. Everything I build runs on one mission: <strong>community, homeownership, and legacy.</strong></p>
+      <p class="why-sign">— <span class="sw">LaTosha</span> Letchaw · Your FAVORITE HOMEgirl</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PM UNIVERSITY ================= -->
+<section id="pm-university" class="tint-sec">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker">Flagship No. 1 · Education</p>
+      <h2 class="big"><span class="si">P</span>M University</h2>
+      <p class="lede">I built PM University so agents and buyers stop guessing and start operating from a system. It's the education flagship of the Patty Maxine platform — agent education, the <strong>Texas Agent Blueprint</strong>, and buyer courses built from real DFW deals, not theory.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <span class="num">Course — Live Now</span>
+        <h3>Homebuying 101</h3>
+        <p>The first course is live: a clear-eyed walk from "can I even do this?" to a real plan for your first set of keys — credit, money, process, and closing, in plain language.</p>
+        <a class="card-cta" href="https://www.PattyMaxine.com" target="_blank" rel="noopener">Enroll at PattyMaxine.com</a>
+      </article>
+      <article class="card reveal">
+        <span class="num">For Agents</span>
+        <h3>Texas Agent Blueprint</h3>
+        <p>The operating blueprint for Texas agents who want a business, not just a license — systems, farm strategy, and the first-100-days discipline that separates careers from hobbies.</p>
+        <a class="card-cta" href="#speaking">Bring It to Your Room</a>
+      </article>
+      <article class="card reveal">
+        <span class="num">The System</span>
+        <h3>EMPIRE OS</h3>
+        <p>The platform underneath it all — the courses, community, and weekly rooms where buyers, agents, and entrepreneurs learn together and hold each other to the standard.</p>
+        <a class="card-cta" href="#place">See the Weekly Rooms</a>
+      </article>
+    </div>
+    <div class="free-door reveal">
+      <img class="fd-img" src="https://pattymaxine.github.io/assets/latosha-letchaw-personal-brand-website-white-90c1122700cd.jpg" alt="Brand avatar portrait of LaTosha — green blazer, holding gold keys out toward you" loading="lazy" />
+      <div>
+        <span class="fd-tag">Start Free</span>
+        <h3>Homebuying 101</h3>
+        <p>Your first step toward the keys — the free front door to PM University, live now.</p>
+      </div>
+      <a class="btn btn-dark fd-cta" href="https://www.PattyMaxine.com" target="_blank" rel="noopener">Enroll at PattyMaxine.com</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THE BOARDROOM ================= -->
+<section id="boardroom" class="dark-sec">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <p class="kicker">Flagship No. 2 · The Show</p>
+        <h2 class="big"><span class="si">T</span>he Boardroom</h2>
+        <p class="body-copy">My YouTube show for agents building a real business. Season one is <strong>"First 100 Days"</strong> — a 25-episode series that follows the exact arc of a new agent's first season: foundation, calendar, pipeline, and the goldmine hiding in the people you already know.</p>
+        <p class="body-copy"><strong>Premieres Monday, October 26, 2026.</strong> New episodes every <strong>Monday &amp; Thursday at 6PM CT</strong> on YouTube at @pattymaxinerealtygroup.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" href="https://www.youtube.com/@pattymaxinerealtygroup" target="_blank" rel="noopener">Watch on YouTube</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="panel on-dark" style="border:1px solid rgba(198,161,91,.55); border-radius:14px; padding:36px;">
+          <h3 style="color:#fff;">Season One — First 100 Days</h3>
+          <ul class="checklist" style="color:#D8D3C6;">
+            <li><strong style="color:#fff;">25 episodes</strong> — one full season, start to finish</li>
+            <li><strong style="color:#fff;">Premiere:</strong> Monday, October 26, 2026</li>
+            <li><strong style="color:#fff;">Airs:</strong> Mondays &amp; Thursdays, 6PM CT</li>
+            <li><strong style="color:#fff;">Where:</strong> YouTube — @pattymaxinerealtygroup</li>
+            <li><strong style="color:#fff;">For:</strong> new &amp; rebuilding agents who want a system</li>
+          </ul>
+        </div>
+        <figure class="side-media" style="margin-top:22px;">
+          <div class="frame"><img src="https://pattymaxine.github.io/assets/latosha-letchaw-personal-brand-website-white-295d7e6187a9.jpg" alt="Brand avatar portrait of LaTosha — green blazer, hand at chin, thoughtful strategist" loading="lazy" /></div>
+          <figcaption class="media-cap" style="color:#B7B1A0;">Brand avatar portrait · The Strategist</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="free-door on-dark reveal">
+      <div>
+        <span class="fd-tag">Free With The PM Insider</span>
+        <h3>The First 100 Days Checklist</h3>
+        <p>The season-one roadmap on one page — free with The PM Insider, my Monday + Thursday email list.</p>
+      </div>
+      <a class="btn btn-gold fd-cta" href="#pm-insider">Get the Checklist</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SPONSORED ACTIVATION BLUEPRINT ================= -->
+<section id="sponsors" class="grey-sec">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center;">
+      <p class="kicker center">Flagship No. 3 · For Brands &amp; Sponsors</p>
+      <h2 class="big"><span class="si">T</span>he Sponsored Activation Blueprint</h2>
+      <p class="lede" style="margin:0 auto;">You don't buy banners here — you buy <strong>activations</strong>: real presence inside real rooms. A Boardroom season. The HINDSIGHT relaunch. My weekly P.L.A.C.E. community. Your brand, in the room, where trust is already built — with a post-event report after every activation.</p>
+    </div>
+  </div>
+  <div class="tiers-band">
+    <div class="wrap">
+      <div class="tiers">
+        <div class="tier reveal">
+          <p class="tname">Presenting</p>
+          <p class="tprice">$50K</p>
+          <p>The headline seat. Your brand presents the season and the rooms — top billing across the Boardroom, the relaunch, and P.L.A.C.E.</p>
+        </div>
+        <div class="tier reveal">
+          <p class="tname">Series</p>
+          <p class="tprice">$25K</p>
+          <p>Series-level partnership across the Boardroom season and flagship events — named, visible, and woven into the content.</p>
+        </div>
+        <div class="tier reveal">
+          <p class="tname">Community</p>
+          <p class="tprice">$10K</p>
+          <p>Community-level activation inside the weekly rooms and events — the accessible seat with real proximity to the audience.</p>
+        </div>
+      </div>
+      <p style="text-align:center; margin-top:38px; font-weight:300; color:#D8D3C6;">Every tier closes with a <strong style="color:#fff;">post-event report</strong> — what ran, who was in the room, and what it produced.</p>
+      <div style="text-align:center; margin-top:26px;">
+        <a class="btn btn-gold" href="tel:+19405358977">Talk Sponsorship — (940) 535-8977</a>
+      </div>
+      <div class="free-door on-dark reveal">
+        <div>
+          <span class="fd-tag">Start Free</span>
+          <h3>The Sponsor One-Sheet</h3>
+          <p>Founding tiers and the Boardroom + December 12 inventory, free to review — one page with everything a sponsor needs to decide.</p>
+        </div>
+        <a class="btn btn-gold fd-cta" href="tel:+19405358977">Talk Sponsorship — (940) 535-8977</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OFFER INDEX (P4) ================= -->
+<section id="offers">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker">Everything In One Place</p>
+      <h2 class="big"><span class="si">T</span>he Offer Index</h2>
+      <p class="lede">Every door in my house, on one page — the flagships, the book, the Vault, and the stage. Come on in and look around.</p>
+    </div>
+    <div class="offer-grid">
+      <div class="offer-group reveal">
+        <h3>The Flagships</h3>
+        <div class="offer-row">
+          <span class="o-name"><a href="#pm-university">PM University</a><small>Homebuying 101 — live now</small></span>
+          <span class="o-price"><small>Enroll</small></span>
+        </div>
+        <div class="offer-row">
+          <span class="o-name"><a href="#boardroom">The Boardroom</a><small>Mon &amp; Thu, 6PM CT on YouTube</small></span>
+          <span class="o-price"><small>Free to watch</small></span>
+        </div>
+        <div class="offer-row">
+          <span class="o-name"><a href="#sponsors">Sponsored Activation Blueprint</a><small>Founding tiers — Presenting</small></span>
+          <span class="o-price">$50K</span>
+        </div>
+        <div class="offer-row">
+          <span class="o-name"><small style="margin-left:0;">Founding tiers — Series</small></span>
+          <span class="o-price">$25K</span>
+        </div>
+        <div class="offer-row">
+          <span class="o-name"><small style="margin-left:0;">Founding tiers — Community</small></span>
+          <span class="o-price">$10K</span>
+        </div>
+      </div>
+      <div class="offer-group reveal">
+        <h3>The Book</h3>
+        <div class="offer-row">
+          <span class="o-name"><a href="#book">HINDSIGHT: What I Wish I Knew</a><small>The book — relaunch December 12, 2026</small></span>
+          <span class="o-price">$25</span>
+        </div>
+        <div class="offer-row">
+          <span class="o-name"><a href="#book">HINDSIGHT Workbook</a><small>The companion workbook</small></span>
+          <span class="o-price">$29.99</span>
+        </div>
+      </div>
+      <div class="offer-group reveal">
+        <h3>Brokerage &amp; Stage</h3>
+        <div class="offer-row">
+          <span class="o-name"><a href="#brokerage">Private Vault Experience</a><small>By invitation &amp; application</small></span>
+          <span class="o-price">By invitation</span>
+        </div>
+        <div class="offer-row">
+          <span class="o-name"><a href="#speaking">Speaking</a><small>Keynotes, panels &amp; workshops</small></span>
+          <span class="o-price"><small>Via request form</small></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THE BOOK ================= -->
+<section id="book" class="grey-sec">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <span class="book-badge">Relaunch Event · December 12, 2026 · Dallas</span>
+        <p class="kicker">The Book</p>
+        <h2 class="big"><span class="si">H</span>INDSIGHT: What I Wish I Knew</h2>
+        <p class="body-copy">Everything I learned the expensive way, written down so you don't have to. <em>Hindsight</em> is the book behind The P.L.A.C.E. book club — part memoir, part field manual for building a life and a legacy on purpose.</p>
+        <p class="body-copy">The relaunch lands <strong>December 12, 2026 at Pan-African Connection Bookstore in Dallas</strong> — come celebrate, get your copy signed, and meet the community that studies it every Tuesday.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-dark" href="https://www.pattymaxine.com/checkout?checkoutId=8c1b5ca4-ad0d-4893-952d-526ec55f69a0&currency=USD&contentAppId=324cf725-53d9-4bb2-b8f6-0c8ec9a77f45&contentComponentId=4ca49999-12ba-46d7-8dca-03ee4a6c1b7c" target="_blank" rel="noopener">Get the Book — $25</a>
+          <a class="btn btn-gold" href="https://www.pattymaxine.com/checkout?checkoutId=8c1b5ca4-ad0d-4893-952d-526ec55f69a0&currency=USD&contentAppId=324cf725-53d9-4bb2-b8f6-0c8ec9a77f45&contentComponentId=4ca49999-12ba-46d7-8dca-03ee4a6c1b7c" target="_blank" rel="noopener">Workbook Set — $29.99</a>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <h3>Inside the P.L.A.C.E. Book Club</h3>
+        <ul class="checklist">
+          <li>We study <em>Hindsight</em> chapter by chapter, together</li>
+          <li>Lesson-by-lesson Bible study woven through every session</li>
+          <li>Real conversation — faith, business, and the road between</li>
+          <li>New seats open every week — bring a friend</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THE PM INSIDER BAND (P1) ================= -->
+<section id="pm-insider" class="insider-band">
+  <div class="narrow">
+    <div class="reveal">
+      <p class="kicker center">The Email List</p>
+      <h2 class="big"><span class="si">T</span>he PM Insider</h2>
+      <p class="cadence">New every <span class="sw">Monday</span> + <span class="sw">Thursday</span> — Boardroom days.</p>
+      <p class="gift">Join free and start with the front doors: <strong>Homebuying 101</strong>, <strong>The First 100 Days Checklist</strong>, and <strong>The Sponsor One-Sheet</strong> — one free entry for every flagship.</p>
+      <form class="signup-form" id="bandSignupForm" novalidate>
+        <input type="email" name="email" required autocomplete="email" placeholder="Your email address" aria-label="Email address for The PM Insider" />
+        <button class="signup-btn" type="submit">Join</button>
+      </form>
+      <div class="signup-done" id="bandSignupDone" role="status">Founding signups are open — call or text <a href="tel:+19405358977" style="color:var(--gold);">(940) 535-8977</a> and we'll put you on The PM Insider list first.</div>
+      <p class="signup-note">Founding signups are open — call or text <a href="tel:+19405358977">(940) 535-8977</a> and we'll put you on The PM Insider list first.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THE P.L.A.C.E. ================= -->
+<section id="place" class="tint-sec">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker">The Community</p>
+      <h2 class="big"><span class="si">T</span>he P.L.A.C.E.</h2>
+      <p class="lede"><strong>Propelling Leaders, Agents &amp; Christian Entrepreneurs.</strong> This is my weekly book club and Bible study — hybrid on Zoom and in Mesquite, Texas — where faith and the marketplace sit at the same table. Pull up a chair: <strong>every Tuesday at 7PM CT.</strong></p>
+    </div>
+    <div class="fact-row reveal">
+      <div class="fact"><span class="fv">Tuesdays</span><span class="fl">Weekly · 7PM CT</span></div>
+      <div class="fact"><span class="fv">Hybrid</span><span class="fl">Zoom + Mesquite, TX</span></div>
+      <div class="fact"><span class="fv">Hindsight</span><span class="fl">The Book We Study</span></div>
+      <div class="fact"><span class="fv">Open</span><span class="fl">Leaders · Agents · Entrepreneurs</span></div>
+    </div>
+    <div class="reveal" style="text-align:center; margin-top:38px;">
+      <a class="btn btn-dark" href="tel:+19405358977">Come Sit With Me — Call/Text (940) 535-8977</a>
+    </div>
+    <figure class="illus reveal">
+      <div class="frame"><img src="https://pattymaxine.github.io/assets/latosha-letchaw-personal-brand-website-white-fba8fb0f190a.webp" alt="Brand illustration — LaTosha laughing with a diverse circle of women around a book club table with books and coffee" loading="lazy" /></div>
+      <figcaption class="media-cap">Brand illustration · The Tuesday table at The P.L.A.C.E.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= BROKERAGE ================= -->
+<section id="brokerage">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <p class="kicker">Buy · Invest · Sell</p>
+        <h2 class="big"><span class="si">P</span>atty Maxine Realty Group</h2>
+        <p class="body-copy">A minority woman-owned brokerage, <strong>established 2020</strong> and powered by eXp Realty, LLC — based in Mesquite and serving all of Dallas–Fort Worth. First-time buyers, sellers, and investors, served with farm-level data and a legacy mindset.</p>
+        <p class="book-line">Luxe Living. Elevated Legacy.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" href="tel:+19405358977">Let's Talk — (940) 535-8977</a>
+          <a class="btn btn-dark" href="https://www.PattyMaxine.com" target="_blank" rel="noopener">PattyMaxine.com</a>
+        </div>
+        <figure class="side-media" style="margin-top:30px; max-width:340px;">
+          <div class="frame"><img src="https://pattymaxine.github.io/assets/latosha-letchaw-personal-brand-website-white-b7d9828ab533.jpg" alt="Brand avatar portrait of LaTosha — white blazer, smiling, holding gold keys" loading="lazy" /></div>
+          <figcaption class="media-cap">Brand avatar portrait · The Warm Closer</figcaption>
+        </figure>
+      </div>
+      <div class="panel reveal" style="border-top:4px solid var(--gold);">
+        <span class="num" style="font-family:var(--sans); font-size:12.5px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--gold);">By Invitation &amp; Application</span>
+        <h3 style="margin-top:8px;">The Private Vault Experience</h3>
+        <p class="body-copy" style="font-size:16px;">Off-market and pre-market access, paired with a personal investment plan built around your numbers — for buyers and investors who move before the crowd sees the listing.</p>
+        <p style="margin-top:16px;"><span style="font-family:var(--serif); font-size:30px; color:var(--ink);">By invitation</span> <span style="color:var(--muted); font-size:14px; letter-spacing:.1em; text-transform:uppercase;">— the Vault seat</span></p>
+        <a class="card-cta" href="tel:+19405358977" style="display:inline-block; margin-top:14px; text-decoration:none; font-weight:600; font-size:14px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); border-bottom:2px solid var(--gold); padding-bottom:3px;">Ask About the Vault</a>
+      </div>
+    </div>
+    <div class="fact-row reveal">
+      <div class="fact"><span class="fv">EST. 2020</span><span class="fl">Patty Maxine Realty Group</span></div>
+      <div class="fact"><span class="fv">706083-B</span><span class="fl">TX Broker License</span></div>
+      <div class="fact"><span class="fv">DFW</span><span class="fl">Mesquite · Dallas–Fort Worth</span></div>
+      <div class="fact"><span class="fv">eXp Realty</span><span class="fl">Powered by eXp Realty, LLC</span></div>
+    </div>
+    <figure class="illus reveal">
+      <div class="frame"><img src="https://pattymaxine.github.io/assets/latosha-letchaw-personal-brand-website-white-d355bbb223c4.webp" alt="Brand illustration — LaTosha handing gold keys to a joyful young family on the porch of their new Texas home" loading="lazy" /></div>
+      <figcaption class="media-cap">Brand illustration · Keys day, the HOMEGIRL way</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= MEET THE BROKER — HINDSIGHT TESTIMONIALS ================= -->
+<section id="testimonials" class="th-section" aria-label="Testimonial from BreAhnna Roberts — She Teaches HINDSIGHT Principles">
+  <div class="th-wrap reveal">
+    <p class="th-kicker">Meet the Broker · In Her Words</p>
+    <h2 class="th-heading">She Teaches <span class="th-script">Hindsight</span> Principles</h2>
+    <p class="th-intro">What it is like to be formed by LaTosha — not just in business, but in how you think, decide, and show up. These are the transformation lines from the woman who works closest to her.</p>
+    <p class="th-byline"><span class="th-dot" aria-hidden="true"></span><span><strong>BreAhnna Roberts</strong> &nbsp;·&nbsp; Cousin &amp; Business Partner</span><span class="th-dot" aria-hidden="true"></span></p>
+  </div>
+
+  <div class="th-marquee" aria-label="Scrolling testimonial gallery from BreAhnna Roberts">
+    <div class="th-track">
+      <!-- Set 1 -->
+      <article class="th-card">
+        <div class="th-mark" aria-hidden="true">&ldquo;</div>
+        <p class="th-quote">Tosha is teaching me how to navigate and operate from a place of abundance, peace, and prosperity.</p>
+        <p class="th-attr"><strong>BreAhnna Roberts</strong> Business Partner</p>
+      </article>
+      <article class="th-card">
+        <div class="th-mark" aria-hidden="true">&ldquo;</div>
+        <p class="th-quote">She helps me break thinking patterns and decisions made from lack and fear.</p>
+        <p class="th-attr"><strong>BreAhnna Roberts</strong> Business Partner</p>
+      </article>
+      <article class="th-card">
+        <div class="th-mark" aria-hidden="true">&ldquo;</div>
+        <p class="th-quote">She teaches me how to keep peace, but not give away my power.</p>
+        <p class="th-attr"><strong>BreAhnna Roberts</strong> Business Partner</p>
+      </article>
+      <article class="th-card">
+        <div class="th-mark" aria-hidden="true">&ldquo;</div>
+        <p class="th-quote">Letting things slide and tolerating disrespect so everyone else is pleased is not keeping the peace. It is protecting everyone else&rsquo;s peace but my own.</p>
+        <p class="th-attr"><strong>Business Partner</strong> On Peace &amp; Power</p>
+      </article>
+      <article class="th-card">
+        <div class="th-mark" aria-hidden="true">&ldquo;</div>
+        <p class="th-quote">Foundation first. If I don&rsquo;t put that foundation in place first, I will keep starting and stopping, and that is what delays blessings.</p>
+        <p class="th-attr"><strong>BreAhnna Roberts</strong> Business Partner</p>
+      </article>
+      <article class="th-card">
+        <div class="th-mark" aria-hidden="true">&ldquo;</div>
+        <p class="th-quote">She teaches the importance of showing up — for others and for myself — consistently.</p>
+        <p class="th-attr"><strong>BreAhnna Roberts</strong> Business Partner</p>
+      </article>
+      <article class="th-card">
+        <div class="th-mark" aria-hidden="true">&ldquo;</div>
+        <p class="th-quote">Tosha handles situations in real time. She puts things in place. Watching her is opening my eyes.</p>
+        <p class="th-attr"><strong>BreAhnna Roberts</strong> Business Partner</p>
+      </article>
+      <!-- Set 2 — duplicate for seamless loop, hidden from screen readers -->
+      <article class="th-card" aria-hidden="true">
+        <div class="th-mark" aria-hidden="true">&ldquo;</div>
+        <p class="th-quote">Tosha is teaching me how to navigate and operate from a place of abundance, peace, and prosperity.</p>
+        <p class="th-attr"><strong>BreAhnna Roberts</strong> Business Partner</p>
+      </article>
+      <article class="th-card" aria-hidden="true">
+        <div class="th-mark" aria-hidden="true">&ldquo;</div>
+        <p class="th-quote">She helps me break thinking patterns and decisions made from lack and fear.</p>
+        <p class="th-attr"><strong>BreAhnna Roberts</strong> Business Partner</p>
+      </article>
+      <article class="th-card" aria-hidden="true">
+        <div class="th-mark" aria-hidden="true">&ldquo;</div>
+        <p class="th-quote">She teaches me how to keep peace, but not give away my power.</p>
+        <p class="th-attr"><strong>BreAhnna Roberts</strong> Business Partner</p>
+      </article>
+      <article class="th-card" aria-hidden="true">
+        <div class="th-mark" aria-hidden="true">&ldquo;</div>
+        <p class="th-quote">Letting things slide and tolerating disrespect so everyone else is pleased is not keeping the peace. It is protecting everyone else&rsquo;s peace but my own.</p>
+        <p class="th-attr"><strong>Business Partner</strong> On Peace &amp; Power</p>
+      </article>
+      <article class="th-card" aria-hidden="true">
+        <div class="th-mark" aria-hidden="true">&ldquo;</div>
+        <p class="th-quote">Foundation first. If I don&rsquo;t put that foundation in place first, I will keep starting and stopping, and that is what delays blessings.</p>
+        <p class="th-attr"><strong>BreAhnna Roberts</strong> Business Partner</p>
+      </article>
+      <article class="th-card" aria-hidden="true">
+        <div class="th-mark" aria-hidden="true">&ldquo;</div>
+        <p class="th-quote">She teaches the importance of showing up — for others and for myself — consistently.</p>
+        <p class="th-attr"><strong>BreAhnna Roberts</strong> Business Partner</p>
+      </article>
+      <article class="th-card" aria-hidden="true">
+        <div class="th-mark" aria-hidden="true">&ldquo;</div>
+        <p class="th-quote">Tosha handles situations in real time. She puts things in place. Watching her is opening my eyes.</p>
+        <p class="th-attr"><strong>BreAhnna Roberts</strong> Business Partner</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="th-wrap">
+    <p class="th-note">Shared with permission by BreAhnna Roberts, LaTosha&rsquo;s cousin and business partner. Lines selected for transformation and teaching — the heart of LaTosha&rsquo;s HINDSIGHT work: stabilize the life first, then build.</p>
+  </div>
+</section>
+
+<!-- ================= PROOF / VERIFIED REVIEWS (P6) ================= -->
+<section id="proof" class="grey-sec">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker">Verified Client Reviews</p>
+      <h2 class="big"><span class="si">A</span> perfect 5.0, straight across the board</h2>
+      <p class="lede">Don't take my word for it — take theirs. Every score a client can give, verified on <strong>RealSatisfied</strong>, from <strong>2 verified client reviews</strong>.</p>
+    </div>
+    <div class="fact-row reveal">
+      <div class="fact"><span class="fv">5.0</span><span class="fl">Satisfaction</span></div>
+      <div class="fact"><span class="fv">5.0</span><span class="fl">Performance</span></div>
+      <div class="fact"><span class="fv">5.0</span><span class="fl">Recommendation</span></div>
+      <div class="fact"><span class="fv">2</span><span class="fl">Verified Client Reviews</span></div>
+    </div>
+    <div class="reveal" style="text-align:center;">
+      <span class="award-badge"><span>◆</span>Outstanding Service Award — RealSatisfied</span>
+    </div>
+    <div class="review-grid">
+      <article class="review-card reveal">
+        <div class="review-stars" aria-label="Rated 5.0 out of 5">★★★★★</div>
+        <p class="review-quote">&ldquo;You can't find better than LaTosha. She makes time for you even if she doesn't have it&hellip;&rdquo;</p>
+        <p class="review-meta"><strong>Lauren Heep</strong> · Lancaster, TX · Jul 3, 2026 · 5.0</p>
+      </article>
+      <article class="review-card reveal">
+        <div class="review-stars" aria-label="Rated 5.0 out of 5">★★★★★</div>
+        <p class="review-quote" style="font-family:var(--sans); font-size:17px; font-weight:300; color:var(--muted);">Verified buyer review — 5.0</p>
+        <p class="review-meta"><strong>Buyer</strong> · Feb 20, 2026 · 5.0</p>
+      </article>
+    </div>
+    <p class="proof-link reveal">Read the verified reviews on <a href="https://www.realsatisfied.com/real-estate-agent/latosha-letchaw" target="_blank" rel="noopener">RealSatisfied</a>.</p>
+  </div>
+</section>
+
+<!-- ================= PRESS ================= -->
+<section id="press" class="dark-sec">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker">Press Kit</p>
+      <h2 class="big"><span class="si">F</span>or media, bookers &amp; partners</h2>
+      <p class="lede">The short version, verified and ready to lift: who I am, what I've built, and where to point a camera.</p>
+    </div>
+    <div class="cards" style="margin-top:40px;">
+      <article class="card on-dark reveal">
+        <h3 style="font-size:23px;">The Bio</h3>
+        <p>LaTosha Letchaw is a Texas broker (License 706083-B) and founder of Patty Maxine Realty Group, a minority woman-owned brokerage powered by eXp Realty, LLC, based in Mesquite, TX and serving Dallas–Fort Worth. She is the author of <em>Hindsight: What I Wish I Knew</em> and founder of The P.L.A.C.E. — Propelling Leaders, Agents &amp; Christian Entrepreneurs.</p>
+      </article>
+      <article class="card on-dark reveal">
+        <h3 style="font-size:23px;">The Platform</h3>
+        <p>PM University (agent &amp; buyer education) · The Boardroom (YouTube, Mon/Thu 6PM CT) · The Sponsored Activation Blueprint (brand partnerships) · The P.L.A.C.E. (Tuesdays 7PM CT) · HINDSIGHT relaunch — December 12, 2026, Pan-African Connection Bookstore, Dallas.</p>
+      </article>
+      <article class="card on-dark reveal">
+        <h3 style="font-size:23px;">Book Her</h3>
+        <p>Speaking and interview requests are taken right on this page — use the <a href="#speaking">Speaking Request</a> or <a href="#interview">Interview Request</a> forms below, or call <a href="tel:+19405358977">(940) 535-8977</a>.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SPEAKING REQUEST ================= -->
+<section id="speaking" class="form-sec grey-sec">
+  <div class="narrow">
+    <div class="form-head reveal">
+      <p class="kicker center">Invite LaTosha</p>
+      <h2><span class="si">S</span>peaking Request</h2>
+      <p>Thank you for your interest in booking LaTosha Letchaw for your event. Complete the request below and the team will review the details. Signature topics: <strong>Legacy Through Homeownership · Faith + Marketplace Leadership · Luxe-for-Less Living · Farm-Data Authority (DFW) · HINDSIGHT &amp; The P.L.A.C.E.</strong></p>
+    </div>
+
+    <form id="speakingForm" novalidate>
+      <fieldset>
+        <legend>Your Information</legend>
+        <div class="fgrid">
+          <div class="field">
+            <label for="sp-first">Contact First Name <span class="req">(required)</span></label>
+            <input id="sp-first" name="firstName" type="text" required autocomplete="given-name" />
+          </div>
+          <div class="field">
+            <label for="sp-last">Contact Last Name <span class="req">(required)</span></label>
+            <input id="sp-last" name="lastName" type="text" required autocomplete="family-name" />
+          </div>
+          <div class="field">
+            <label for="sp-phone">Phone <span class="req">(required)</span></label>
+            <input id="sp-phone" name="phone" type="tel" required autocomplete="tel" />
+          </div>
+          <div class="field">
+            <label for="sp-email">Email <span class="req">(required)</span></label>
+            <input id="sp-email" name="email" type="email" required autocomplete="email" />
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Event Details</legend>
+        <div class="fgrid">
+          <div class="field">
+            <label for="sp-date">Event Date <span class="req">(required)</span></label>
+            <input id="sp-date" name="eventDate" type="date" required />
+          </div>
+          <div class="field">
+            <label for="sp-eventname">Event Name</label>
+            <input id="sp-eventname" name="eventName" type="text" />
+          </div>
+          <div class="field full">
+            <label for="sp-org">Church or Organization Name <span class="req">(required)</span></label>
+            <input id="sp-org" name="organization" type="text" required />
+          </div>
+          <div class="field full">
+            <label for="sp-purpose">Event Purpose</label>
+            <input id="sp-purpose" name="eventPurpose" type="text" />
+          </div>
+          <div class="field">
+            <label for="sp-topic">Topic Interest</label>
+            <select id="sp-topic" name="topicInterest">
+              <option value="">Select a topic…</option>
+              <option>Legacy Through Homeownership</option>
+              <option>Faith + Marketplace Leadership</option>
+              <option>Luxe-for-Less Living</option>
+              <option>Farm-Data Authority DFW</option>
+              <option>HINDSIGHT &amp; The P.L.A.C.E.</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sp-format">Event Format</label>
+            <select id="sp-format" name="eventFormat">
+              <option value="">Select a format…</option>
+              <option>In-Person</option>
+              <option>Virtual</option>
+              <option>Hybrid</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sp-website">Event Website</label>
+            <input id="sp-website" name="eventWebsite" type="url" placeholder="https://" />
+          </div>
+          <div class="field">
+            <label for="sp-attendance">Expected Attendance</label>
+            <input id="sp-attendance" name="expectedAttendance" type="text" />
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Event Location</legend>
+        <div class="fgrid">
+          <div class="field full">
+            <label for="sp-country">Country <span class="req">(required)</span></label>
+            <select id="sp-country" name="country" required>
+              <option selected>United States</option>
+              <option>Canada</option>
+              <option>Mexico</option>
+              <option>United Kingdom</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="sp-addr1">Address Line 1 <span class="req">(required)</span></label>
+            <input id="sp-addr1" name="address1" type="text" required autocomplete="address-line1" />
+          </div>
+          <div class="field full">
+            <label for="sp-addr2">Address Line 2</label>
+            <input id="sp-addr2" name="address2" type="text" autocomplete="address-line2" />
+          </div>
+          <div class="field">
+            <label for="sp-city">City <span class="req">(required)</span></label>
+            <input id="sp-city" name="city" type="text" required autocomplete="address-level2" />
+          </div>
+          <div class="field">
+            <label for="sp-state">State <span class="req">(required)</span></label>
+            <input id="sp-state" name="state" type="text" required autocomplete="address-level1" />
+          </div>
+          <div class="field">
+            <label for="sp-zip">ZIP Code <span class="req">(required)</span></label>
+            <input id="sp-zip" name="zip" type="text" required autocomplete="postal-code" />
+          </div>
+          <div class="field">
+            <label for="sp-airport">Nearest Airport Code <span class="req">(required)</span></label>
+            <input id="sp-airport" name="airportCode" type="text" required />
+            <span class="helper">Please put N/A if your event is local to Dallas–Fort Worth.</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Investment &amp; Logistics</legend>
+        <div class="fgrid">
+          <div class="field">
+            <label for="sp-honorarium">Honorarium Budget <span class="req">(required)</span></label>
+            <input id="sp-honorarium" name="honorariumBudget" type="text" required />
+            <span class="helper">The honorarium covers LaTosha's preparation and travel time. It does not cover airfare, lodging, or ground transportation.</span>
+          </div>
+          <div class="field">
+            <label for="sp-travel">Travel Budget <span class="req">(required)</span></label>
+            <select id="sp-travel" name="travelBudget" required>
+              <option value="">Select…</option>
+              <option>Yes</option>
+              <option>No</option>
+              <option>N/A — Travel Not Required</option>
+            </select>
+            <span class="helper">Please note: LaTosha travels with an assistant to provide logistical support during travel and at the event.</span>
+          </div>
+          <div class="field">
+            <label for="sp-sessions">Number of Sessions Requested <span class="req">(required)</span></label>
+            <select id="sp-sessions" name="sessions" required>
+              <option value="">Select…</option>
+              <option>1</option>
+              <option>2</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sp-others">Other Confirmed Speakers</label>
+            <input id="sp-others" name="otherSpeakers" type="text" />
+          </div>
+          <div class="field full">
+            <label for="sp-info">Anything else we should know about your event?</label>
+            <textarea id="sp-info" name="additionalInfo"></textarea>
+          </div>
+          <div class="field full">
+            <label for="sp-hear">Where did you hear about LaTosha?</label>
+            <input id="sp-hear" name="hearAbout" type="text" />
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="submit-row">
+        <button class="submit-btn" type="submit">Submit Request</button>
+      </div>
+      <div class="form-done" id="speakingDone" role="status">
+        <strong>Your request draft is ready.</strong>
+        This page lays out your request — to send it in, please call the team at <a href="tel:+19405358977">(940) 535-8977</a> and we'll take it from there.
+      </div>
+      <p class="form-note">This form is a request layout — entries aren't stored here. For time-sensitive requests, call <a href="tel:+19405358977">(940) 535-8977</a>.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= INTERVIEW REQUEST ================= -->
+<section id="interview" class="form-sec" style="border-top:1px solid var(--line);">
+  <div class="narrow">
+    <div class="form-head reveal">
+      <p class="kicker center">Podcasts · Media · Features</p>
+      <h2><span class="si">I</span>nterview Request</h2>
+      <p>Podcast, radio, TV, or a written feature — tell me about your show or publication and what you'd love to cover together. I'd love to hear it.</p>
+    </div>
+
+    <form id="interviewForm" novalidate>
+      <div class="fgrid">
+        <div class="field">
+          <label for="in-first">First Name <span class="req">(required)</span></label>
+          <input id="in-first" name="firstName" type="text" required autocomplete="given-name" />
+        </div>
+        <div class="field">
+          <label for="in-last">Last Name <span class="req">(required)</span></label>
+          <input id="in-last" name="lastName" type="text" required autocomplete="family-name" />
+        </div>
+        <div class="field">
+          <label for="in-email">Email <span class="req">(required)</span></label>
+          <input id="in-email" name="email" type="email" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="in-phone">Phone <span class="req">(required)</span></label>
+          <input id="in-phone" name="phone" type="tel" required autocomplete="tel" />
+        </div>
+        <div class="field">
+          <label for="in-format">Interview Format <span class="req">(required)</span></label>
+          <select id="in-format" name="interviewFormat" required>
+            <option value="">Select a format…</option>
+            <option>Podcast</option>
+            <option>Radio</option>
+            <option>Television</option>
+            <option>Article/Blog</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="in-interviewer">Interviewer Name</label>
+          <input id="in-interviewer" name="interviewerName" type="text" />
+        </div>
+        <div class="field">
+          <label for="in-length">Interview Length <span class="req">(required)</span></label>
+          <input id="in-length" name="interviewLength" type="text" required placeholder="e.g. 30 minutes" />
+        </div>
+        <div class="field">
+          <label for="in-website">Website</label>
+          <input id="in-website" name="website" type="url" placeholder="https://" />
+        </div>
+        <div class="field full">
+          <label for="in-topics">What topics or content will be covered during the interview? <span class="req">(required)</span></label>
+          <textarea id="in-topics" name="topics" required></textarea>
+        </div>
+        <div class="field full">
+          <label for="in-goal">Tell us about the goal of this interview, your audience, and anything else we should know. <span class="req">(required)</span></label>
+          <textarea id="in-goal" name="goal" required></textarea>
+        </div>
+      </div>
+
+      <div class="submit-row">
+        <button class="submit-btn" type="submit">Submit Request</button>
+      </div>
+      <div class="form-done" id="interviewDone" role="status">
+        <strong>Your request draft is ready.</strong>
+        This page lays out your request — to send it in, please call the team at <a href="tel:+19405358977">(940) 535-8977</a> and we'll take it from there.
+      </div>
+      <p class="form-note">This form is a request layout — entries aren't stored here. For time-sensitive requests, call <a href="tel:+19405358977">(940) 535-8977</a>.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= FOOTER — C10 lockup ================= -->
+<footer>
+  <div class="wrap">
+    <div class="logo">
+      <img src="https://pattymaxine.github.io/assets/latosha-letchaw-personal-brand-website-white-fc8e27546a2b.png" alt="Patty Maxine Realty Group — powered by eXp Realty" />
+    </div>
+    <p class="foot-line">Buy • Invest • Sell &nbsp;—&nbsp; Luxury • Legacy • Location</p>
+    <p class="foot-contact">
+      <a href="tel:+19405358977">(940) 535-8977</a> &nbsp;·&nbsp;
+      <a href="https://www.PattyMaxine.com" target="_blank" rel="noopener">www.PattyMaxine.com</a> &nbsp;·&nbsp;
+      <a href="https://www.instagram.com/pattymaxinerealtygroup" target="_blank" rel="noopener">@pattymaxinerealtygroup</a>
+    </p>
+    <div class="foot-nav">
+      <a href="#start-here">Start Here</a>
+      <a href="#pm-university">PM University</a>
+      <a href="#boardroom">The Boardroom</a>
+      <a href="#sponsors">Sponsors</a>
+      <a href="#book">The Book</a>
+      <a href="#place">The P.L.A.C.E.</a>
+      <a href="#brokerage">Brokerage</a>
+      <a href="#press">Press</a>
+      <a href="#speaking">Speaking</a>
+      <a href="#interview">Interview</a>
+    </div>
+    <p class="foot-legal">LaTosha Letchaw, Texas Broker — License 706083-B. Patty Maxine Realty Group, EST. 2020, powered by eXp Realty, LLC. Mesquite, Texas · Serving Dallas–Fort Worth. Luxe Living. Elevated Legacy.</p>
+  </div>
+</footer>
+
+<div class="mobile-callbar"><a href="tel:+19405358977">Call / Text (940) 535-8977</a></div>
+
+<script>
+  // Scroll-reveal
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px 350px 0px' });
+    els.forEach(function(el){ io.observe(el); });
+    // Safety net: nothing interactive may stay hidden — reveal all after a beat.
+    setTimeout(function(){
+      els.forEach(function(el){ el.classList.add('in'); });
+    }, 600);
+  })();
+
+  // Subtle hero photo parallax
+  (function(){
+    var photo = document.getElementById('heroPhoto');
+    if (!photo) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    var ticking = false;
+    window.addEventListener('scroll', function(){
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function(){
+        var y = window.scrollY;
+        if (y < 700) { photo.style.transform = 'translateY(' + (y * 0.05) + 'px)'; }
+        ticking = false;
+      });
+    }, { passive: true });
+  })();
+
+  // Honest static-form handling: validate, then show the call-to-complete note.
+  function wireForm(formId, doneId){
+    var form = document.getElementById(formId);
+    if (!form) return;
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      var done = document.getElementById(doneId);
+      done.style.display = 'block';
+      done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+  wireForm('speakingForm', 'speakingDone');
+  wireForm('interviewForm', 'interviewDone');
+  // Insider signups are founding-stage: nothing is stored here — the note points to call/text.
+  wireForm('miniSignupForm', 'miniSignupDone');
+  wireForm('bandSignupForm', 'bandSignupDone');
+</script>
+<script>
+  // Mobile hamburger menu: open/close, close on link tap and on Escape.
+  (function(){
+    var menu = document.getElementById('mobileMenu');
+    var burger = document.getElementById('navBurger');
+    var closeBtn = document.getElementById('mmClose');
+    if (!menu || !burger) return;
+    function openMenu(){
+      menu.classList.add('open');
+      menu.setAttribute('aria-hidden', 'false');
+      burger.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu(){
+      menu.classList.remove('open');
+      menu.setAttribute('aria-hidden', 'true');
+      burger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+    burger.addEventListener('click', openMenu);
+    if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+    menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeMenu(); });
+  })();
+</script>
+</body>
+</html>
