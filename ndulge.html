@@ -12,12 +12,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bronze:#8E7151; --bronze-d:#755a3d; --taupe:#B29C8B; --nude:#F8F4F0;
-  --espresso:#2C2520; --card:#fffdfa; --line:#e6dacd; --muted:#6f6156;
+  --bronze:#8E7151; --bronze-d:#755a3d; --taupe:#B29C8B; --oyster:#EDEEEB;
+  --chocolate:#2B1A10; --card:#ffffff; --line:#d9dbd7; --muted:#5c4a3a; --gold:#C6A15B;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--nude);color:var(--espresso);font-family:"Plus Jakarta Sans",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body{margin:0;background:var(--oyster);color:var(--chocolate);font-family:"Plus Jakarta Sans",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif}
 button,a,input,select,textarea,label{min-height:36px}
 button{font:inherit;cursor:pointer}
@@ -25,23 +25,25 @@ a{color:var(--bronze-d)}
 img{display:block;max-width:100%}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 /* frozen bar + side panel */
-.topbar{position:fixed;inset:0 0 auto 0;height:54px;z-index:60;background:rgba(248,244,240,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 16px}
-.burger{width:40px;height:40px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:19px;line-height:1;color:var(--espresso)}
+.topbar{position:fixed;inset:0 0 auto 0;height:54px;z-index:60;background:rgba(237,238,235,.96);backdrop-filter:blur(8px);border-bottom:2px solid var(--gold);display:flex;align-items:center;gap:14px;padding:0 16px}
+.burger{width:40px;height:40px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:19px;line-height:1;color:var(--chocolate)}
 .wordmark{font-family:"Cormorant Garamond",serif;font-size:27px;font-weight:600;letter-spacing:.28em}
 .wordmark small{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:8.5px;letter-spacing:.24em;color:var(--bronze);font-weight:700;margin-top:-4px}
 .topbar .spacer{flex:1}
-.top-cta{background:var(--espresso);color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:700;font-size:13px}
-.scrim{position:fixed;inset:0;background:rgba(44,37,32,.45);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}
+.top-cta{background:var(--chocolate);color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:700;font-size:13px}
+.scrim{position:fixed;inset:0;background:rgba(43,26,16,.45);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}
 .scrim.open{opacity:1;pointer-events:auto}
-.panel{visibility:hidden;transition:transform .3s ease,visibility 0s .3s;position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);background:var(--espresso);color:#f3e9dd;z-index:80;transform:translateX(-105%);transition:transform .3s ease;padding:20px 22px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow-y:auto}
-.panel.open{transform:none;visibility:visible;transition:transform .3s ease}
-.panel .close{background:none;border:1px solid #57493c;color:#f3e9dd;border-radius:10px;width:40px;height:40px;font-size:17px;float:right}
+.panel{display:none;position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);background:var(--chocolate);color:#F3F1ED;z-index:80;transform:translateX(-105%);transition:transform .3s ease;padding:20px 22px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow-y:auto}
+.panel.open{display:block;transform:none;animation:slideL .3s ease}
+@keyframes slideL{from{transform:translateX(-105%)}to{transform:none}}
+@keyframes slideR{from{transform:translateX(105%)}to{transform:none}}
+.panel .close{background:none;border:1px solid #4a3423;color:#F3F1ED;border-radius:10px;width:40px;height:40px;font-size:17px;float:right}
 .panel h2{letter-spacing:.26em;font-size:30px;margin:2px 0 2px}
 .panel .sub{font-size:10px;letter-spacing:.22em;color:var(--taupe);font-weight:700;margin-bottom:20px}
-.panel nav button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #453a31;color:#f3e9dd;padding:13px 2px;font-size:15px;font-weight:600}
+.panel nav button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #3d2a1c;color:#F3F1ED;padding:13px 2px;font-size:15px;font-weight:600}
 .panel nav button span{display:block;font-size:12px;color:var(--taupe);font-weight:400;margin-top:2px}
 .panel h3{font-size:13px;font-family:"Plus Jakarta Sans",sans-serif;letter-spacing:.18em;color:var(--taupe);margin:22px 0 8px}
-.panel a.shop{display:block;color:#f3e9dd;text-decoration:none;padding:8px 2px;font-size:14px;border-bottom:1px solid #3a312a}
+.panel a.shop{display:block;color:#F3F1ED;text-decoration:none;padding:8px 2px;font-size:14px;border-bottom:1px solid #38261a}
 .panel .foot{font-size:11.5px;color:var(--taupe);line-height:1.6;margin-top:20px}
 main{padding-top:54px}
 .view{display:none}.view.active{display:block}
@@ -54,29 +56,29 @@ h2 em{color:var(--bronze)}
 .lede{font-size:16.5px;line-height:1.6;color:var(--muted);max-width:640px;margin:0}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--bronze);color:#fff;border:0;border-radius:999px;padding:13px 26px;font-weight:800;font-size:14.5px;text-decoration:none}
 .btn:hover{background:var(--bronze-d)}
-.btn.dark{background:var(--espresso)}
-.btn.ghost{background:transparent;color:var(--espresso);border:1.5px solid var(--taupe)}
+.btn.dark{background:var(--chocolate)}
+.btn.ghost{background:transparent;color:var(--chocolate);border:1.5px solid var(--taupe)}
 .btn[disabled]{opacity:.38;cursor:not-allowed}
-.ftc{margin-top:18px;background:#f1e7da;border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:12.5px;line-height:1.55;color:#5c4c3d;max-width:760px}
+.ftc{margin-top:18px;background:#EDEEEB;border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:12.5px;line-height:1.55;color:#4a3423;max-width:760px}
 .ftc b{letter-spacing:.08em}
 .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
 .split{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
 .split .txt{padding:26px 6px 26px 28px}
 .split img{height:100%;min-height:260px;width:100%;object-fit:cover}
-.tag{display:inline-block;background:var(--espresso);color:#f3e9dd;font-size:10px;letter-spacing:.2em;font-weight:800;padding:5px 11px;border-radius:999px;text-transform:uppercase;min-height:0}
+.tag{display:inline-block;background:var(--chocolate);color:#F3F1ED;font-size:10px;letter-spacing:.2em;font-weight:800;padding:5px 11px;border-radius:999px;text-transform:uppercase;min-height:0}
 .tag.bronze{background:var(--bronze)}
 .split p{color:var(--muted);line-height:1.6;font-size:15px}
 /* slider + pins */
-.stage{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:#e9ded0;touch-action:none}
+.stage{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:#e2e3e0;touch-action:none}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
 .stage .before{clip-path:inset(0 calc(100% - var(--split,50%)) 0 0)}
-.stage .divider{position:absolute;top:0;bottom:0;left:var(--split,50%);width:3px;background:#fff;box-shadow:0 0 0 1px rgba(44,37,32,.25);transform:translateX(-50%);z-index:3;pointer-events:none}
-.stage .handle{position:absolute;top:50%;left:var(--split,50%);transform:translate(-50%,-50%);z-index:4;width:44px;height:44px;border-radius:50%;background:var(--bronze);color:#fff;display:grid;place-items:center;font-weight:800;box-shadow:0 4px 16px rgba(44,37,32,.35);pointer-events:none}
+.stage .divider{position:absolute;top:0;bottom:0;left:var(--split,50%);width:3px;background:#fff;box-shadow:0 0 0 1px rgba(43,26,16,.25);transform:translateX(-50%);z-index:3;pointer-events:none}
+.stage .handle{position:absolute;top:50%;left:var(--split,50%);transform:translate(-50%,-50%);z-index:4;width:44px;height:44px;border-radius:50%;background:var(--bronze);color:#fff;display:grid;place-items:center;font-weight:800;box-shadow:0 4px 16px rgba(43,26,16,.35);pointer-events:none}
 .splitctl{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--bronze)}
 .splitctl input{flex:1;accent-color:var(--bronze);height:36px;cursor:ew-resize}
-.chip-label{position:absolute;top:14px;z-index:4;background:rgba(44,37,32,.82);color:#fff;font-size:11px;font-weight:800;letter-spacing:.14em;padding:7px 12px;border-radius:999px;pointer-events:none}
+.chip-label{position:absolute;top:14px;z-index:4;background:rgba(43,26,16,.82);color:#fff;font-size:11px;font-weight:800;letter-spacing:.14em;padding:7px 12px;border-radius:999px;pointer-events:none}
 .chip-label.l{left:14px}.chip-label.r{right:14px;background:var(--bronze)}
-.pin{position:absolute;z-index:6;width:34px;height:34px;min-height:34px;border-radius:50%;border:2.5px solid #fff;background:#8E7151;color:#fff;font-size:13px;font-weight:800;transform:translate(-50%,-50%);box-shadow:0 3px 12px rgba(44,37,32,.4);display:grid;place-items:center;padding:0}
+.pin{position:absolute;z-index:6;width:34px;height:34px;min-height:34px;border-radius:50%;border:2.5px solid #fff;background:#8E7151;color:#fff;font-size:13px;font-weight:800;transform:translate(-50%,-50%);box-shadow:0 3px 12px rgba(43,26,16,.4);display:grid;place-items:center;padding:0}
 .pin::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid rgba(142,113,81,.75);animation:pulse 2s ease-out infinite}
 @keyframes pulse{0%{transform:scale(.55);opacity:1}100%{transform:scale(1.15);opacity:0}}
 @media (prefers-reduced-motion:reduce){.pin::after{animation:none}html{scroll-behavior:auto}}
@@ -88,15 +90,15 @@ h2 em{color:var(--bronze)}
 .row .n{width:24px;height:24px;flex:none;border-radius:50%;background:var(--bronze);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
 .row .nm{flex:1}.row .nm small{display:block;color:var(--muted);font-size:12px}
 .row .pr{font-weight:800;white-space:nowrap}.row .pr small{display:block;font-weight:600;color:var(--bronze);font-size:10px;letter-spacing:.1em;text-align:right}
-.total{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;border-top:2px solid var(--espresso);padding-top:16px}
+.total{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;border-top:2px solid var(--chocolate);padding-top:16px}
 .total .amt{font-family:"Cormorant Garamond",serif;font-size:36px;font-weight:600}
 .total .amt small{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:11px;color:var(--muted);letter-spacing:.06em}
 /* pin tabs */
 .pintabs{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 0}
-.pintabs button{border:1.5px solid var(--taupe);background:transparent;border-radius:999px;padding:9px 17px;font-weight:700;font-size:13.5px;color:var(--espresso)}
+.pintabs button{border:1.5px solid var(--taupe);background:transparent;border-radius:999px;padding:9px 17px;font-weight:700;font-size:13.5px;color:var(--chocolate)}
 .pintabs button::before{content:"● ";color:var(--bronze);font-size:10px}
-.pintabs button[aria-expanded=true]{background:var(--espresso);color:#fff;border-color:var(--espresso)}
-.pinpanel{display:none;background:#f1e7da;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-top:12px;font-size:14.5px;line-height:1.65;color:#4c3f33}
+.pintabs button[aria-expanded=true]{background:var(--chocolate);color:#fff;border-color:var(--chocolate)}
+.pinpanel{display:none;background:#EDEEEB;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-top:12px;font-size:14.5px;line-height:1.65;color:#3d2a1c}
 .pinpanel.open{display:block}
 .pinpanel ol{margin:6px 0;padding-left:20px}
 /* sandbox */
@@ -105,20 +107,20 @@ h2 em{color:var(--bronze)}
 .prompts{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
 .prompts button{border:1.5px solid var(--taupe);background:var(--card);border-radius:999px;padding:10px 17px;font-weight:700;font-size:13.5px}
 .prompts button.sel{background:var(--bronze);color:#fff;border-color:var(--bronze)}
-.sandbox-note{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 17px;font-size:14.5px;line-height:1.6;color:#4c3f33}
+.sandbox-note{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 17px;font-size:14.5px;line-height:1.6;color:#3d2a1c}
 /* storefronts + cta band + footer */
 .stores{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.stores a{border:1.5px solid var(--taupe);border-radius:999px;padding:10px 18px;text-decoration:none;font-weight:700;font-size:13.5px;color:var(--espresso);background:var(--card);display:inline-flex;align-items:center}
-.band{background:var(--espresso);color:#f3e9dd;border-radius:22px;padding:30px 30px 28px;margin:34px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
+.stores a{border:1.5px solid var(--taupe);border-radius:999px;padding:10px 18px;text-decoration:none;font-weight:700;font-size:13.5px;color:var(--chocolate);background:var(--card);display:inline-flex;align-items:center}
+.band{background:var(--chocolate);color:#F3F1ED;border-radius:22px;padding:30px 30px 28px;margin:34px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
 .band h2{margin:4px 0 6px;color:#fff}.band p{color:var(--taupe);margin:0;line-height:1.6;max-width:560px}
 footer{margin-top:30px;border-top:1px solid var(--line);padding:20px 0 calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:12.5px;color:var(--muted);line-height:1.7}
-footer b{color:var(--espresso)}
+footer b{color:var(--chocolate)}
 /* product drawer */
-.drawer{visibility:hidden;position:fixed;top:0;right:0;bottom:0;width:min(380px,92vw);background:var(--card);z-index:90;transform:translateX(105%);transition:transform .3s ease;box-shadow:-12px 0 40px rgba(44,37,32,.25);overflow-y:auto;padding-bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.drawer.open{transform:none;visibility:visible}
+.drawer{display:none;position:fixed;top:0;right:0;bottom:0;width:min(380px,92vw);background:var(--card);z-index:90;transform:translateX(105%);transition:transform .3s ease;box-shadow:-12px 0 40px rgba(43,26,16,.25);overflow-y:auto;padding-bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.drawer.open{display:block;transform:none;animation:slideR .3s ease}
 .drawer img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .drawer .body{padding:20px 24px}
-.drawer .close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(44,37,32,.85);color:#fff;font-size:16px;z-index:2}
+.drawer .close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(43,26,16,.85);color:#fff;font-size:16px;z-index:2}
 .drawer h3{font-size:31px;margin:6px 0 4px;line-height:1.1}
 .drawer .price{font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:600}
 .drawer .price small{font-family:"Plus Jakarta Sans",sans-serif;font-size:11px;color:var(--bronze);font-weight:800;letter-spacing:.1em}
@@ -127,32 +129,63 @@ footer b{color:var(--espresso)}
 /* quiz */
 .quiz-hero{border-radius:22px;overflow:hidden;position:relative;border:1px solid var(--line)}
 .quiz-hero img{width:100%;height:210px;object-fit:cover}
-.quiz-hero .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 24px 16px;background:linear-gradient(transparent,rgba(44,37,32,.82));color:#fff}
+.quiz-hero .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 24px 16px;background:linear-gradient(transparent,rgba(43,26,16,.82));color:#fff}
 .quiz-hero h1{font-size:clamp(32px,5vw,46px);margin:2px 0 0;color:#fff}
-.quiz-hero .eyebrow{color:#e8d5bd}
-.progress{height:8px;background:#eadfcf;border-radius:99px;overflow:hidden;margin:22px 0 8px}
+.quiz-hero .eyebrow{color:#e3c896}
+.progress{height:8px;background:#ddded9;border-radius:99px;overflow:hidden;margin:22px 0 8px}
 .progress i{display:block;height:100%;background:var(--bronze);border-radius:99px;transition:width .35s}
 .stepmeta{font-size:12px;letter-spacing:.14em;font-weight:800;color:var(--bronze);text-transform:uppercase}
 .qcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 28px;margin-top:12px}
 .qcard h2{margin-top:0}
 .qcard .sub{color:var(--muted);line-height:1.6;margin:0 0 18px;font-size:15px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.opt{border:1.5px solid var(--line);background:var(--nude);border-radius:16px;padding:16px 18px;text-align:left;font-size:15px;font-weight:700;line-height:1.4}
+.opt{border:1.5px solid var(--line);background:var(--oyster);border-radius:16px;padding:16px 18px;text-align:left;font-size:15px;font-weight:700;line-height:1.4}
 .opt small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:3px}
-.opt.sel{border-color:var(--bronze);background:#f3e9da;box-shadow:inset 0 0 0 1px var(--bronze)}
+.opt.sel{border-color:var(--bronze);background:#EDEEEB;box-shadow:inset 0 0 0 1px var(--bronze)}
 .fields{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 label.f{display:block;font-size:13px;font-weight:700}
-label.f input,label.f textarea{width:100%;margin-top:6px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;background:var(--nude);color:var(--espresso)}
+label.f input,label.f textarea{width:100%;margin-top:6px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;background:var(--oyster);color:var(--chocolate)}
 label.f textarea{min-height:84px;resize:vertical}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.upload{border:2px dashed var(--taupe);border-radius:16px;padding:22px;text-align:center;background:var(--nude)}
-.upload input{max-width:100%}
-#preview{margin-top:14px}
-#preview img,#preview video{width:100%;max-height:300px;object-fit:cover;border-radius:14px}
-.check{display:flex;gap:12px;align-items:flex-start;background:var(--nude);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.55;cursor:pointer}
+.upload{border:2px dashed var(--bronze);border-radius:16px;padding:18px;background:#fff;position:relative}
+.upload.drag{border-color:var(--chocolate);background:var(--oyster);box-shadow:inset 0 0 0 2px var(--chocolate)}
+.visually-hidden{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.upload-btn{display:flex;align-items:center;gap:14px;min-height:68px;background:var(--chocolate);color:#fff;border-radius:16px;padding:14px 18px;cursor:pointer;text-align:left}
+.upload-btn:active{background:#3d2a1c}
+.upload-btn .plus{flex:none;width:44px;height:44px;border-radius:50%;background:var(--bronze);display:grid;place-items:center;font-size:26px;font-weight:700;line-height:1}
+.upload-btn b{display:block;font-size:16.5px;line-height:1.3}
+.upload-btn small{display:block;color:#e3c896;font-size:13px;margin-top:2px;line-height:1.4}
+.upload-hint{font-size:13.5px;color:var(--muted);line-height:1.6;margin:12px 2px 0}
+.upload-status{display:none;margin-top:14px;border-radius:14px;padding:13px 16px;font-size:14.5px;line-height:1.55;font-weight:600}
+.upload-status.show{display:block}
+.upload-status.working{background:var(--oyster);color:var(--chocolate);border:1px solid var(--line)}
+.upload-status.ok{background:var(--chocolate);color:#fff}
+.upload-status.ok .tick{color:#e3c896}
+.upload-status.err{background:#fff;color:var(--chocolate);border:2px solid var(--chocolate);font-weight:500}
+.upload-status.err b{display:block;margin-bottom:4px}
+.spin{display:inline-block;width:16px;height:16px;border:2.5px solid var(--line);border-top-color:var(--bronze);border-radius:50%;vertical-align:-3px;margin-right:8px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.thumbs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.thumbs:empty{margin-top:0}
+.thumb{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.thumb .media{position:relative}
+.thumb img,.thumb video{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--oyster)}
+.thumb .badge{position:absolute;top:10px;left:10px;background:var(--chocolate);color:#e3c896;font-size:11px;font-weight:800;letter-spacing:.08em;padding:6px 10px;border-radius:999px}
+.thumb .meta{padding:10px 12px 4px;font-size:12.5px;color:var(--muted);line-height:1.5;word-break:break-all}
+.thumb .meta b{color:var(--chocolate);font-size:13px}
+.thumb .acts{display:flex;gap:8px;padding:10px 12px 12px}
+.thumb .acts label,.thumb .acts button{flex:1;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-size:13px;font-weight:800;cursor:pointer;padding:8px 10px}
+.thumb .acts label{border:1.5px solid var(--bronze);color:var(--bronze-d);background:#fff}
+.thumb .acts button{border:1.5px solid var(--line);color:var(--chocolate);background:var(--oyster)}
+.brief-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 16px}
+.brief-thumbs img,.brief-thumbs video{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.send-steps{background:var(--oyster);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-top:16px;font-size:14.5px;line-height:1.65;color:#3d2a1c}
+.send-steps ol{margin:6px 0 0;padding-left:20px}
+.check{display:flex;gap:12px;align-items:flex-start;background:var(--oyster);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.55;cursor:pointer}
 .check input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--bronze)}
-.qnav{display:flex;justify-content:space-between;gap:12px;margin:18px 0 6px}
-.brief{width:100%;min-height:220px;border:1.5px solid var(--line);border-radius:14px;padding:16px;font:inherit;font-size:14px;line-height:1.6;background:var(--nude);color:var(--espresso)}
+.qnav{position:sticky;bottom:10px;z-index:20;display:flex;justify-content:space-between;gap:12px;margin:18px 0 6px;background:rgba(237,238,235,.97);border:1px solid var(--line);border-radius:999px;padding:8px;box-shadow:0 8px 24px rgba(43,26,16,.16)}
+.brief{width:100%;min-height:220px;border:1.5px solid var(--line);border-radius:14px;padding:16px;font:inherit;font-size:14px;line-height:1.6;background:var(--oyster);color:var(--chocolate)}
 .note{font-size:13px;color:var(--muted);line-height:1.6}
 @media(max-width:760px){
   .split{grid-template-columns:1fr}.split .txt{padding:22px 22px 4px}.split img{min-height:200px;aspect-ratio:16/9}
@@ -163,6 +196,8 @@ label.f textarea{min-height:84px;resize:vertical}
   .top-cta{display:none}
   section{padding-top:24px}
   .qcard{padding:22px 20px}
+  .thumbs{gap:10px}.brief-thumbs{grid-template-columns:1fr 1fr}
+  .upload{padding:14px}
 }
 </style>
 </head>
@@ -205,7 +240,7 @@ label.f textarea{min-height:84px;resize:vertical}
       <p class="lede">Send us a photo of your real room. We style it — for selling, or for settling in — and every piece in the reveal is pinned so you can shop the exact look.</p>
       <div class="ftc"><b>AFFILIATE DISCLOSURE:</b> Some links on this page are affiliate links. If you buy through them, Patty Maxine Realty Group may earn a commission at no extra cost to you. Prices shown in the reveal are demo prices — always confirm the current price at the retailer before you buy.</div>
       <div class="hero-ctas">
-        <button class="btn" data-goto="quiz">Start my free Room &amp; Style Profile →</button>
+        <button class="btn" data-goto="quiz">Add my room photo — start free →</button>
       </div>
     </section>
 
@@ -252,7 +287,7 @@ label.f textarea{min-height:84px;resize:vertical}
       </div>
       <div class="pinpanel" id="pin-how">
         <ol>
-          <li><b>Profile your room</b> — goal, size, budget and style in the 2-minute quiz, plus a photo or walkthrough video.</li>
+          <li><b>Show us the room</b> — add up to 4 photos (straight from your phone is perfect), then goal, size, budget and style in the 2-minute profile.</li>
           <li><b>We style it</b> — your room comes back as an AI-styled reveal, designed around pieces you can actually buy.</li>
           <li><b>Tap &amp; shop</b> — every bronze pin opens the piece, its price and its shop link. Buy the whole room or just the candle.</li>
         </ol>
@@ -307,9 +342,9 @@ label.f textarea{min-height:84px;resize:vertical}
 
     <div class="band">
       <div>
-        <div class="eyebrow" style="color:#e8d5bd">Free AI Preview</div>
+        <div class="eyebrow" style="color:#e3c896">Free AI Preview</div>
         <h2>See your room <em>before you spend a dime.</em></h2>
-        <p>Answer the Room &amp; Style Profile, add a photo, and we’ll start your reveal. Selling or settling in — either way, start with the preview.</p>
+        <p>Add a photo of your room, answer the Room &amp; Style Profile, and we’ll start your reveal. Selling or settling in — either way, start with the preview.</p>
       </div>
       <button class="btn" data-goto="quiz">Start my profile →</button>
     </div>
@@ -332,9 +367,9 @@ label.f textarea{min-height:84px;resize:vertical}
       <div class="qcard" id="qcard"></div>
       <div class="qnav">
         <button class="btn ghost" id="backBtn">← Back</button>
-        <button class="btn" id="nextBtn" disabled>Next →</button>
+        <button class="btn dark" id="nextBtn" disabled>Next →</button>
       </div>
-      <p class="note">Your photo or video preview stays on your device on this page — nothing is uploaded here. At the end you’ll get a copyable brief to bring to your booking.</p>
+      <p class="note">Your photos are previewed and sized down on your device — this page does not upload them anywhere. At the end, your brief tells you exactly how to send them to your designer.</p>
     </section>
   </div>
 </div>
@@ -456,9 +491,18 @@ $$("#prompts button").forEach(function(btn){
 });
 
 /* ============ QUIZ ============ */
-var A={goal:"",room:"",len:"",wid:"",ceil:"",dimsUnknown:false,budget:"",style:"",keep:"",remove:"",nothing:false,fileName:"",sendLater:false,name:"",email:"",phone:"",consent:false};
+var A={goal:"",room:"",len:"",wid:"",ceil:"",dimsUnknown:false,budget:"",style:"",keep:"",remove:"",nothing:false,media:[],sendLater:false,name:"",email:"",phone:"",consent:false};
 var step=0;
 var STEPS=[
+ {label:"Your room photo",title:"Show us <em>the room.</em>",sub:"Tap to add photos of your room — straight from your phone is perfect. A shot from the doorway corner works best.",
+  html:'<div class="upload" id="dropZone">'+
+   '<label class="upload-btn" for="q-file"><span class="plus" aria-hidden="true">+</span><span><b id="uploadBtnText">Tap to add photos of your room</b><small>Up to 4 photos + 1 walkthrough video · iPhone photos welcome</small></span></label>'+
+   '<input class="visually-hidden" type="file" id="q-file" accept="image/*,video/*" multiple aria-label="Add photos or a video of your room">'+
+   '<p class="upload-hint">On a computer you can also drag &amp; drop files here. Big phone photos are sized down automatically — give it a second after you pick.</p>'+
+   '<div class="upload-status" id="uploadStatus" role="status" aria-live="polite"></div>'+
+   '<div class="thumbs" id="preview"></div></div>'+
+   '<div style="margin-top:14px"><button class="opt" id="q-later" style="width:100%">I’ll send photos later<small>Continue now, attach them when you book</small></button></div>',
+  valid:function(){return A.sendLater||A.media.length>0}},
  {label:"Your goal",title:"What are we <em>styling for?</em>",sub:"Selling and settling in get two different reveals — tell us which one is yours.",
   html:'<div class="opts" data-key="goal">'+
    '<button class="opt" data-v="Selling / staging a home">Selling / staging a home<small>Make buyers fall in love at first scroll</small></button>'+
@@ -487,11 +531,7 @@ var STEPS=[
    '<label class="f">Remove<textarea id="q-remove" placeholder="e.g. Remove the recliner and the dark curtains"></textarea></label></div>'+
    '<div style="margin-top:14px"><button class="opt" id="q-nothing" style="width:100%">Start from scratch<small>Empty room, full creative freedom</small></button></div>',
   valid:function(){return A.nothing||!!(A.keep.trim()||A.remove.trim())}},
- {label:"Your room photo",title:"Show us <em>the room.</em>",sub:"A photo from the doorway corner works best — or a quick walkthrough video. The preview stays on your device here.",
-  html:'<div class="upload"><input type="file" id="q-file" accept="image/*,video/*" aria-label="Upload a photo or video of your room"><div id="preview"></div></div>'+
-   '<div style="margin-top:14px"><button class="opt" id="q-later" style="width:100%">I’ll send it later<small>Bring it to your booking instead</small></button></div>',
-  valid:function(){return A.sendLater||!!A.fileName}},
- {label:"Contact & consent",title:"Where do we send <em>your reveal?</em>",sub:"Your brief is assembled on the next screen — copy it and bring it to your booking.",
+ {label:"Contact & consent",title:"Where do we send <em>your reveal?</em>",sub:"Your brief is assembled on the next screen, with simple steps to send your photos to your designer.",
   html:'<div class="two"><label class="f">Your name<input id="q-name" type="text" autocomplete="name" placeholder="First and last"></label>'+
    '<label class="f">Email<input id="q-email" type="email" autocomplete="email" placeholder="you@email.com"></label></div>'+
    '<div style="margin-top:12px"><label class="f">Phone (optional)<input id="q-phone" type="tel" autocomplete="tel" placeholder="(214) 555-0100"></label></div>'+
@@ -509,7 +549,7 @@ function renderStep(){
   $("#nextBtn").textContent=step===STEPS.length-1?"Build my brief →":"Next →";
   wireStep();refreshNext();
 }
-function refreshNext(){$("#nextBtn").disabled=step<STEPS.length&&!STEPS[step].valid()}
+function refreshNext(){$("#nextBtn").disabled=processing>0||(step<STEPS.length&&!STEPS[step].valid())}
 function wireStep(){
   $$("#qcard .opts").forEach(function(group){
     var key=group.getAttribute("data-key");
@@ -536,17 +576,148 @@ function wireStep(){
   if(later){if(A.sendLater)later.classList.add("sel");
     later.addEventListener("click",function(){A.sendLater=!A.sendLater;later.classList.toggle("sel",A.sendLater);refreshNext()});}
   var file=document.getElementById("q-file");
-  if(file){file.addEventListener("change",function(){
-    var f=file.files&&file.files[0];if(!f)return;
-    A.fileName=f.name;A.sendLater=false;
-    var url=URL.createObjectURL(f),pv=$("#preview");
-    pv.innerHTML=f.type.indexOf("video")===0?'<video src="'+url+'" controls playsinline></video>':'<img src="'+url+'" alt="Preview of your room upload">';
-    refreshNext();
-  });}
+  if(file){wireUpload(file);}
   var consent=document.getElementById("q-consent");
   if(consent){consent.checked=A.consent;
     consent.addEventListener("change",function(){A.consent=consent.checked;refreshNext()});}
 }
+
+/* ============ ROOM PHOTO UPLOAD ============
+   Static page: files are decoded, sized down and previewed on-device.
+   Nothing is sent to a server here — the brief explains how photos
+   reach the designer (email/booking attachment). */
+var MAX_PHOTOS=4, MAX_VIDEO=1, MAX_EDGE=1600, replaceIndex=-1, processing=0;
+function fmtSize(n){if(!n&&n!==0)return"";if(n<1024)return n+" B";if(n<1048576)return Math.round(n/1024)+" KB";return (n/1048576).toFixed(1)+" MB"}
+function photoCount(){return A.media.filter(function(m){return m.kind==="photo"}).length}
+function videoCount(){return A.media.filter(function(m){return m.kind==="video"}).length}
+function setStatus(kind,html){
+  var el=document.getElementById("uploadStatus");if(!el)return;
+  el.className="upload-status show "+kind;el.innerHTML=html;
+}
+function clearStatus(){var el=document.getElementById("uploadStatus");if(el){el.className="upload-status";el.innerHTML=""}}
+function successStatus(){
+  if(!A.media.length){clearStatus();return}
+  var bits=[];
+  if(photoCount())bits.push(photoCount()+(photoCount()===1?" photo":" photos"));
+  if(videoCount())bits.push("1 video");
+  setStatus("ok",'<span class="tick">✓</span> '+bits.join(" + ")+' added — looking good. Tap <b>Next</b> below to keep going, or add another angle.');
+}
+function errorStatus(title,detail){
+  setStatus("err","<b>"+title+"</b>"+detail+
+   ' You can also email your photos to <a href="mailto:info@pattymaxine.com?subject='+encodeURIComponent("NDULGE Room Photos")+'">info@pattymaxine.com</a> — or tap “I’ll send photos later” and keep going. You are not stuck.');
+}
+function renderThumbs(){
+  var pv=document.getElementById("preview");if(!pv)return;
+  pv.innerHTML=A.media.map(function(m,i){
+    var media=m.kind==="video"
+      ? '<video src="'+m.url+'" controls playsinline preload="metadata"></video>'
+      : '<img src="'+m.url+'" alt="Your room photo '+(i+1)+'">';
+    var dims=m.w?(" · "+m.w+"×"+m.h):"";
+    return '<div class="thumb"><div class="media">'+media+'<span class="badge">✓ '+(m.kind==="video"?"VIDEO":"PHOTO")+'</span></div>'+
+     '<div class="meta"><b>'+m.name+'</b><br>'+fmtSize(m.size)+dims+'</div>'+
+     '<div class="acts"><label for="q-file" data-replace="'+i+'">Replace</label>'+
+     '<button type="button" data-remove="'+i+'">Remove</button></div></div>';
+  }).join("");
+  var btn=document.getElementById("uploadBtnText");
+  if(btn)btn.textContent=A.media.length?"Add another photo or video":"Tap to add photos of your room";
+}
+function decodeImage(file){
+  /* createImageBitmap honours EXIF orientation; fall back to <img>. */
+  if(window.createImageBitmap){
+    return createImageBitmap(file,{imageOrientation:"from-image"}).catch(function(){return createImageBitmap(file)});
+  }
+  return new Promise(function(resolve,reject){
+    var url=URL.createObjectURL(file),img=new Image();
+    img.onload=function(){resolve(img)};
+    img.onerror=function(){URL.revokeObjectURL(url);reject(new Error("decode"))};
+    img.src=url;
+  });
+}
+function preparePhoto(file){
+  return decodeImage(file).then(function(src){
+    var w=src.width||src.naturalWidth,h=src.height||src.naturalHeight;
+    if(!w||!h)throw new Error("decode");
+    var scale=Math.min(1,MAX_EDGE/Math.max(w,h));
+    var cw=Math.max(1,Math.round(w*scale)),ch=Math.max(1,Math.round(h*scale));
+    var canvas=document.createElement("canvas");canvas.width=cw;canvas.height=ch;
+    canvas.getContext("2d").drawImage(src,0,0,cw,ch);
+    if(src.close)src.close();
+    var dataUrl=canvas.toDataURL("image/jpeg",0.85);
+    return {kind:"photo",name:file.name||"Room photo",size:file.size,url:dataUrl,w:cw,h:ch};
+  });
+}
+function prepareVideo(file){
+  return new Promise(function(resolve,reject){
+    var url=URL.createObjectURL(file),v=document.createElement("video");
+    v.preload="metadata";v.muted=true;v.playsInline=true;
+    v.onloadedmetadata=function(){resolve({kind:"video",name:file.name||"Room video",size:file.size,url:url,w:v.videoWidth,h:v.videoHeight})};
+    v.onerror=function(){URL.revokeObjectURL(url);reject(new Error("video"))};
+    v.src=url;
+  });
+}
+function isHeic(file){return /heic|heif/i.test(file.type||"")||/\.(heic|heif)$/i.test(file.name||"")}
+function handleFiles(list){
+  var files=Array.prototype.slice.call(list||[]);
+  if(!files.length)return;
+  A.sendLater=false;
+  var later=document.getElementById("q-later");if(later)later.classList.remove("sel");
+  var replacing=replaceIndex>=0?replaceIndex:-1;replaceIndex=-1;
+  processing++;
+  setStatus("working",'<span class="spin"></span>Preparing your '+(files.length===1?"file":"files")+' — sizing down for a smooth preview…');
+  refreshNext();
+  var chain=Promise.resolve(),added=0,problems=[];
+  files.forEach(function(file){
+    chain=chain.then(function(){
+      var isVideo=(file.type||"").indexOf("video")===0||/\.(mov|mp4|m4v|webm)$/i.test(file.name||"");
+      var isImage=(file.type||"").indexOf("image")===0||isHeic(file)||/\.(jpe?g|png|gif|webp|avif)$/i.test(file.name||"");
+      if(!isVideo&&!isImage){problems.push("“"+file.name+"” is not a photo or video, so it was skipped.");return}
+      if(replacing<0&&isVideo&&videoCount()>=MAX_VIDEO){problems.push("One walkthrough video is plenty — remove the current video first if you want to swap it.");return}
+      if(replacing<0&&isImage&&photoCount()>=MAX_PHOTOS){problems.push("That is 4 photos — the max for one room. Remove one to swap in a different angle.");return}
+      if(file.size>60*1048576){problems.push("“"+file.name+"” is very large ("+fmtSize(file.size)+"). A shorter video or a screenshot of the photo will work better.");return}
+      return (isVideo?prepareVideo(file):preparePhoto(file)).then(function(item){
+        if(replacing>=0&&A.media[replacing]){A.media[replacing]=item;replacing=-1}
+        else A.media.push(item);
+        added++;renderThumbs();
+      }).catch(function(){
+        if(isHeic(file))problems.push("This browser could not open that iPhone HEIC photo (“"+file.name+"”). Easiest fix: open the photo on your phone, take a screenshot of it, and add the screenshot here.");
+        else if(isVideo)problems.push("That video (“"+file.name+"”) would not play in this browser. A photo of the room works just as well to start.");
+        else problems.push("That photo (“"+file.name+"”) could not be opened here. Try a screenshot of the photo instead.");
+      });
+    });
+  });
+  chain.then(function(){
+    processing--;renderThumbs();refreshNext();
+    if(problems.length)errorStatus(added?"Mostly there — one hiccup:":"That file did not come through.",problems.join(" "));
+    else successStatus();
+  });
+}
+function wireUpload(file){
+  renderThumbs();
+  if(A.media.length)successStatus();
+  file.addEventListener("change",function(){
+    handleFiles(file.files);
+    file.value=""; /* so picking the same file again still fires change */
+  });
+  var zone=document.getElementById("dropZone");
+  if(zone){
+    ["dragenter","dragover"].forEach(function(ev){zone.addEventListener(ev,function(e){e.preventDefault();zone.classList.add("drag")})});
+    ["dragleave","drop"].forEach(function(ev){zone.addEventListener(ev,function(e){e.preventDefault();zone.classList.remove("drag")})});
+    zone.addEventListener("drop",function(e){if(e.dataTransfer)handleFiles(e.dataTransfer.files)});
+    zone.addEventListener("click",function(e){
+      var rep=e.target.closest("[data-replace]");
+      if(rep){replaceIndex=parseInt(rep.getAttribute("data-replace"),10);return}
+      var rem=e.target.closest("[data-remove]");
+      if(rem){
+        A.media.splice(parseInt(rem.getAttribute("data-remove"),10),1);
+        renderThumbs();refreshNext();
+        if(A.media.length)successStatus();else clearStatus();
+      }
+    });
+  }
+}
+/* never let a missed drop navigate away from the page */
+["dragover","drop"].forEach(function(ev){window.addEventListener(ev,function(e){e.preventDefault()})});
+
 function briefText(){
   var dims=A.dimsUnknown?"Not measured yet — estimate from photo":A.len+" ft × "+A.wid+" ft"+(A.ceil?" · "+A.ceil+" ft ceilings":"");
   return "NDULGE ROOM & STYLE PROFILE\n"+
@@ -555,17 +726,35 @@ function briefText(){
    "Budget tier: "+A.budget+"\nAesthetic: "+A.style+"\n"+
    "Keep: "+(A.nothing?"Start from scratch":(A.keep.trim()||"—"))+"\n"+
    "Remove: "+(A.nothing?"Start from scratch":(A.remove.trim()||"—"))+"\n"+
-   "Room photo/video: "+(A.fileName?A.fileName+" (ready to send)":"Will send later")+"\n"+
+   "Room photos/video: "+(A.media.length?A.media.map(function(m){return m.name+" ("+fmtSize(m.size)+")"}).join(", "):"Will send later")+"\n"+
    "Acknowledged: AI-styled rendering (not a photograph) + affiliate-link disclosure.";
 }
 function renderBrief(){
   $("#stepMeta").textContent="Your brief · Ready";
-  $("#qcard").innerHTML="<h2>Your room brief is <em>ready, "+A.name.split(" ")[0]+".</em></h2>"+
-   "<p class='sub'>Copy this brief, then book your free preview consult — bring the brief and your room photo or video with you.</p>"+
+  var first=A.name.split(" ")[0];
+  var thumbs=A.media.length?'<div class="brief-thumbs">'+A.media.map(function(m,i){
+    return m.kind==="video"?'<video src="'+m.url+'" controls playsinline preload="metadata"></video>'
+      :'<img src="'+m.url+'" alt="Your room photo '+(i+1)+'">';
+  }).join("")+"</div>":"";
+  var fileList=A.media.length
+    ? "<b>"+A.media.length+(A.media.length===1?" file":" files")+" ready:</b> "+A.media.map(function(m){return m.name}).join(", ")
+    : "<b>No photos added yet</b> — that is fine, attach them when you email or book.";
+  var mailSubject="NDULGE Room Photos — "+A.name;
+  var mailBody=briefText()+"\n\nHi LaTosha — my room brief is above. I am attaching my room photo(s) to this email: "+
+    (A.media.length?A.media.map(function(m){return m.name}).join(", "):"(attach your room photos here)")+".";
+  var mailto="mailto:info@pattymaxine.com?subject="+encodeURIComponent(mailSubject)+"&body="+encodeURIComponent(mailBody);
+  $("#qcard").innerHTML="<h2>Your room brief is <em>ready, "+first+".</em></h2>"+
+   "<p class='sub'>Here is your room, exactly as you added it. One last step sends it to your designer — this page cannot upload files by itself, so your photos travel by email or with your booking.</p>"+
+   thumbs+
    "<textarea class='brief' id='briefText' readonly></textarea>"+
-   "<div class='hero-ctas'><button class='btn dark' id='copyBrief'>Copy my brief</button>"+
+   "<div class='send-steps'><b>How your photos reach your designer</b><ol>"+
+   "<li>"+fileList+"</li>"+
+   "<li>Tap <b>Email my photos</b> below — it opens your email with the subject “"+mailSubject+"” and your brief already written. <b>Attach the photo(s) listed above</b> before you send (email apps cannot attach them for you).</li>"+
+   "<li>Or book your free preview and bring the brief + photos with you.</li></ol></div>"+
+   "<div class='hero-ctas'><a class='btn dark' href='"+mailto+"'>Email my photos →</a>"+
+   "<button class='btn ghost' id='copyBrief'>Copy my brief</button>"+
    "<a class='btn' href='https://zcal.co/pattymaxinerealty' target='_blank' rel='noopener'>Book my free preview →</a></div>"+
-   "<p class='note' style='margin-top:14px'>Nothing was submitted from this page — your brief and photo stay with you until you share them at booking. That’s by design.</p>";
+   "<p class='note' style='margin-top:14px'>Nothing has been submitted yet — your brief and photos stay with you until you send that email or book. No silent uploads, no surprises.</p>";
   $("#briefText").value=briefText();
   $("#nextBtn").textContent="See the reveal →";$("#nextBtn").disabled=false;
   $("#copyBrief").addEventListener("click",function(){
