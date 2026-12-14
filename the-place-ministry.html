@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light"/>
+<title>The P.L.A.C.E. Ministry — Patty Maxine Realty Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Pinyon+Script&family=Noto+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root{--gold:#C6A15B;--oyster:#EDEEEB;--ink:#000;--body:#1C1B17;--muted:#59564C;--line:#E2DCC9;--serif:"Prata",Georgia,serif;--script:"Pinyon Script",cursive;--sans:"Noto Sans","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--body);font-family:var(--sans);font-size:17px;line-height:1.65}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}.narrow{max-width:780px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.14;margin:0;color:var(--ink)}p{margin:0}
+.si{font-family:var(--script);color:var(--gold);font-size:1.9em;line-height:0;vertical-align:-.22em}
+.sw{font-family:var(--script);color:var(--gold);font-size:1.55em;line-height:0;vertical-align:-.18em}
+.kicker{letter-spacing:.3em;text-transform:uppercase;font-size:12px;font-weight:700;color:var(--gold);margin-bottom:14px;display:flex;align-items:center;gap:14px}.kicker::after{content:"";height:1px;width:56px;background:var(--gold)}.kicker.center{justify-content:center}.kicker.center::before{content:"";height:1px;width:56px;background:var(--gold)}
+.hero{background:var(--oyster);border-bottom:3px solid var(--gold);padding:72px 0 80px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(44px,7vw,84px);letter-spacing:.02em}
+.sub{font-family:var(--serif);font-size:clamp(20px,2.6vw,27px);color:var(--ink);margin-top:14px}
+.intro{font-weight:300;font-size:19px;color:var(--muted);margin-top:20px;max-width:34em}
+.video-frame{border:3px solid var(--gold);padding:10px;background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.10);max-width:400px;margin:0 auto}
+.video-frame video{width:100%;height:auto;display:block}
+.video-frame figcaption{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:center;padding:10px 4px 2px}
+.btn{display:inline-block;text-decoration:none;font-family:var(--sans);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:14px;padding:16px 34px;border-radius:999px;border:2px solid var(--gold);background:var(--gold);color:#000;margin-top:32px}
+.btn:hover{background:#000;color:var(--gold)}
+section{padding:84px 0}
+.lamp{background:#000;color:#D8D3C6;text-align:center;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.lamp blockquote{font-family:var(--serif);font-size:clamp(24px,3.6vw,36px);line-height:1.4;color:#fff;margin:0 auto;max-width:24em}
+.lamp .ref{margin-top:18px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.lamp .note{margin-top:14px;font-weight:300}
+h2.big{font-size:clamp(32px,4.4vw,48px);margin-bottom:18px}
+.lede{font-size:19px;font-weight:300;color:var(--muted);max-width:46em}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.photo{border:3px solid var(--gold);padding:10px;background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.10);margin:0}
+.photo img{width:100%;height:auto;display:block}
+.photo figcaption{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:center;padding:10px 4px 2px}
+.studies{list-style:none;margin:26px 0 0;padding:0}
+.studies li{padding:13px 0 13px 30px;position:relative;font-weight:300;border-bottom:1px dashed var(--line)}
+.studies li::before{content:"◆";position:absolute;left:2px;color:var(--gold);font-size:12px;top:19px}
+.studies b{font-family:var(--serif);font-weight:400;color:var(--ink);font-size:19px}
+.tint{background:var(--oyster)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-top:40px}
+.fact{text-align:center;padding:24px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.fact .fv{font-family:var(--serif);font-size:26px;color:var(--gold);display:block}
+.fact .fl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.join{text-align:center}
+.contact{margin-top:22px;font-weight:300;color:var(--muted)}
+.contact a{color:var(--gold);font-weight:600;text-decoration:none}
+footer{background:#000;color:#D9D2BF;padding:52px 0 38px;border-top:10px solid var(--gold);text-align:center}
+.foot-line{letter-spacing:.24em;text-transform:uppercase;font-size:13px;font-weight:600;color:var(--gold)}
+.foot-legal{margin-top:22px;font-size:14px;color:#9A937E;font-weight:300}
+@media(max-width:860px){.hero-grid,.split{grid-template-columns:1fr}section{padding:56px 0}.hero{padding:48px 0 56px}.btn{width:100%;text-align:center}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><div class="hero-grid">
+<div>
+<p class="kicker">A Ministry of Patty Maxine Realty Group</p>
+<h1>THE P.L.A.C.E.</h1>
+<p class="sub">Propelling Leaders, Agents &amp; Christian Entrepreneurs</p>
+<p class="intro">The P.L.A.C.E. is the ministry arm of Patty Maxine Realty Group — a room for Christian entrepreneurs and marketplace leaders to study the Word, govern their territory, and grow together. We meet every Tuesday at 7pm CT, in person in Mesquite, Texas and on Zoom.</p>
+</div>
+<figure class="video-frame">
+<video src="https://video.wixstatic.com/video/118c9d_0eb1818710ff489e8da5b969b710267c/720p/mp4/file.mp4" autoplay muted loop playsinline preload="auto" aria-label="The P.L.A.C.E. ministry — welcome clip"></video>
+<figcaption>The P.L.A.C.E. · Tuesdays, 7pm CT</figcaption>
+</figure>
+</div></div></header>
+
+<section class="lamp"><div class="narrow">
+<blockquote>&ldquo;You are the <span class="sw">light</span> of the world — a city on a hill cannot be hidden, and a lamp belongs on a stand, where it gives light to the whole house.&rdquo;</blockquote>
+<p class="ref">Matthew 5:14–16</p>
+<p class="note">The light is real, and it belongs where everyone can see it.</p>
+</div></section>
+
+<section><div class="wrap"><div class="split">
+<div>
+<p class="kicker">What We Study</p>
+<h2 class="big">The P.L.A.C.E. <span class="sw">Book Club</span></h2>
+<p class="lede">Our weekly Bible study works through Scripture in five-step studies — one anchor passage, teaching, reflection, and a doable step. We also study HINDSIGHT, LaTosha Letchaw's book, one lesson a week in the Book Club.</p>
+<ul class="studies">
+<li><b>&ldquo;So How Am I to Respond?&rdquo;</b> — Philippians 1:15–30</li>
+<li><b>&ldquo;Cheer Them On&rdquo;</b> — Philippians 1:18–19</li>
+<li><b>&ldquo;Love Much, But Well&rdquo;</b> — Philippians 1:9–11</li>
+<li><b>&ldquo;Love Well, Stand United&rdquo;</b> — Philippians 1:9–11, 27–30</li>
+<li><b>&ldquo;Off and Running&rdquo;</b> — Philippians 3:7–21</li>
+<li><b>&ldquo;We Are the Case Study&rdquo;</b> — Colossians 1:15–23</li>
+<li><b>&ldquo;Your Light Is Brighter&rdquo;</b> — a song-and-Scripture study</li>
+</ul>
+</div>
+<figure class="photo">
+<img src="https://static.wixstatic.com/media/118c9d_fac720e147a94eb39eb193a19ff831b0~mv2.jpg" alt="Maxine at a Bible study table with diverse men and women, open Bibles on the table"/>
+<figcaption>The Tuesday Table · Mesquite + Zoom</figcaption>
+</figure>
+</div></div></section>
+
+<section class="tint"><div class="wrap">
+<p class="kicker">Who It Is For</p>
+<h2 class="big">Leaders building on the <span class="sw">Word</span></h2>
+<p class="lede">Christian entrepreneurs and marketplace leaders, including neurodivergent leaders of faith — people building businesses, families, and legacy on the Word.</p>
+<div class="facts">
+<div class="fact"><span class="fv">Tuesdays</span><span class="fl">Weekly · 7:00pm CT</span></div>
+<div class="fact"><span class="fv">Hybrid</span><span class="fl">Mesquite, TX + Zoom</span></div>
+<div class="fact"><span class="fv">Book Club</span><span class="fl">Bible Study + HINDSIGHT</span></div>
+<div class="fact"><span class="fv">The Collective</span><span class="fl">Our Wider Community Home</span></div>
+</div>
+</div></section>
+
+<section class="join"><div class="narrow">
+<p class="kicker center">How to Join</p>
+<h2 class="big">Pull up a <span class="sw">chair</span></h2>
+<p class="lede" style="margin:0 auto">The P.L.A.C.E. Book Club meets Tuesdays at 7:00pm CT — in person in Mesquite, TX and on Zoom. The Collective is our wider community home.</p>
+<a class="btn" href="https://zcal.co/pattymaxinerealty/place-book-club" target="_blank" rel="noopener">Reserve your seat — Tuesdays, 7pm CT</a>
+<p class="contact">Questions: <a href="mailto:info@pattymaxine.com">info@pattymaxine.com</a> · (469) 208-5637</p>
+</div></section>
+
+<footer><div class="wrap">
+<p class="foot-line">Luxury • Legacy • Location</p>
+<p class="foot-legal">Patty Maxine Realty Group | Powered by eXp Realty, LLC · TX Broker #706083-B · (940) 535-8977 · PattyMaxine.com</p>
+</div></footer>
+</body>
+</html>
