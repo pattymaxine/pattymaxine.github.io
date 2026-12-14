@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="A 90-day roadmap for Dallas–Fort Worth new-construction buyers from Patty Maxine Realty Group: get buyer-ready, tour and compare builders, then contract, design, and break ground — without the traps that cost new-build buyers money." />
+    <link rel="icon" href="data:," />
+    <title>New Construction Buyer's 90-Day Roadmap — Patty Maxine Realty Group</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #FFFFFF;
+        --surface: #FFFFFF;
+        --grey-panel: #F5F5F5;
+        --ink: #111111;
+        --muted: #3F3F3F;
+        --gold: #C9A86A;
+        --gold-deep: #8A6A24;
+        --gold-soft: rgba(26, 26, 26, 0.06);
+        --forest: #0B0B0B;
+        --forest-ink: #111111;
+        --forest-panel: #0B0B0B;
+        --forest-panel-2: #1C1C1C;
+        --line: rgba(26, 26, 26, 0.14);
+        --line-soft: rgba(26, 26, 26, 0.08);
+        --on-dark: #FFFFFF;
+        --on-dark-muted: rgba(255, 255, 255, 0.74);
+        --shadow: 0 18px 44px rgba(26, 26, 26, 0.10);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121212;
+          --surface: #1C1C1C;
+          --grey-panel: #242424;
+          --ink: #F7F7F7;
+          --muted: #D6D6D6;
+          --gold-deep: #D9B878;
+          --gold-soft: rgba(255, 255, 255, 0.08);
+          --forest-ink: #E8CF9E;
+          --forest-panel: #0A0A0A;
+          --forest-panel-2: #171717;
+          --line: rgba(255, 255, 255, 0.16);
+          --line-soft: rgba(255, 255, 255, 0.09);
+          --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Outfit", system-ui, -apple-system, sans-serif;
+        font-weight: 400;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, .serif { font-family: "Cormorant Garamond", Georgia, serif; }
+      img { max-width: 100%; display: block; }
+      a { color: var(--gold-deep); }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative;
+        color: var(--on-dark);
+        background: var(--forest);
+        overflow: hidden;
+      }
+      .hero-img {
+        position: absolute; inset: 0;
+        width: 100%; height: 100%;
+        object-fit: cover;
+      }
+      .hero-shade {
+        position: absolute; inset: 0;
+        background: linear-gradient(100deg, rgba(0, 0, 0, 0.93) 0%, rgba(0, 0, 0, 0.8) 46%, rgba(0, 0, 0, 0.42) 78%, rgba(0, 0, 0, 0.25) 100%);
+      }
+      .hero-inner {
+        position: relative;
+        padding: 64px 0 56px;
+        max-width: 640px;
+      }
+      .brandline {
+        font-size: 0.78rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--gold);
+        font-weight: 600;
+        margin: 0 0 18px;
+      }
+      .hero h1 {
+        font-size: clamp(2.6rem, 7.2vw, 4.3rem);
+        line-height: 1.02;
+        font-weight: 600;
+        margin: 0 0 18px;
+      }
+      .hero h1 em { font-style: italic; color: var(--gold); }
+      .hero-sub {
+        font-size: 1.08rem;
+        font-weight: 300;
+        color: var(--on-dark-muted);
+        max-width: 34rem;
+        margin: 0 0 30px;
+      }
+      .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      .btn {
+        display: inline-block;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.98rem;
+        padding: 13px 24px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      }
+      .btn:active { transform: scale(0.98); }
+      .btn-gold { background: var(--gold); color: #1A1A1A; }
+      .btn-gold:hover { background: #DCC08A; }
+      .btn-ghost { border-color: rgba(255, 255, 255, 0.5); color: var(--on-dark); background: transparent; }
+      .btn-ghost:hover { border-color: var(--gold); }
+      .hero-meta {
+        margin-top: 34px;
+        display: flex; flex-wrap: wrap; gap: 8px 26px;
+        font-size: 0.9rem; color: var(--on-dark-muted);
+      }
+      .hero-meta strong { color: var(--on-dark); font-weight: 600; }
+
+      /* ---------- Start-point chooser ---------- */
+      .chooser { padding: 52px 0 8px; }
+      .chooser-q {
+        font-size: clamp(1.7rem, 4.4vw, 2.3rem);
+        font-weight: 600; line-height: 1.15;
+        margin: 0 0 6px;
+      }
+      .chooser-sub { color: var(--muted); margin: 0 0 26px; max-width: 44rem; }
+      .lane-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      .lane-card {
+        text-align: left;
+        font: inherit;
+        cursor: pointer;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 24px;
+        color: var(--ink);
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+      .lane-card:hover, .lane-card:focus-visible { border-color: var(--gold); box-shadow: var(--shadow); outline: none; }
+      .lane-tag {
+        display: inline-block;
+        font-size: 0.72rem; font-weight: 700;
+        letter-spacing: 0.16em; text-transform: uppercase;
+        padding: 5px 11px; border-radius: 999px;
+        margin-bottom: 14px;
+      }
+      .tag-gold { background: var(--gold-soft); color: var(--gold-deep); }
+      .tag-forest { background: var(--gold-soft); color: var(--forest-ink); }
+      .lane-card h3 { font-size: 1.65rem; margin: 0 0 8px; font-weight: 600; line-height: 1.12; }
+      .lane-card p { margin: 0 0 14px; color: var(--muted); font-size: 0.97rem; }
+      .lane-go { font-weight: 600; color: var(--gold-deep); font-size: 0.95rem; }
+
+      /* ---------- Sections ---------- */
+      section.roadmap { padding: 64px 0 10px; scroll-margin-top: 18px; }
+      .section-head { max-width: 46rem; }
+      .section-kicker {
+        font-size: 0.75rem; font-weight: 700;
+        letter-spacing: 0.2em; text-transform: uppercase;
+        color: var(--gold-deep); margin: 0 0 10px;
+      }
+      .section-head h2 {
+        font-size: clamp(2rem, 5.4vw, 3rem);
+        line-height: 1.08; font-weight: 600; margin: 0 0 12px;
+      }
+      .section-head p { color: var(--muted); margin: 0; font-size: 1.03rem; }
+      .flash { animation: flash-ring 1.6s ease; border-radius: var(--radius); }
+      @keyframes flash-ring {
+        0% { box-shadow: 0 0 0 0 rgba(201, 168, 106, 0); }
+        25% { box-shadow: 0 0 0 4px rgba(201, 168, 106, 0.55); }
+        100% { box-shadow: 0 0 0 0 rgba(201, 168, 106, 0); }
+      }
+
+      .photo-band {
+        margin: 30px 0 8px;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+      .photo-band img { width: 100%; height: clamp(210px, 38vw, 380px); object-fit: cover; }
+      .photo-cap { font-size: 0.82rem; color: var(--muted); margin: 8px 2px 0; }
+
+      /* ---------- Rules callout ---------- */
+      .rules {
+        margin-top: 34px;
+        background: var(--surface);
+        border: 1px solid var(--gold);
+        border-radius: var(--radius);
+        padding: 26px 28px;
+      }
+      .rules h3 { font-size: 1.55rem; margin: 0 0 4px; font-weight: 600; }
+      .rules > p { color: var(--muted); margin: 0 0 16px; max-width: 44rem; }
+      .rules ol { margin: 0; padding-left: 1.25rem; }
+      .rules li { margin-bottom: 10px; font-size: 0.98rem; }
+      .rules li:last-child { margin-bottom: 0; }
+      .rules li strong { color: var(--ink); }
+      .rules li span { color: var(--muted); }
+
+      /* ---------- Phases ---------- */
+      .phase { margin-top: 38px; }
+      .phase-head {
+        display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px;
+        border-bottom: 2px solid var(--gold);
+        padding-bottom: 10px; margin-bottom: 6px;
+      }
+      .phase-head .days {
+        font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em;
+        text-transform: uppercase; color: var(--gold-deep);
+      }
+      .phase-head h3 { font-size: 1.8rem; margin: 0; font-weight: 600; }
+      .phase-head .phase-line { color: var(--muted); font-size: 0.95rem; width: 100%; margin: 2px 0 0; }
+      .week {
+        display: grid;
+        grid-template-columns: 92px 1fr;
+        gap: 4px 18px;
+        padding: 16px 4px;
+        border-bottom: 1px solid var(--line-soft);
+      }
+      .week:last-child { border-bottom: none; }
+      .week-num {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.05rem; font-weight: 700;
+        color: var(--gold-deep);
+        letter-spacing: 0.04em;
+        padding-top: 2px;
+      }
+      .week h4 { margin: 0 0 4px; font-size: 1.06rem; font-weight: 600; font-family: "Outfit", sans-serif; }
+      .week p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+      .week .proof {
+        display: inline-block; margin-top: 7px;
+        font-size: 0.82rem; font-weight: 600;
+        color: var(--forest-ink);
+        background: var(--gold-soft);
+        border-radius: 6px; padding: 3px 9px;
+      }
+
+      /* ---------- Scoreboard ---------- */
+      .scoreboard {
+        margin: 42px 0 6px;
+        background: var(--forest-panel);
+        color: var(--on-dark);
+        border-radius: var(--radius);
+        padding: 28px;
+      }
+      .scoreboard h3 { font-size: 1.7rem; margin: 0 0 6px; font-weight: 600; }
+      .scoreboard > p { color: var(--on-dark-muted); margin: 0 0 20px; max-width: 40rem; }
+      .score-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+      .score-item { border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 10px; padding: 14px 16px; }
+      .score-item .num { font-family: "Cormorant Garamond", Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--gold); line-height: 1; }
+      .score-item .lbl { font-size: 0.86rem; color: var(--on-dark-muted); margin-top: 5px; }
+
+      /* ---------- Calculator ---------- */
+      .calc {
+        margin-top: 56px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 30px;
+      }
+      .calc h2 { font-size: clamp(1.8rem, 4.6vw, 2.4rem); margin: 0 0 8px; font-weight: 600; }
+      .calc > p { color: var(--muted); margin: 0 0 24px; max-width: 42rem; }
+      .calc-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 30px; }
+      .field { margin-bottom: 18px; }
+      .field label { display: block; font-weight: 600; font-size: 0.92rem; margin-bottom: 7px; }
+      .field .hint { font-weight: 400; color: var(--muted); font-size: 0.83rem; }
+      .field input {
+        width: 100%;
+        font: inherit; font-size: 1.05rem;
+        padding: 11px 13px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      .field input:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: transparent; }
+      .results { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start; }
+      .result {
+        background: var(--grey-panel);
+        border-radius: 10px;
+        padding: 16px 18px;
+      }
+      .result .r-num { font-family: "Cormorant Garamond", Georgia, serif; font-size: 2.1rem; font-weight: 700; line-height: 1; color: var(--ink); }
+      .result .r-lbl { font-size: 0.86rem; color: var(--muted); margin-top: 5px; }
+      .result.hero-result { grid-column: 1 / -1; background: var(--forest-panel); }
+      .result.hero-result .r-num { color: var(--gold); font-size: 2.6rem; }
+      .result.hero-result .r-lbl { color: var(--on-dark-muted); }
+      .calc-note { font-size: 0.85rem; color: var(--muted); margin: 18px 0 0; }
+
+      /* ---------- Build timeline milestones ---------- */
+      .milestone {
+        display: grid;
+        grid-template-columns: 64px 1fr;
+        gap: 6px 20px;
+        padding: 24px 4px;
+        border-bottom: 1px solid var(--line-soft);
+      }
+      .milestone:first-of-type { margin-top: 22px; }
+      .milestone:last-child { border-bottom: none; }
+      .m-num {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 2.5rem; font-weight: 700; line-height: 1;
+        color: var(--gold);
+      }
+      .milestone h3 { font-size: 1.55rem; margin: 0 0 4px; font-weight: 600; }
+      .milestone .here-if { color: var(--gold-deep); font-weight: 600; font-size: 0.9rem; margin: 0 0 8px; }
+      .milestone p { margin: 0 0 10px; color: var(--muted); font-size: 0.97rem; max-width: 42rem; }
+      .unlocks { display: flex; flex-wrap: wrap; gap: 7px; }
+      .unlocks span {
+        font-size: 0.83rem; font-weight: 500;
+        border: 1px solid var(--line);
+        border-radius: 999px; padding: 4px 12px;
+        background: var(--surface);
+      }
+
+      /* ---------- CTA ---------- */
+      .cta {
+        margin: 64px 0 0;
+        background: var(--forest-panel);
+        color: var(--on-dark);
+        border-radius: var(--radius);
+        padding: 40px 34px;
+        text-align: left;
+        position: relative;
+        overflow: hidden;
+      }
+      .cta::after {
+        content: "";
+        position: absolute; right: -70px; top: -70px;
+        width: 240px; height: 240px; border-radius: 50%;
+        border: 34px solid rgba(201, 168, 106, 0.16);
+      }
+      .cta h2 { font-size: clamp(1.9rem, 5vw, 2.7rem); margin: 0 0 10px; font-weight: 600; max-width: 34rem; position: relative; z-index: 1; }
+      .cta p { color: var(--on-dark-muted); max-width: 36rem; margin: 0 0 24px; position: relative; z-index: 1; }
+      .cta .hero-ctas { position: relative; z-index: 1; }
+      .cta .call-link { color: var(--on-dark); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--gold); }
+
+      /* ---------- Footer ---------- */
+      footer {
+        margin-top: 56px;
+        border-top: 1px solid var(--line);
+        padding: 28px 0 44px;
+        font-size: 0.84rem;
+        color: var(--muted);
+      }
+      footer p { margin: 0 0 8px; max-width: 52rem; }
+      footer .broker-line { color: var(--ink); font-weight: 600; font-size: 0.92rem; }
+      footer a { color: var(--gold-deep); }
+
+      @media (max-width: 760px) {
+        .lane-grid, .calc-grid { grid-template-columns: 1fr; }
+        .score-grid { grid-template-columns: 1fr 1fr; }
+        .hero-inner { padding: 46px 0 44px; }
+        .week { grid-template-columns: 1fr; gap: 2px; padding: 14px 2px; }
+        .milestone { grid-template-columns: 44px 1fr; gap: 4px 14px; }
+        .m-num { font-size: 1.9rem; }
+        .calc, .scoreboard, .cta, .rules { padding: 24px 20px; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ================= HERO ================= -->
+    <header class="hero">
+      <img class="hero-img" src="assets/hero-new-build.jpg" alt="Brand-new two-story brick home in a Texas master-planned community, photographed at twilight with the lights on" />
+      <div class="hero-shade"></div>
+      <div class="wrap">
+        <div class="hero-inner">
+          <p class="brandline">Patty Maxine Realty Group · Buy · Invest · Sell</p>
+          <h1>The New Construction Buyer's <em>90-Day Roadmap</em></h1>
+          <p class="hero-sub">Ninety days from "we're just looking" to under contract and breaking ground — the buyer edition. Get ready, compare builders like a pro, and sign a builder contract with your eyes open, anywhere in Dallas–Fort Worth.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-gold" href="#roadmap">Start the 90 Days</a>
+            <a class="btn btn-ghost" href="#calculator">Run Your Numbers First</a>
+          </div>
+          <div class="hero-meta">
+            <span><strong>13 weeks</strong>, one clear move at a time</span>
+            <span><strong>3 phases</strong> — Ready · Choose · Commit</span>
+            <span><strong>Mesquite · DFW</strong>, Texas</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= START-POINT CHOOSER ================= -->
+    <div class="wrap">
+      <div class="chooser">
+        <h2 class="chooser-q">Where are you starting from?</h2>
+        <p class="chooser-sub">Be honest — the roadmap works either way. It just changes where you jump in.</p>
+        <div class="lane-grid">
+          <button class="lane-card" type="button" data-goto="roadmap">
+            <span class="lane-tag tag-gold">Start Here · Most Buyers</span>
+            <h3>"We haven't done anything yet"</h3>
+            <p>No pre-approval, no agent, just a Zillow habit and a dream. Perfect — Phase 1 was built for you. Start at Day 1 and don't skip ahead.</p>
+            <span class="lane-go">Start at Phase 1 ↓</span>
+          </button>
+          <button class="lane-card" type="button" data-goto="phase-2">
+            <span class="lane-tag tag-forest">Fast Track · Pre-Approved</span>
+            <h3>"We're pre-approved &amp; touring"</h3>
+            <p>Money's handled and you're already walking model homes. Jump to Phase 2 — but read Rule #1 below first, before your next visit.</p>
+            <span class="lane-go">Jump to Phase 2 ↓</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <main class="wrap">
+
+      <!-- ================= THE ROADMAP ================= -->
+      <section class="roadmap" id="roadmap">
+        <div class="section-head">
+          <p class="section-kicker">The 90-Day Roadmap · Buyer Edition</p>
+          <h2>From Just Looking to Breaking Ground</h2>
+          <p>Buying new construction is a different sport than buying a resale home. The salesperson works for the builder, the contract is the builder's, and the prettiest house on the tour — the model — is loaded with upgrades that aren't in the base price. This plan walks you through it in the right order, so by the time you sign, there's nothing left to be surprised by.</p>
+        </div>
+
+        <figure style="margin:0;">
+          <div class="photo-band">
+            <img src="assets/model-interior.jpg" alt="Staged model-home living room with tall windows overlooking a new community still being built" />
+          </div>
+          <figcaption class="photo-cap">The model home is the builder's showroom — gorgeous, and full of options you'll pay extra for. This roadmap teaches you to price what's actually included.</figcaption>
+        </figure>
+
+        <div class="rules">
+          <h3>Three Rules Before Your First Model-Home Visit</h3>
+          <p>Everything else on this page can wait. These three can't — each one protects real money.</p>
+          <ol>
+            <li><strong>Never tour a community for the first time without your agent.</strong> <span>Most builders require your agent to be with you — or registered for you — on your very first visit. Walk in alone first and you may lose the right to have your own representation on that purchase. The builder's sales rep is friendly, knowledgeable… and employed by the builder.</span></li>
+            <li><strong>The model home is not the price on the sign.</strong> <span>Models showcase upgraded cabinets, floors, fixtures, and lot premiums. Always ask: "What does the base price include, and what would this exact room cost to copy?" Get the answer in writing.</span></li>
+            <li><strong>"New" does not mean "perfect" — inspect anyway.</strong> <span>Hire your own independent inspector for a pre-drywall inspection and again before closing. City inspections check code minimums; your inspector works for you.</span></li>
+          </ol>
+        </div>
+
+        <!-- Phase 1 -->
+        <div class="phase">
+          <div class="phase-head">
+            <span class="days">Days 1–30</span>
+            <h3>Get Buyer-Ready</h3>
+            <p class="phase-line">New construction rewards buyers who show up with their paperwork done. Builders and lenders both take you more seriously — and in a fast-moving community, ready buyers get the lot.</p>
+          </div>
+          <div class="week">
+            <div class="week-num">Week 1</div>
+            <div>
+              <h4>Know your real monthly number</h4>
+              <p>Forget the list price — decide the monthly payment you can live with, then work backwards. In Texas, property taxes and insurance are a serious slice of that payment, and brand-new communities often carry MUD or PID taxing districts on top of the regular rate. The calculator below shows you the full picture.</p>
+              <span class="proof">Done when: your target monthly payment is written down</span>
+            </div>
+          </div>
+          <div class="week">
+            <div class="week-num">Week 2</div>
+            <div>
+              <h4>Get a full pre-approval</h4>
+              <p>Not a five-minute pre-qualification — a documented pre-approval where a lender has verified your income, assets, and credit. Gather pay stubs, W-2s, bank statements, and ID now. Most builders require a pre-approval (often with their preferred lender) before they'll hold a lot or write a contract.</p>
+              <span class="proof">Done when: pre-approval letter in hand</span>
+            </div>
+          </div>
+          <div class="week">
+            <div class="week-num">Week 3</div>
+            <div>
+              <h4>Clean up what's fixable</h4>
+              <p>With your lender, make a short list: pay revolving balances down, correct any errors on your credit reports, and then freeze big financial moves — no new car, no new credit cards, no job change without telling your lender first. Small moves made now can matter at final loan approval months later.</p>
+              <span class="proof">Done when: your lender-approved action list is done</span>
+            </div>
+          </div>
+          <div class="week">
+            <div class="week-num">Week 4</div>
+            <div>
+              <h4>Put your own agent on your team</h4>
+              <p>Interview and hire your buyer's agent before you visit a single sales office. In most communities the builder pays your agent's fee out of their marketing budget — but only if your agent is registered with you from the first visit (Rule #1). A good new-build agent knows which builders negotiate, which lots to avoid, and which "incentives" are actually worth something.</p>
+              <span class="proof">Done when: buyer representation agreement signed</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase 2 -->
+        <div class="phase" id="phase-2">
+          <div class="phase-head">
+            <span class="days">Days 31–60</span>
+            <h3>Tour, Compare &amp; Choose</h3>
+            <p class="phase-line">Now the fun part — with a scorecard in your hand instead of a brochure. You're not shopping for a pretty house; you're comparing builders, communities, and total cost.</p>
+          </div>
+          <div class="week">
+            <div class="week-num">Week 5</div>
+            <div>
+              <h4>Tour communities like an inspector</h4>
+              <p>Visit each community twice: once on a weekday, once on a weekend. Check the commute at real drive times, the schools, what's being built around you, and the future phases still to come. Ask for the total tax rate (including any MUD/PID), the HOA dues, and what's still undeveloped nearby.</p>
+              <span class="proof">Done when: a scorecard for your top 3 communities</span>
+            </div>
+          </div>
+          <div class="week">
+            <div class="week-num">Week 6</div>
+            <div>
+              <h4>Compare builders, not brochures</h4>
+              <p>Line up your finalists side by side: what's included at base price vs. what's an upgrade, warranty terms, average build time, and how they handle delays and repairs after closing. Ask each one for the same floor plan priced the same way — the honest comparison usually ends the debate.</p>
+              <span class="proof">Done when: an apples-to-apples comparison sheet</span>
+            </div>
+          </div>
+          <div class="week">
+            <div class="week-num">Week 7</div>
+            <div>
+              <h4>Price every incentive in writing</h4>
+              <p>Builders advertise rate buydowns, closing-cost credits, and design allowances — often tied to using their preferred lender and title company. Get the offer in writing with its expiration date, then have your own lender price the same loan. Compare total cost over the years you'll actually live there, not just the first-year teaser.</p>
+              <span class="proof">Done when: written quotes from two lenders</span>
+            </div>
+          </div>
+          <div class="week">
+            <div class="week-num">Week 8</div>
+            <div>
+              <h4>Pick the lot, then the floor plan</h4>
+              <p>Lot first: premiums for corner, cul-de-sac, and greenbelt lots vary wildly — and so does what ends up behind your fence. Then the plan: bedrooms where you need them, a real workspace if you work from home, and resale sense. Decide structural options (extra room, extended patio, added bath) now — those can't be changed later. Cosmetics can.</p>
+              <span class="proof">Done when: lot + floor plan chosen, structural list set</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scoreboard -->
+        <div class="scoreboard">
+          <h3>The Buyer Scoreboard</h3>
+          <p>Four numbers to hold yourself to while you shop. Hit them, and you'll sign your contract knowing more than most buyers ever learn.</p>
+          <div class="score-grid">
+            <div class="score-item"><div class="num">3</div><div class="lbl">Communities toured &amp; scored with your agent registered</div></div>
+            <div class="score-item"><div class="num">2</div><div class="lbl">Lender quotes compared in writing, incentives included</div></div>
+            <div class="score-item"><div class="num">1</div><div class="lbl">Builder contract read cover to cover before signing</div></div>
+            <div class="score-item"><div class="num">0</div><div class="lbl">Big purchases or new debts until the keys are in your hand</div></div>
+          </div>
+        </div>
+
+        <!-- Phase 3 -->
+        <div class="phase">
+          <div class="phase-head">
+            <span class="days">Days 61–90</span>
+            <h3>Contract, Design &amp; Break Ground</h3>
+            <p class="phase-line">This is where new construction gets real: the builder's contract, the design studio, and the first dirt moving on your lot.</p>
+          </div>
+          <div class="week">
+            <div class="week-num">Week 9</div>
+            <div>
+              <h4>Read the builder's contract — all of it</h4>
+              <p>A builder contract is not the standard Texas resale contract. It's written by the builder's attorneys, and it controls your earnest money, your deadlines, what happens if the build runs late, and whether the price can change. Read every page, get your questions answered in writing, and consider having a Texas real estate attorney review it before you sign.</p>
+              <span class="proof">Done when: every contract question answered in writing</span>
+            </div>
+          </div>
+          <div class="week">
+            <div class="week-num">Week 10</div>
+            <div>
+              <h4>Enter the design studio with a budget cap</h4>
+              <p>The design center is engineered to upsell you one beautiful upgrade at a time. Set your total upgrade budget with your agent before the appointment, spend it where it lives longest — kitchen, primary bath, flooring — and get every selection priced in writing before you approve it. Remember: upgrades are usually paid from your loan or your pocket, not the base price.</p>
+              <span class="proof">Done when: selections signed, inside your budget cap</span>
+            </div>
+          </div>
+          <div class="week">
+            <div class="week-num">Week 11</div>
+            <div>
+              <h4>Set your rate-lock and inspection plan</h4>
+              <p>On a to-be-built home, your interest rate usually can't lock until the home is near completion — talk to your lender now about timing and any long-term lock options, in writing. At the same time, book your independent inspector for two visits: pre-drywall (when framing, plumbing, and electrical are still visible) and again just before your final walkthrough.</p>
+              <span class="proof">Done when: inspection plan booked with your inspector</span>
+            </div>
+          </div>
+          <div class="week">
+            <div class="week-num">Week 12</div>
+            <div>
+              <h4>Break ground — and protect the loan</h4>
+              <p>Permits issue, the slab pours, and framing rises. Enjoy it — drive by, take the photos, get the builder's weekly updates. Meanwhile, guard your approval like it's your job: same job, same accounts, no new debt. Lenders re-verify everything before closing, and a build gives them months to do it.</p>
+              <span class="proof">Done when: your build-stage photo tracker is started</span>
+            </div>
+          </div>
+          <div class="week">
+            <div class="week-num">Week 13</div>
+            <div>
+              <h4>Line up the finish</h4>
+              <p>Quote homeowner's insurance, plan utilities and services for move-in, and learn how your builder's warranty process works — who to call, what's covered, and for how long. Building from dirt? Your finish line is a few months out (see the timeline below). Buying a quick move-in home? This is your closing window — final walkthrough, blue tape list, and keys.</p>
+              <span class="proof">Done when: your closing checklist is ready to run</span>
+            </div>
+          </div>
+        </div>
+
+        <figure style="margin:0;">
+          <div class="photo-band">
+            <img src="assets/framing.jpg" alt="Wood framing of a new home going up on its concrete foundation under a clear Texas sky" />
+          </div>
+          <figcaption class="photo-cap">Framing stage — the one moment you can see everything inside your walls. This is when your independent pre-drywall inspection happens.</figcaption>
+        </figure>
+
+        <!-- Calculator -->
+        <div class="calc" id="calculator">
+          <h2>Run Your New-Build Numbers</h2>
+          <p>The single biggest surprise for new-construction buyers isn't the price of the house — it's the property tax bill in a brand-new community. Run the full monthly picture here, with your numbers. Change the tax rate to match the community you're touring.</p>
+          <div class="calc-grid">
+            <div>
+              <div class="field">
+                <label for="nb-price">Home price <span class="hint">— base price + lot premium + upgrades</span></label>
+                <input type="number" id="nb-price" value="425000" min="0" step="5000" inputmode="numeric" />
+              </div>
+              <div class="field">
+                <label for="nb-down">Down payment <span class="hint">— % of price</span></label>
+                <input type="number" id="nb-down" value="10" min="0" max="100" step="0.5" inputmode="decimal" />
+              </div>
+              <div class="field">
+                <label for="nb-rate">Interest rate <span class="hint">— use your lender's actual quote</span></label>
+                <input type="number" id="nb-rate" value="7" min="0" max="20" step="0.125" inputmode="decimal" />
+              </div>
+              <div class="field">
+                <label for="nb-tax">Total property tax rate <span class="hint">— % per year; new communities with MUD/PID districts often run higher — get the community's tax sheet</span></label>
+                <input type="number" id="nb-tax" value="2.2" min="0" max="5" step="0.05" inputmode="decimal" />
+              </div>
+              <div class="field">
+                <label for="nb-ins">Homeowner's insurance <span class="hint">— estimated $ per month</span></label>
+                <input type="number" id="nb-ins" value="220" min="0" step="10" inputmode="numeric" />
+              </div>
+              <div class="field">
+                <label for="nb-hoa">HOA dues <span class="hint">— $ per month; ask if a PID assessment applies on top</span></label>
+                <input type="number" id="nb-hoa" value="125" min="0" step="5" inputmode="numeric" />
+              </div>
+              <div class="field">
+                <label for="nb-cc">Estimated closing costs <span class="hint">— % of price, before any builder credits</span></label>
+                <input type="number" id="nb-cc" value="2" min="0" max="10" step="0.25" inputmode="decimal" />
+              </div>
+            </div>
+            <div class="results" aria-live="polite">
+              <div class="result hero-result">
+                <div class="r-num" id="r-total">—</div>
+                <div class="r-lbl">Estimated total monthly payment (principal, interest, taxes, insurance &amp; HOA)</div>
+              </div>
+              <div class="result">
+                <div class="r-num" id="r-pi">—</div>
+                <div class="r-lbl">Principal &amp; interest per month (30-year fixed)</div>
+              </div>
+              <div class="result">
+                <div class="r-num" id="r-tax">—</div>
+                <div class="r-lbl">Property taxes per month</div>
+              </div>
+              <div class="result">
+                <div class="r-num" id="r-cash">—</div>
+                <div class="r-lbl">Estimated cash to close (down payment + closing costs)</div>
+              </div>
+              <div class="result">
+                <div class="r-num" id="r-loan">—</div>
+                <div class="r-lbl">Loan amount</div>
+              </div>
+            </div>
+          </div>
+          <p class="calc-note">Planning estimates only — not a loan offer or a quote. Taxes are figured on the full price here; your actual tax bill depends on the county appraisal and any exemptions you file (homestead included). Your lender's official Loan Estimate is the number that counts.</p>
+        </div>
+      </section>
+
+      <!-- ================= AFTER DAY 90 ================= -->
+      <section class="roadmap" id="build-timeline">
+        <div class="section-head">
+          <p class="section-kicker">After Day 90</p>
+          <h2>The Build Timeline: Dirt to Keys</h2>
+          <p>If you're building from the ground up, Day 90 is the starting line, not the finish — many DFW builds run several more months depending on the builder, permits, and weather. Here's the order of what happens next, and what you do at each stage. Your builder's written schedule is the one that counts; this is your map for following along.</p>
+        </div>
+
+        <div class="milestone">
+          <div class="m-num">1</div>
+          <div>
+            <h3>Foundation</h3>
+            <p class="here-if">What happens: lot graded, plumbing roughed in, concrete slab poured.</p>
+            <p>Your job is mostly patience — and photos. Weather delays usually start here, and they're normal. Keep every builder update in one folder; you'll want the paper trail if the schedule slips.</p>
+            <div class="unlocks"><span>Permit posted</span><span>Slab poured</span><span>Update folder started</span></div>
+          </div>
+        </div>
+
+        <div class="milestone">
+          <div class="m-num">2</div>
+          <div>
+            <h3>Framing &amp; Rough-Ins</h3>
+            <p class="here-if">What happens: walls and roof go up; plumbing, electrical, and HVAC are roughed in.</p>
+            <p>This is your most important inspection window. Your independent inspector's pre-drywall visit happens now — while everything inside the walls is still visible. Once the drywall goes up, what you can check shrinks for the life of the home.</p>
+            <div class="unlocks"><span>Pre-drywall inspection done</span><span>Report sent to builder in writing</span></div>
+          </div>
+        </div>
+
+        <div class="milestone">
+          <div class="m-num">3</div>
+          <div>
+            <h3>Finishes</h3>
+            <p class="here-if">What happens: drywall, cabinets, counters, flooring, fixtures — your design selections come to life.</p>
+            <p>Walk the home against your signed selections list. Wrong tile or a swapped fixture is an easy fix on paper now and a fight later. Flag anything that doesn't match in writing, with photos, the day you see it.</p>
+            <div class="unlocks"><span>Selections verified on site</span><span>Mismatches flagged in writing</span></div>
+          </div>
+        </div>
+
+        <div class="milestone">
+          <div class="m-num">4</div>
+          <div>
+            <h3>Final Walkthrough</h3>
+            <p class="here-if">What happens: you walk the finished home with the builder's team, blue tape in hand.</p>
+            <p>Every paint nick, sticking door, and scuff gets marked and listed — the "punch list." Your inspector's final visit should happen just before this walk. Confirm in writing when punch items will be completed, and what happens with anything left unfinished at closing.</p>
+            <div class="unlocks"><span>Independent final inspection</span><span>Punch list signed</span><span>Completion dates in writing</span></div>
+          </div>
+        </div>
+
+        <div class="milestone">
+          <div class="m-num">5</div>
+          <div>
+            <h3>Closing Day &amp; Warranty Year</h3>
+            <p class="here-if">What happens: you sign, fund, and get the keys — then the warranty clock starts.</p>
+            <p>Before closing, verify your final numbers against your Loan Estimate and ask about anything that moved. After closing, calendar your warranty dates on day one, keep a running list of anything that needs attention, and file your homestead exemption with the county as soon as you're eligible — it trims that Texas tax bill.</p>
+            <div class="unlocks"><span>Keys in hand</span><span>Warranty dates calendared</span><span>Homestead exemption filed</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CTA ================= -->
+      <div class="cta">
+        <h2>Don't walk into a sales office alone.</h2>
+        <p>The builder's team is good at their job — which is selling you their house. Patty Maxine Realty Group's job is you: your lot, your contract, your numbers, from the first tour to the final walkthrough. Book a free strategy call and bring your community list — we'll pressure-test it together.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" href="https://zcal.co/pattymaxinerealty" target="_blank" rel="noopener">Book a Strategy Call with Patty</a>
+          <a class="call-link" href="tel:+19405358977">or call (940) 535-8977</a>
+        </div>
+      </div>
+
+      <!-- ================= FOOTER ================= -->
+      <footer>
+        <p class="broker-line">Patty Maxine Realty Group · Brokered by eXp Realty, LLC</p>
+        <p>LaTosha Letchaw, Licensed Texas Broker #706083-B · Mesquite, Texas, serving the Dallas–Fort Worth metroplex. <a href="https://www.trec.texas.gov/information-about-brokerage-services-form" target="_blank" rel="noopener">TREC Information About Brokerage Services</a> · Consumer Protection Notice available at trec.texas.gov. Equal Housing Opportunity.</p>
+        <p>This roadmap is homebuyer education, not legal, tax, or lending advice. Builder prices, incentives, timelines, and tax rates change frequently and vary by community — verify every figure in writing with the builder and your lender before you sign. The calculator produces planning estimates only and is not a loan offer, pre-approval, or guarantee of any rate or payment.</p>
+        <p>Photography: Ashton Woods (Shipman's Cove, Fresno, TX) · David Weekley Homes · Raleigh Realty.</p>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        // Start-point chooser: scroll to the chosen phase and flash it
+        var cards = document.querySelectorAll("[data-goto]");
+        cards.forEach(function (card) {
+          card.addEventListener("click", function () {
+            var target = document.getElementById(card.getAttribute("data-goto"));
+            if (!target) return;
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+            target.classList.remove("flash");
+            void target.offsetWidth;
+            target.classList.add("flash");
+          });
+        });
+
+        // New-build numbers calculator
+        var ids = ["nb-price", "nb-down", "nb-rate", "nb-tax", "nb-ins", "nb-hoa", "nb-cc"];
+        var inputs = ids.map(function (id) { return document.getElementById(id); });
+        var out = {
+          total: document.getElementById("r-total"),
+          pi: document.getElementById("r-pi"),
+          tax: document.getElementById("r-tax"),
+          cash: document.getElementById("r-cash"),
+          loan: document.getElementById("r-loan")
+        };
+        function num(el) {
+          var v = parseFloat(el.value);
+          return isNaN(v) || v < 0 ? 0 : v;
+        }
+        function money(n) {
+          return "$" + Math.round(n).toLocaleString("en-US");
+        }
+        function calc() {
+          var price = num(inputs[0]);
+          var downPct = Math.min(num(inputs[1]), 100) / 100;
+          var rate = num(inputs[2]) / 100;
+          var taxRate = num(inputs[3]) / 100;
+          var ins = num(inputs[4]);
+          var hoa = num(inputs[5]);
+          var ccPct = num(inputs[6]) / 100;
+          if (!price) {
+            out.total.textContent = "—";
+            out.pi.textContent = "—";
+            out.tax.textContent = "—";
+            out.cash.textContent = "—";
+            out.loan.textContent = "—";
+            return;
+          }
+          var down = price * downPct;
+          var loan = price - down;
+          var months = 360;
+          var pi;
+          if (rate > 0) {
+            var r = rate / 12;
+            pi = loan * r / (1 - Math.pow(1 + r, -months));
+          } else {
+            pi = loan / months;
+          }
+          var taxMo = price * taxRate / 12;
+          var total = pi + taxMo + ins + hoa;
+          var cash = down + price * ccPct;
+          out.total.textContent = money(total);
+          out.pi.textContent = money(pi);
+          out.tax.textContent = money(taxMo);
+          out.cash.textContent = money(cash);
+          out.loan.textContent = money(loan);
+        }
+        inputs.forEach(function (el) { el.addEventListener("input", calc); });
+        calc();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Rent vs. Buy New in DFW Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --surface:#FFFFFF;
+    --surface-2:#F5F5F5;
+    --ink:#111111;
+    --ink-soft:#3D3D3D;
+    --ink-faint:#5A5A5A;
+    --line:#E4E4E4;
+    --gold:#C9A86A;
+    --gold-deep:#A9823F;
+    --rent:#8C8C8C;
+    --buy:#111111;
+    --accent-ink:#FFFFFF;
+    --shadow:0 10px 30px rgba(17,17,17,.07);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141414;
+      --surface:#1C1C1C;
+      --surface-2:#242424;
+      --ink:#F5F5F5;
+      --ink-soft:#CFCFCF;
+      --ink-faint:#A6A6A6;
+      --line:#3A3A3A;
+      --gold:#C9A86A;
+      --gold-deep:#C9A86A;
+      --rent:#B0B0B0;
+      --buy:#C9A86A;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Public Sans", system-ui, sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{ font-family:"Marcellus", Georgia, serif; font-weight:400; letter-spacing:.01em; }
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 20px 64px; }
+
+  /* ---------- Hero ---------- */
+  .hero{ padding:44px 0 8px; text-align:left; }
+  .hero .brand-line{
+    font-size:.78rem; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--gold-deep); font-weight:700; margin:0 0 14px;
+  }
+  .hero h1{ font-size:clamp(2rem, 5.4vw, 3.3rem); line-height:1.08; margin:0 0 14px; max-width:16ch; }
+  .hero p.lede{ font-size:1.06rem; color:var(--ink-soft); max-width:62ch; margin:0 0 20px; }
+  .snapshot{
+    display:flex; flex-wrap:wrap; gap:10px; margin:0 0 6px;
+  }
+  .snapshot .chip{
+    background:var(--surface); border:1px solid var(--line); border-radius:999px;
+    padding:7px 14px; font-size:.85rem; color:var(--ink-soft);
+  }
+  .snapshot .chip strong{ color:var(--ink); font-weight:700; }
+  .snapshot-note{ font-size:.8rem; color:var(--ink-faint); margin:8px 0 0; }
+
+  /* ---------- Layout ---------- */
+  .grid{ display:grid; grid-template-columns:380px 1fr; gap:26px; margin-top:30px; align-items:start; }
+  @media (max-width:900px){ .grid{ grid-template-columns:1fr; } }
+
+  .panel{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:24px;
+  }
+  .panel h2{ font-size:1.3rem; margin:0 0 4px; }
+  .panel .sub{ font-size:.88rem; color:var(--ink-faint); margin:0 0 18px; }
+
+  /* ---------- Controls ---------- */
+  .field{ margin-bottom:18px; }
+  .field label{ display:flex; justify-content:space-between; align-items:baseline; font-size:.9rem; font-weight:600; margin-bottom:7px; }
+  .field label .val{ font-weight:800; color:var(--gold-deep); font-variant-numeric:tabular-nums; }
+  .field input[type="range"]{ width:100%; accent-color:var(--gold-deep); height:26px; cursor:pointer; }
+  .field .hint{ font-size:.78rem; color:var(--ink-faint); margin-top:2px; }
+  .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .num-input{
+    width:100%; padding:9px 11px; border:1px solid var(--line); border-radius:9px;
+    background:var(--surface-2); color:var(--ink); font:inherit; font-size:.95rem; font-weight:600;
+  }
+  .num-input:focus{ outline:2px solid var(--gold); outline-offset:1px; }
+  .divider{ border:none; border-top:1px solid var(--line); margin:20px 0; }
+  .group-title{
+    font-size:.74rem; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-faint);
+    font-weight:700; margin:0 0 14px;
+  }
+
+  /* ---------- Results ---------- */
+  .verdict{
+    border-radius:var(--radius); padding:22px 24px; margin-bottom:22px;
+    background:var(--surface-2); color:var(--ink); border:1px solid var(--line);
+  }
+  .verdict .v-label{ font-size:.74rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-deep); font-weight:700; margin:0 0 6px; }
+  .verdict h2{ font-size:clamp(1.35rem,3vw,1.8rem); margin:0 0 8px; line-height:1.25; }
+  .verdict p{ margin:0; font-size:.97rem; color:var(--ink-soft); max-width:66ch; }
+
+  .stat-row{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:22px; }
+  @media (max-width:560px){ .stat-row{ grid-template-columns:1fr; } }
+  .stat-card{ border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; background:var(--surface); }
+  .stat-card .tag{ display:inline-block; font-size:.72rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; padding:3px 9px; border-radius:999px; margin-bottom:10px; }
+  .tag-rent{ background:color-mix(in srgb, var(--rent) 16%, transparent); color:var(--rent); }
+  .tag-buy{ background:color-mix(in srgb, var(--buy) 14%, transparent); color:var(--buy); }
+  .stat-card .big{ font-size:1.9rem; font-weight:800; font-variant-numeric:tabular-nums; line-height:1.1; }
+  .stat-card .big small{ font-size:.95rem; font-weight:600; color:var(--ink-faint); }
+  .stat-card .line{ font-size:.88rem; color:var(--ink-soft); margin-top:6px; }
+  .stat-card .line strong{ color:var(--ink); }
+
+  .chart-box{ border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); padding:20px 20px 12px; margin-bottom:22px; }
+  .chart-box h3{ margin:0 0 2px; font-size:1.12rem; }
+  .chart-box .sub{ font-size:.85rem; color:var(--ink-faint); margin:0 0 10px; }
+  .legend{ display:flex; gap:18px; flex-wrap:wrap; font-size:.84rem; color:var(--ink-soft); margin-bottom:6px; }
+  .legend span{ display:inline-flex; align-items:center; gap:7px; }
+  .swatch{ width:22px; height:4px; border-radius:2px; display:inline-block; }
+  svg text{ font-family:"Public Sans", sans-serif; }
+
+  table.break{ width:100%; border-collapse:collapse; font-size:.93rem; }
+  table.break th, table.break td{ padding:9px 6px; text-align:right; font-variant-numeric:tabular-nums; }
+  table.break th:first-child, table.break td:first-child{ text-align:left; }
+  table.break thead th{ font-size:.76rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); border-bottom:2px solid var(--line); }
+  table.break tbody tr{ border-bottom:1px solid var(--line); }
+  table.break tbody tr.total{ font-weight:800; border-bottom:none; }
+  table.break tbody tr.total td{ border-top:2px solid var(--line); }
+
+  .equity-note{
+    background:var(--surface-2); border-radius:var(--radius); padding:18px 20px; font-size:.95rem; color:var(--ink-soft);
+  }
+  .equity-note strong{ color:var(--ink); }
+
+  /* ---------- CTA / footer ---------- */
+  .cta{
+    margin-top:30px; border-radius:var(--radius); padding:30px 28px;
+    background:var(--surface-2); color:var(--ink); border:1px solid var(--line); text-align:left;
+  }
+  .cta h2{ font-size:1.6rem; margin:0 0 8px; }
+  .cta p{ margin:0 0 18px; color:var(--ink-soft); max-width:60ch; }
+  .cta a.btn{
+    display:inline-block; background:var(--ink); color:var(--bg); font-weight:800; text-decoration:none;
+    padding:13px 26px; border-radius:999px; font-size:1rem;
+  }
+  .cta a.btn:hover{ background:var(--gold-deep); color:#FFFFFF; }
+  .cta .phone{ display:block; margin-top:14px; font-size:.92rem; color:var(--ink-soft); }
+  .cta .phone a{ color:inherit; }
+
+  footer{ margin-top:34px; font-size:.78rem; color:var(--ink-faint); line-height:1.6; }
+  footer p{ margin:0 0 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="brand-line">Patty Maxine Realty Group · Mesquite, TX · Serving DFW</p>
+    <h1>Rent vs. Buy New in DFW</h1>
+    <p class="lede">Renting feels cheaper month to month — until you run the full picture. This calculator compares your rent against buying a <strong>new-construction home</strong> in Dallas–Fort Worth: the real monthly payment, the equity you build, and whether buying pulls ahead for you — and when.</p>
+    <div class="snapshot" aria-label="DFW market snapshot used for the defaults">
+      <span class="chip">Median new-home sale price <strong>$389,000</strong></span>
+      <span class="chip">Mortgage rate <strong>7.40%</strong></span>
+      <span class="chip">Property tax <strong>~1.58%</strong></span>
+      <span class="chip">Typical rent <strong>~$1,500/mo</strong></span>
+    </div>
+    <p class="snapshot-note">Defaults start from the DFW market snapshot Patty Maxine Realty Group compiled in October 2026 for its buyer consultations. Every number below is adjustable — make it match your situation.</p>
+  </header>
+
+  <div class="grid">
+
+    <!-- ============ CONTROLS ============ -->
+    <section class="panel" aria-label="Calculator inputs">
+      <h2>Your numbers</h2>
+      <p class="sub">Drag the sliders or type exact figures. Results update instantly.</p>
+
+      <p class="group-title">If you keep renting</p>
+
+      <div class="field">
+        <label for="rent">Monthly rent <span class="val" id="rentVal">$1,500</span></label>
+        <input type="range" id="rent" min="800" max="4000" step="25" value="1500" />
+      </div>
+      <div class="field">
+        <label for="rentUp">Rent increase per year <span class="val" id="rentUpVal">3.0%</span></label>
+        <input type="range" id="rentUp" min="0" max="8" step="0.25" value="3" />
+        <p class="hint">DFW rents have historically climbed year over year — this is what staying put really costs.</p>
+      </div>
+
+      <hr class="divider" />
+      <p class="group-title">If you buy new</p>
+
+      <div class="field">
+        <label for="price">New-home price <span class="val" id="priceVal">$389,000</span></label>
+        <input type="range" id="price" min="200000" max="800000" step="1000" value="389000" />
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="downPct">Down payment %</label>
+          <input class="num-input" type="number" id="downPct" min="0" max="60" step="0.5" value="3.5" />
+          <p class="hint">3.5% = FHA minimum</p>
+        </div>
+        <div class="field">
+          <label for="rate">Interest rate %</label>
+          <input class="num-input" type="number" id="rate" min="3" max="12" step="0.05" value="7.40" />
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="taxRate">Property tax % / yr</label>
+          <input class="num-input" type="number" id="taxRate" min="0" max="3.5" step="0.05" value="1.58" />
+        </div>
+        <div class="field">
+          <label for="hoa">HOA $ / mo</label>
+          <input class="num-input" type="number" id="hoa" min="0" max="600" step="5" value="75" />
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="ins">Insurance $ / mo</label>
+          <input class="num-input" type="number" id="ins" min="0" max="800" step="10" value="185" />
+        </div>
+        <div class="field">
+          <label for="appr">Home appreciation % / yr</label>
+          <input class="num-input" type="number" id="appr" min="-2" max="10" step="0.25" value="3" />
+        </div>
+      </div>
+
+      <hr class="divider" />
+      <p class="group-title">Time horizon</p>
+
+      <div class="field" style="margin-bottom:4px;">
+        <label for="years">Years you'll stay <span class="val" id="yearsVal">7 years</span></label>
+        <input type="range" id="years" min="1" max="15" step="1" value="7" />
+        <p class="hint">Buying usually wins the longer you stay — the chart below shows if and when it crosses over.</p>
+      </div>
+    </section>
+
+    <!-- ============ RESULTS ============ -->
+    <div>
+      <div class="verdict" role="status">
+        <p class="v-label">The bottom line</p>
+        <h2 id="verdictHead">—</h2>
+        <p id="verdictBody">—</p>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-card">
+          <span class="tag tag-rent">Renting</span>
+          <div class="big"><span id="rentTotal">$0</span> <small>gone forever</small></div>
+          <p class="line">Total rent paid over <strong id="rentYears">7 years</strong>: <strong id="rentTotal2">$0</strong></p>
+          <p class="line">Equity built: <strong>$0</strong> — every dollar goes to your landlord.</p>
+        </div>
+        <div class="stat-card">
+          <span class="tag tag-buy">Buying new</span>
+          <div class="big"><span id="buyNet">$0</span> <small>true cost</small></div>
+          <p class="line">Total out of pocket: <strong id="buyOut">$0</strong>, minus what you'd walk away with if you sold (equity after ~6% selling costs): <strong id="buyWalkAway">$0</strong>.</p>
+          <p class="line">Equity built by year <strong id="buyYears">7</strong> (before selling costs): <strong id="buyEquity2">$0</strong></p>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <h3>Net cost over time</h3>
+        <p class="sub">Lower is better. Rent climbs steadily; buying's true cost climbs more slowly because equity offsets what you pay. If the lines cross, that year is your break-even point.</p>
+        <div class="legend">
+          <span><span class="swatch" style="background:var(--rent)"></span> Renting — money out, nothing back</span>
+          <span><span class="swatch" style="background:var(--buy)"></span> Buying new — cost after equity</span>
+        </div>
+        <div id="chart" aria-hidden="true"></div>
+      </div>
+
+      <div class="panel" style="box-shadow:none;">
+        <h2 style="font-size:1.2rem;">Monthly cost, side by side</h2>
+        <p class="sub">Year-one monthly figures. Rent climbs each year; a fixed-rate payment doesn't.</p>
+        <table class="break">
+          <thead>
+            <tr><th>Monthly item</th><th>Rent</th><th>Buy new</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Rent / principal &amp; interest</td><td id="tRent">$0</td><td id="tPI">$0</td></tr>
+            <tr><td>Property taxes</td><td>—</td><td id="tTax">$0</td></tr>
+            <tr><td>Homeowner's insurance</td><td>—</td><td id="tIns">$0</td></tr>
+            <tr><td>HOA dues</td><td>—</td><td id="tHoa">$0</td></tr>
+            <tr><td>Mortgage insurance (PMI/MIP est.)</td><td>—</td><td id="tPmi">$0</td></tr>
+            <tr><td>Renter's insurance</td><td id="tRentIns">$15</td><td>—</td></tr>
+            <tr class="total"><td>Total per month</td><td id="tRentTot">$0</td><td id="tBuyTot">$0</td></tr>
+          </tbody>
+        </table>
+        <p class="sub" style="margin-top:12px;">Buying also needs cash up front: <strong id="cashUpFront">$0</strong> (down payment + estimated closing costs). New-build bonus: builder incentives and rate buydowns can shrink both — ask us what's running this month before you assume the sticker numbers.</p>
+      </div>
+
+      <div class="equity-note" style="margin-top:22px;">
+        <strong>Why new construction changes the math:</strong> a brand-new DFW home typically means lower maintenance and repair costs in the early years, builder warranties covering major systems, modern energy efficiency lowering utility bills, and — in many communities — builder-paid closing cost credits or interest-rate buydowns. A resale home at the same price rarely comes with any of that.
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta">
+    <h2>Want these numbers run on a real home?</h2>
+    <p>Book a free strategy call and we'll map your rent-versus-buy math against actual new-build communities, current builder incentives, and the loan programs you qualify for — no pressure, just the real numbers.</p>
+    <a class="btn" href="https://zcal.co/pattymaxinerealty" target="_blank" rel="noopener">Book a Free Strategy Call</a>
+    <span class="phone">Prefer to talk? Call or text <a href="tel:+19405358977">(940) 535-8977</a> · PattyMaxine.com</span>
+  </section>
+
+  <footer>
+    <p><strong>How to read this:</strong> "True cost of buying" = everything you pay out (down payment, closing costs, and monthly payments over the years selected) minus the equity you'd walk away with if you sold at the end of that period, after an estimated 6% cost of selling. Renting's cost is simply every rent check, gone. Estimates assume a 30-year fixed-rate loan, 2% of price in buyer closing costs, and mortgage insurance while your loan is above 80% of the home's value. Actual taxes, insurance, HOA dues, rates, and incentives vary by property, community, and credit profile.</p>
+    <p>This calculator is an educational estimate only — not financial, tax, or legal advice, and not a loan offer or a guarantee of any outcome. The DFW market snapshot figures above were compiled by Patty Maxine Realty Group in October 2026; market figures change over time, so verify current numbers with your lender and with Patty Maxine Realty Group before making a decision.</p>
+    <p>Patty Maxine Realty Group · LaTosha Letchaw, Texas Broker License #706083-B · Information About Brokerage Services (IABS) and Consumer Protection Notice available at PattyMaxine.com.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = function(n){
+    var neg = n < 0; n = Math.abs(Math.round(n));
+    var s = n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "-$" : "$") + s;
+  };
+  var fmtK = function(n){
+    if (Math.abs(n) >= 1000) return "$" + (Math.round(n/100)/10).toString().replace(/\.0$/,"") + "k";
+    return fmt(n);
+  };
+
+  var ids = ["rent","rentUp","price","downPct","rate","taxRate","hoa","ins","appr","years"];
+  var els = {};
+  ids.forEach(function(id){ els[id] = $(id); });
+
+  function num(id){ var v = parseFloat(els[id].value); return isNaN(v) ? 0 : v; }
+
+  function compute(){
+    var rent0   = num("rent");
+    var rentUp  = num("rentUp") / 100;
+    var price   = num("price");
+    var downPct = num("downPct") / 100;
+    var rate    = num("rate") / 100;
+    var taxRate = num("taxRate") / 100;
+    var hoa     = num("hoa");
+    var ins     = num("ins");
+    var appr    = num("appr") / 100;
+    var years   = Math.max(1, Math.round(num("years")));
+    var maxYears = 15;
+
+    var down = price * downPct;
+    var loan = price - down;
+    var closing = price * 0.02;
+    var mr = rate / 12, n = 360;
+    var pi = mr > 0 ? loan * mr * Math.pow(1+mr, n) / (Math.pow(1+mr, n) - 1) : loan / n;
+    var taxMo = price * taxRate / 12;
+    var pmiRate = downPct < 0.20 ? 0.0055 : 0; // ~0.55%/yr of loan while LTV > 80%
+    var rentIns = 15;
+
+    // Year-by-year simulation (monthly steps)
+    var bal = loan, homeVal = price;
+    var cumRent = [], cumBuyNet = [];
+    var totalRent = 0, totalBuyOut = down + closing;
+    var rentNow = rent0;
+    var breakEven = null;
+    var snap = null;
+
+    for (var y = 1; y <= maxYears; y++){
+      for (var m = 0; m < 12; m++){
+        // renting
+        totalRent += rentNow + rentIns;
+        // buying
+        var interest = bal * mr;
+        var principal = pi - interest;
+        if (principal > bal) principal = bal;
+        bal -= principal;
+        var ltv = homeVal > 0 ? bal / homeVal : 0;
+        var pmi = (pmiRate > 0 && ltv > 0.80) ? loan * pmiRate / 12 : 0;
+        totalBuyOut += pi + taxMo + ins + hoa + pmi;
+        // appreciation applied monthly
+        homeVal *= Math.pow(1 + appr, 1/12);
+      }
+      rentNow *= (1 + rentUp);
+      var equityIfSold = homeVal * 0.94 - bal; // after ~6% selling cost
+      var buyNet = totalBuyOut - Math.max(equityIfSold, 0);
+      cumRent.push(totalRent);
+      cumBuyNet.push(buyNet);
+      if (breakEven === null && buyNet <= totalRent) breakEven = y;
+      if (y === years){
+        snap = {
+          totalRent: totalRent, totalBuyOut: totalBuyOut, buyNet: buyNet,
+          equity: homeVal - bal, walkAway: Math.max(equityIfSold, 0),
+          homeVal: homeVal, bal: bal
+        };
+      }
+    }
+
+    // Year-1 monthly pmi for the table
+    var pmiYr1 = pmiRate > 0 ? loan * pmiRate / 12 : 0;
+    var buyMonthly = pi + taxMo + ins + hoa + pmiYr1;
+
+    return {
+      rent0: rent0, price: price, down: down, closing: closing, pi: pi,
+      taxMo: taxMo, ins: ins, hoa: hoa, pmiYr1: pmiYr1, rentIns: rentIns,
+      buyMonthly: buyMonthly, years: years, snap: snap,
+      cumRent: cumRent, cumBuyNet: cumBuyNet, breakEven: breakEven
+    };
+  }
+
+  function drawChart(r){
+    var W = 640, H = 300, padL = 58, padR = 14, padT = 14, padB = 34;
+    var iw = W - padL - padR, ih = H - padT - padB;
+    var maxY = 0, minY = 0, i;
+    for (i = 0; i < r.cumRent.length; i++){
+      maxY = Math.max(maxY, r.cumRent[i], r.cumBuyNet[i]);
+      minY = Math.min(minY, r.cumBuyNet[i]);
+    }
+    if (minY > 0) minY = 0;
+    var span = (maxY - minY) || 1;
+    maxY += span * 0.06; span = maxY - minY;
+    function X(yr){ return padL + iw * (yr / r.cumRent.length); }
+    function Y(v){ return padT + ih * (1 - (v - minY) / span); }
+
+    var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var gridC = dark ? "#3A3A3A" : "#E4E4E4";
+    var txtC  = dark ? "#CFCFCF" : "#3D3D3D";
+    var rentC = dark ? "#B0B0B0" : "#8C8C8C";
+    var buyC  = dark ? "#C9A86A" : "#111111";
+
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Net cost comparison chart">';
+    // gridlines: 4 steps
+    for (var g = 0; g <= 4; g++){
+      var v = minY + span * g / 4, y = Y(v);
+      s += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="' + gridC + '" stroke-width="1"/>';
+      s += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="' + txtC + '">' + fmtK(v) + '</text>';
+    }
+    // break-even marker
+    if (r.breakEven){
+      var bx = X(r.breakEven);
+      s += '<line x1="' + bx + '" y1="' + padT + '" x2="' + bx + '" y2="' + (padT + ih) + '" stroke="' + (dark ? "#C9A86A" : "#A9823F") + '" stroke-width="1.5" stroke-dasharray="5 4"/>';
+      s += '<text x="' + Math.min(bx + 6, W - 118) + '" y="' + (padT + 14) + '" font-size="11.5" font-weight="700" fill="' + (dark ? "#C9A86A" : "#A9823F") + '">Break-even: yr ' + r.breakEven + '</text>';
+    }
+    // selected-year marker
+    var sx = X(r.years);
+    s += '<line x1="' + sx + '" y1="' + padT + '" x2="' + sx + '" y2="' + (padT + ih) + '" stroke="' + txtC + '" stroke-width="1" stroke-dasharray="2 3"/>';
+    // lines
+    function path(arr){
+      var d = "M " + X(0).toFixed(1) + " " + Y(Math.min(0, minY)).toFixed(1);
+      // start both lines at 0 cost in year 0 except buy starts with upfront; start at year-0 = buy upfront net ~ down+closing-equity(0)=down+closing-(price*0.94-loan)... simpler: start rent at 0, buy at first-year point back-extended. Use points from year 1.
+      d = "";
+      for (var k = 0; k < arr.length; k++){
+        d += (k === 0 ? "M " : " L ") + X(k + 1).toFixed(1) + " " + Y(arr[k]).toFixed(1);
+      }
+      return d;
+    }
+    s += '<path d="' + path(r.cumRent) + '" fill="none" stroke="' + rentC + '" stroke-width="2.5"/>';
+    s += '<path d="' + path(r.cumBuyNet) + '" fill="none" stroke="' + buyC + '" stroke-width="2.5"/>';
+    // dots at selected year
+    s += '<circle cx="' + sx + '" cy="' + Y(r.cumRent[r.years-1]) + '" r="4.5" fill="' + rentC + '"/>';
+    s += '<circle cx="' + sx + '" cy="' + Y(r.cumBuyNet[r.years-1]) + '" r="4.5" fill="' + buyC + '"/>';
+    // x labels
+    for (var yr = 1; yr <= r.cumRent.length; yr += 2){
+      s += '<text x="' + X(yr) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="11" fill="' + txtC + '">Yr ' + yr + '</text>';
+    }
+    s += "</svg>";
+    $("chart").innerHTML = s;
+  }
+
+  function render(){
+    // echo slider values
+    $("rentVal").textContent = fmt(num("rent"));
+    $("rentUpVal").textContent = num("rentUp").toFixed(2).replace(/\.?0+$/,"") + "%";
+    $("priceVal").textContent = fmt(num("price"));
+    var yrs = Math.round(num("years"));
+    $("yearsVal").textContent = yrs + (yrs === 1 ? " year" : " years");
+
+    var r = compute();
+    var s = r.snap;
+
+    $("rentTotal").textContent = fmt(s.totalRent);
+    $("rentTotal2").textContent = fmt(s.totalRent);
+    $("rentYears").textContent = r.years + (r.years === 1 ? " year" : " years");
+    $("buyNet").textContent = fmt(s.buyNet);
+    $("buyOut").textContent = fmt(s.totalBuyOut);
+    $("buyWalkAway").textContent = fmt(s.walkAway);
+    $("buyEquity2").textContent = fmt(s.equity);
+    $("buyYears").textContent = r.years;
+    $("cashUpFront").textContent = fmt(r.down + r.closing) + " (" + fmt(r.down) + " down + " + fmt(r.closing) + " est. closing costs)";
+
+    $("tRent").textContent = fmt(r.rent0);
+    $("tPI").textContent = fmt(r.pi);
+    $("tTax").textContent = fmt(r.taxMo);
+    $("tIns").textContent = fmt(r.ins);
+    $("tHoa").textContent = fmt(r.hoa);
+    $("tPmi").textContent = r.pmiYr1 > 0 ? fmt(r.pmiYr1) : "—";
+    $("tRentIns").textContent = fmt(r.rentIns);
+    $("tRentTot").textContent = fmt(r.rent0 + r.rentIns);
+    $("tBuyTot").textContent = fmt(r.buyMonthly);
+
+    var diff = s.totalRent - s.buyNet;
+    var monthlyDiff = r.buyMonthly - (r.rent0 + r.rentIns);
+    if (diff >= 0){
+      $("verdictHead").textContent = "Buying new puts you " + fmt(diff) + " ahead over " + r.years + (r.years === 1 ? " year" : " years") + ".";
+      $("verdictBody").textContent =
+        "Your payment runs about " + fmt(Math.abs(monthlyDiff)) + (monthlyDiff >= 0 ? " more" : " less") +
+        " per month than rent — but instead of " + fmt(s.totalRent) + " walking out the door forever, you build " +
+        fmt(s.equity) + " in equity." +
+        (r.breakEven ? " Buying pulls ahead for good in year " + r.breakEven + "." : "");
+    } else {
+      $("verdictHead").textContent = "Renting is " + fmt(-diff) + " cheaper over " + r.years + (r.years === 1 ? " year" : " years") + " — for now.";
+      $("verdictBody").textContent =
+        "On a short stay, renting wins on pure cost. But you'd still hand over " + fmt(s.totalRent) +
+        " with nothing to show for it, while buying builds " + fmt(s.equity) + " in equity" +
+        (r.breakEven ? " — and buying pulls ahead in year " + r.breakEven + " if you stay longer." : ". With these numbers the lines don't cross within 15 years — lower the price, raise the rent, or ask us about builder rate buydowns that change the math.");
+    }
+
+    drawChart(r);
+  }
+
+  ids.forEach(function(id){
+    els[id].addEventListener("input", render);
+    els[id].addEventListener("change", render);
+  });
+  if (window.matchMedia){
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+  }
+  render();
+})();
+</script>
+</body>
+</html>

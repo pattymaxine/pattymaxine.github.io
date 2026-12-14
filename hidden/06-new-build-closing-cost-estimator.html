@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>New-Build Closing Cost Estimator — Texas | Patty Maxine Realty Group</title>
+    <meta name="description" content="Estimate your cash to close on a new-construction home in Texas: title policy, property taxes, escrow prepaids, lender fees, HOA and builder credits — in plain English." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #FFFFFF;
+        --surface: #FFFFFF;
+        --surface-2: #F4F4F4;
+        --ink: #111111;
+        --muted: #3D3D3D;
+        --faint: #6E6E6E;
+        --line: #E4E4E4;
+        --forest: #161616;
+        --forest-ink: #FFFFFF;
+        --gold: #C9A86A;
+        --gold-deep: #1A1A1A;
+        --clay: #8C8C8C;
+        --good: #2E6B34;
+        --bar-lender: #161616;
+        --bar-title: #C9A86A;
+        --bar-prepaid: #8C8C8C;
+        --bar-gov: #4A4A4A;
+        --shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 10px 30px rgba(0, 0, 0, .07);
+        color-scheme: light;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Intro ---------- */
+      .intro { padding: 40px 0 8px; }
+      .brandline {
+        display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline;
+        font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--gold-deep);
+      }
+      .brandline .dot { color: var(--faint); font-weight: 400; }
+      h1 {
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 600; font-size: clamp(34px, 5.4vw, 54px);
+        line-height: 1.08; margin: 14px 0 12px; letter-spacing: -.01em;
+        max-width: 16em;
+      }
+      .lede { font-size: clamp(16px, 2vw, 18.5px); color: var(--muted); max-width: 44em; margin: 0 0 6px; }
+      .lede strong { color: var(--ink); }
+      .hero { margin: 26px 0 6px; }
+      .hero img {
+        width: 100%; height: clamp(210px, 38vw, 400px); object-fit: cover; object-position: center 62%;
+        border-radius: 6px; display: block;
+      }
+      .hero figcaption { font-size: 12.5px; color: var(--faint); margin-top: 8px; }
+
+      /* ---------- Layout ---------- */
+      .layout {
+        display: grid; grid-template-columns: minmax(0, 1fr) 400px;
+        gap: 28px; align-items: start; padding: 26px 0 10px;
+      }
+      @media (max-width: 940px) { .layout { grid-template-columns: 1fr; } }
+
+      .card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 8px; box-shadow: var(--shadow);
+      }
+      .inputs { padding: 26px 26px 8px; }
+      @media (max-width: 560px) { .inputs { padding: 20px 18px 4px; } }
+      .inputs h2, .results h2 {
+        font-family: "Playfair Display", Georgia, serif; font-weight: 600;
+        font-size: 22px; margin: 0 0 4px;
+      }
+      .inputs .sub { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
+
+      fieldset { border: 0; margin: 0; padding: 20px 0 6px; }
+      fieldset + fieldset { border-top: 1px solid var(--line); }
+      legend {
+        font-size: 12px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase;
+        color: var(--gold-deep); padding: 0; margin-bottom: 2px;
+      }
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+      @media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }
+      .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+      .field.wide { grid-column: 1 / -1; }
+      label { font-size: 13.5px; font-weight: 600; }
+      .hint { font-size: 12.5px; color: var(--faint); font-weight: 400; line-height: 1.45; }
+      .money, .num, select {
+        font: inherit; font-size: 15.5px; color: var(--ink);
+        background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+        padding: 10px 12px; width: 100%;
+        font-variant-numeric: tabular-nums;
+      }
+      .money:focus, .num:focus, select:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--gold); }
+      .inputrow { display: flex; gap: 10px; align-items: center; }
+      .inputrow .money, .inputrow .num { flex: 1; }
+      input[type="range"] { flex: 1.2; accent-color: var(--gold-deep); height: 28px; min-width: 0; }
+      .checkrow { display: flex; gap: 10px; align-items: flex-start; padding: 4px 0; }
+      .checkrow input[type="checkbox"] { width: 19px; height: 19px; margin-top: 2px; accent-color: var(--forest); flex: none; }
+      .checkrow .clabel { font-size: 14px; font-weight: 600; }
+      .checkrow .chint { font-size: 12.5px; color: var(--faint); display: block; font-weight: 400; margin-top: 1px; }
+      .segmented { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+      .segmented button {
+        flex: 1; font: inherit; font-size: 14px; font-weight: 600; padding: 10px 4px;
+        background: var(--surface); color: var(--muted); border: 0; cursor: pointer;
+        border-right: 1px solid var(--line);
+      }
+      .segmented button:last-child { border-right: 0; }
+      .segmented button[aria-pressed="true"] { background: var(--forest); color: var(--forest-ink); }
+      .hidden { display: none !important; }
+
+      /* ---------- Results ---------- */
+      .results { position: sticky; top: 18px; padding: 26px; }
+      @media (max-width: 940px) { .results { position: static; } }
+      @media (max-width: 560px) { .results { padding: 20px 18px; } }
+      .biglabel { font-size: 12px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--gold-deep); }
+      .bignum {
+        font-family: "Playfair Display", Georgia, serif; font-weight: 700;
+        font-size: clamp(40px, 6vw, 50px); line-height: 1.05; margin: 6px 0 4px;
+        font-variant-numeric: tabular-nums;
+      }
+      .bigsub { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+      .splitrows { border-top: 1px solid var(--line); }
+      .splitrow {
+        display: flex; justify-content: space-between; gap: 14px;
+        padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14.5px;
+      }
+      .splitrow .amt { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .splitrow.credit .amt { color: var(--good); }
+      .bar { display: flex; height: 14px; border-radius: 4px; overflow: hidden; margin: 18px 0 10px; background: var(--surface-2); }
+      .bar span { display: block; height: 100%; transition: width .35s ease; min-width: 0; }
+      .barlegend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
+      .barlegend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+      .monthly {
+        margin-top: 18px; background: var(--surface-2); border-radius: 6px; padding: 16px 18px;
+      }
+      .monthly .mhead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+      .monthly .mamt { font-family: "Playfair Display", Georgia, serif; font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+      .monthly p { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+      .btn {
+        font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer;
+        border-radius: 6px; padding: 12px 18px; text-decoration: none; display: inline-block;
+        border: 1px solid var(--forest); text-align: center;
+      }
+      .btn.primary { background: var(--forest); color: var(--forest-ink); }
+      .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+      .btn:active { transform: translateY(1px); }
+
+      /* ---------- Breakdown ---------- */
+      .breakdown { margin-top: 28px; padding: 26px; }
+      @media (max-width: 560px) { .breakdown { padding: 20px 18px; } }
+      .breakdown h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 600; font-size: 24px; margin: 0 0 4px; }
+      .breakdown .sub { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+      .group { padding: 16px 0 4px; }
+      .group + .group { border-top: 1px solid var(--line); }
+      .grouphead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+      .grouphead h3 { font-size: 15.5px; margin: 0; font-weight: 700; }
+      .grouphead .gtotal { font-weight: 700; font-variant-numeric: tabular-nums; }
+      .line { display: flex; justify-content: space-between; gap: 16px; padding: 5px 0; font-size: 14.5px; }
+      .line .lname { color: var(--ink); }
+      .line .lnote { display: block; color: var(--faint); font-size: 12.5px; margin-top: 1px; max-width: 34em; }
+      .line .lamt { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+      .line.credit .lamt { color: var(--good); }
+      .line.struck .lname, .line.struck .lamt { color: var(--faint); }
+      .tag {
+        display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .05em;
+        border: 1px solid var(--gold); color: var(--gold-deep); border-radius: 999px;
+        padding: 1px 8px; margin-left: 8px; vertical-align: 2px; white-space: nowrap;
+      }
+
+      /* ---------- Notes ---------- */
+      .notes { padding: 34px 0 6px; }
+      .notes h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 600; font-size: clamp(24px, 3.4vw, 30px); margin: 0 0 6px; }
+      .notes .sub { color: var(--muted); margin: 0 0 10px; max-width: 46em; }
+      .note { display: grid; grid-template-columns: 54px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); }
+      .note .n {
+        font-family: "Playfair Display", Georgia, serif; font-size: 30px; font-weight: 700;
+        color: var(--gold-deep); line-height: 1;
+      }
+      .note h3 { margin: 2px 0 6px; font-size: 17px; }
+      .note p { margin: 0; color: var(--muted); font-size: 14.5px; max-width: 52em; }
+      .note p strong { color: var(--ink); }
+
+      /* ---------- CTA / footer ---------- */
+      .cta {
+        margin: 30px 0 0; background: var(--forest); color: #F7F7F7;
+        border-radius: 8px; padding: 30px 30px 26px;
+      }
+      .cta h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 600; font-size: clamp(23px, 3.4vw, 30px); margin: 0 0 8px; color: #FFFFFF; }
+      .cta p { margin: 0 0 18px; color: #E6E6E6; max-width: 44em; font-size: 15px; }
+      .cta .btn { border-color: var(--gold); }
+      .cta .btn.primary { background: var(--gold); color: #1A1A1A; }
+      .cta .btn.ghost { color: #F7F7F7; border-color: rgba(255,255,255,.45); }
+      footer { padding: 30px 0 46px; color: var(--faint); font-size: 12.5px; line-height: 1.6; }
+      footer .rule { border-top: 2px solid var(--gold); width: 64px; margin-bottom: 16px; }
+      footer p { margin: 0 0 8px; max-width: 72em; }
+      footer a { color: var(--gold-deep); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="intro">
+        <div class="brandline">
+          <span>Patty Maxine Realty Group</span>
+          <span class="dot">·</span><span>Buy · Invest · Sell</span>
+          <span class="dot">·</span><span>DFW New Construction</span>
+        </div>
+        <h1>What will you actually need at closing?</h1>
+        <p class="lede">
+          The price on the builder's sign is only part of the check you write. This estimator walks through
+          <strong>every Texas line item</strong> — the title policy, property taxes and escrow prepaids, lender fees,
+          HOA move-in charges, and the credits that bring your number down — so you can budget your
+          <strong>cash to close</strong> before you ever sign a builder contract.
+        </p>
+        <figure class="hero" style="margin-left:0;margin-right:0;">
+          <img src="assets/new-build-hero.jpg" alt="A newly built two-story brick and limestone home in a Dallas–Fort Worth subdivision at golden hour" />
+          <figcaption>New construction in DFW comes with closing costs that work a little differently than a resale — here's the full picture.</figcaption>
+        </figure>
+      </header>
+
+      <div class="layout">
+        <!-- ============ INPUTS ============ -->
+        <form class="card inputs" id="estimator" autocomplete="off">
+          <h2>Your numbers</h2>
+          <p class="sub">Start with the basics — everything updates live. Open “Fine-tune the fees” at the bottom if you already have a builder worksheet or lender quote to match.</p>
+
+          <fieldset>
+            <legend>The home &amp; the loan</legend>
+            <div class="grid2">
+              <div class="field wide">
+                <label for="price">Home price (total, with lot &amp; options)</label>
+                <div class="inputrow">
+                  <input type="range" id="priceRange" min="200000" max="1200000" step="5000" value="425000" aria-label="Home price slider" />
+                  <input class="money" type="number" id="price" min="100000" max="5000000" step="1000" value="425000" inputmode="numeric" />
+                </div>
+                <span class="hint">Use the full contract price — base price plus lot premium and design-center options.</span>
+              </div>
+              <div class="field">
+                <label>Loan type</label>
+                <div class="segmented" role="group" aria-label="Loan type">
+                  <button type="button" data-loan="conv" aria-pressed="true">Conventional</button>
+                  <button type="button" data-loan="fha" aria-pressed="false">FHA</button>
+                  <button type="button" data-loan="va" aria-pressed="false">VA</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="downPct">Down payment</label>
+                <div class="inputrow">
+                  <input class="num" type="number" id="downPct" min="0" max="60" step="0.5" value="10" inputmode="decimal" />
+                  <span aria-hidden="true">%</span>
+                  <input class="money" type="number" id="downAmt" min="0" step="500" value="42500" inputmode="numeric" aria-label="Down payment in dollars" />
+                </div>
+                <span class="hint" id="downHint">10% down on this price.</span>
+              </div>
+              <div class="field">
+                <label for="rate">Interest rate (for the payment estimate)</label>
+                <div class="inputrow">
+                  <input class="num" type="number" id="rate" min="0" max="15" step="0.125" value="6.75" inputmode="decimal" />
+                  <span aria-hidden="true">%</span>
+                </div>
+                <span class="hint">Your lender's current quote. Closing costs themselves don't depend on it — your monthly payment does.</span>
+              </div>
+              <div class="field">
+                <label for="term">Loan term</label>
+                <select id="term">
+                  <option value="30" selected>30 years</option>
+                  <option value="20">20 years</option>
+                  <option value="15">15 years</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Title policy — the Texas way</legend>
+            <div class="checkrow">
+              <input type="checkbox" id="sellerPaysTitle" checked />
+              <label for="sellerPaysTitle">
+                <span class="clabel">Builder / seller pays the owner's title policy</span>
+                <span class="chint">That's the Texas custom — and most DFW builders follow it. Uncheck this if your contract puts the owner's policy on you.</span>
+              </label>
+            </div>
+            <p class="hint" style="margin:8px 0 0;">
+              Title insurance rates in Texas aren't negotiated — they're <strong>set by the Texas Department of Insurance</strong>,
+              so the premium below is calculated from the state's published rate table, not a guess. As the buyer you still
+              pay for the <em>lender's</em> policy (a flat $100 when it's issued alongside the owner's policy) plus any endorsements.
+            </p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Property taxes — read this part twice</legend>
+            <div class="grid2">
+              <div class="field">
+                <label for="taxRate">Total tax rate</label>
+                <div class="inputrow">
+                  <input class="num" type="number" id="taxRate" min="0" max="4" step="0.01" value="1.58" inputmode="decimal" />
+                  <span aria-hidden="true">%</span>
+                </div>
+                <span class="hint">Combined county + city + school rate. Around 1.58% is a common DFW figure before any special districts.</span>
+              </div>
+              <div class="field">
+                <label for="closeMonth">Closing month</label>
+                <select id="closeMonth">
+                  <option value="1">January</option><option value="2">February</option>
+                  <option value="3">March</option><option value="4">April</option>
+                  <option value="5">May</option><option value="6">June</option>
+                  <option value="7">July</option><option value="8">August</option>
+                  <option value="9">September</option><option value="10" selected>October</option>
+                  <option value="11">November</option><option value="12">December</option>
+                </select>
+                <span class="hint">Timing matters: Texas taxes are paid in arrears, so your escrow deposit and the seller's proration credit both shift with the calendar.</span>
+              </div>
+              <div class="field wide">
+                <label>What value will taxes be estimated on at closing?</label>
+                <div class="segmented" role="group" aria-label="Tax value basis">
+                  <button type="button" data-basis="land" aria-pressed="true">Land value only</button>
+                  <button type="button" data-basis="full" aria-pressed="false">Full completed value</button>
+                </div>
+                <span class="hint">The classic new-build trap: many lenders set up your escrow using the <strong>land-only</strong> value because the finished home isn't on the tax rolls yet. Your payment looks low — until the county assesses the completed house and your escrow jumps. We show the land-value math by default and flag the difference below.</span>
+              </div>
+              <div class="field hidden" id="landPctField">
+                <label for="landPct">Land value as a share of price</label>
+                <div class="inputrow">
+                  <input class="num" type="number" id="landPct" min="5" max="60" step="1" value="20" inputmode="numeric" />
+                  <span aria-hidden="true">%</span>
+                </div>
+                <span class="hint">Often 15–25% of the total price on a new build.</span>
+              </div>
+              <div class="field">
+                <label for="taxEscrowMonths">Months of taxes collected into escrow</label>
+                <input class="num" type="number" id="taxEscrowMonths" min="0" max="14" step="1" value="5" inputmode="numeric" />
+                <span class="hint">Auto-set from your closing month (lenders collect enough to pay the bill plus a cushion). Edit it if your lender quotes differently.</span>
+              </div>
+              <div class="field wide">
+                <div class="checkrow" style="padding:0;">
+                  <input type="checkbox" id="hasMud" />
+                  <label for="hasMud">
+                    <span class="clabel">This community has a MUD or PID</span>
+                    <span class="chint">Many brand-new DFW subdivisions do. These special-district taxes ride on top of the regular rate — sometimes for decades.</span>
+                  </label>
+                </div>
+              </div>
+              <div class="field hidden" id="mudField">
+                <label for="mudRate">MUD / PID rate</label>
+                <div class="inputrow">
+                  <input class="num" type="number" id="mudRate" min="0" max="2" step="0.05" value="0.75" inputmode="decimal" />
+                  <span aria-hidden="true">%</span>
+                </div>
+                <span class="hint">Ask the builder for the district's current rate — it's in the subdivision's tax disclosure.</span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Insurance, HOA &amp; credits</legend>
+            <div class="grid2">
+              <div class="field">
+                <label for="insAnnual">Homeowner's insurance (per year)</label>
+                <input class="money" type="number" id="insAnnual" min="0" step="50" value="2338" inputmode="numeric" />
+                <span class="hint">Auto-set at about 0.55% of the price — a typical Texas range. Edit it if you have a real quote.</span>
+              </div>
+              <div class="field">
+                <label for="hoaAnnual">HOA dues (per year)</label>
+                <input class="money" type="number" id="hoaAnnual" min="0" step="25" value="900" inputmode="numeric" />
+                <span class="hint">Most new DFW communities have an HOA. $0 if yours truly doesn't.</span>
+              </div>
+              <div class="field">
+                <label for="hoaTransfer">HOA transfer / resale fee</label>
+                <input class="money" type="number" id="hoaTransfer" min="0" step="25" value="350" inputmode="numeric" />
+              </div>
+              <div class="field">
+                <label for="hoaCapital">HOA capital contribution (move-in)</label>
+                <input class="money" type="number" id="hoaCapital" min="0" step="25" value="500" inputmode="numeric" />
+                <span class="hint">A one-time “welcome to the neighborhood” fee many new communities charge at closing.</span>
+              </div>
+              <div class="field">
+                <label for="earnest">Earnest money &amp; deposits already paid</label>
+                <input class="money" type="number" id="earnest" min="0" step="100" value="4250" inputmode="numeric" />
+                <span class="hint">Earnest money (often ~1%), option/design deposits — anything you've already handed the builder counts as a credit.</span>
+              </div>
+              <div class="field">
+                <label for="concessionPct">Builder credits / concessions</label>
+                <div class="inputrow">
+                  <input class="num" type="number" id="concessionPct" min="0" max="10" step="0.25" value="0" inputmode="decimal" />
+                  <span aria-hidden="true">% of price</span>
+                </div>
+                <span class="hint">Rate buydowns and closing-cost credits builders advertise. Leave at 0 until a builder puts a number in writing.</span>
+              </div>
+              <div class="field hidden" id="vaExemptField">
+                <div class="checkrow" style="padding:0;">
+                  <input type="checkbox" id="vaExempt" />
+                  <label for="vaExempt">
+                    <span class="clabel">VA funding fee exempt</span>
+                    <span class="chint">Veterans with a service-connected disability rating are typically exempt.</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Fine-tune the fees</legend>
+            <div class="grid2">
+              <div class="field">
+                <label for="origPct">Loan origination fee</label>
+                <div class="inputrow">
+                  <input class="num" type="number" id="origPct" min="0" max="3" step="0.125" value="0" inputmode="decimal" />
+                  <span aria-hidden="true">% of loan</span>
+                </div>
+                <span class="hint">0% is common with builder-preferred lenders; some lenders charge up to 1%.</span>
+              </div>
+              <div class="field">
+                <label for="underwriting">Underwriting fee</label>
+                <input class="money" type="number" id="underwriting" min="0" step="25" value="1095" inputmode="numeric" />
+              </div>
+              <div class="field">
+                <label for="processing">Processing fee</label>
+                <input class="money" type="number" id="processing" min="0" step="25" value="495" inputmode="numeric" />
+              </div>
+              <div class="field">
+                <label for="appraisal">Appraisal</label>
+                <input class="money" type="number" id="appraisal" min="0" step="25" value="550" inputmode="numeric" />
+              </div>
+              <div class="field">
+                <label for="creditReport">Credit report</label>
+                <input class="money" type="number" id="creditReport" min="0" step="5" value="85" inputmode="numeric" />
+              </div>
+              <div class="field">
+                <label for="floodCert">Flood certification</label>
+                <input class="money" type="number" id="floodCert" min="0" step="1" value="15" inputmode="numeric" />
+              </div>
+              <div class="field">
+                <label for="escrowFee">Escrow / settlement fee (your share)</label>
+                <input class="money" type="number" id="escrowFee" min="0" step="25" value="1200" inputmode="numeric" />
+                <span class="hint">What the title company charges to run the closing. Usually split with the builder/seller.</span>
+              </div>
+              <div class="field">
+                <label for="endorsements">Title endorsements</label>
+                <input class="money" type="number" id="endorsements" min="0" step="10" value="150" inputmode="numeric" />
+                <span class="hint">Add-ons to the lender's policy (survey, restrictions, minerals) — priced off state-set percentages of the policy.</span>
+              </div>
+              <div class="field">
+                <label for="recording">Recording fees</label>
+                <input class="money" type="number" id="recording" min="0" step="5" value="116" inputmode="numeric" />
+                <span class="hint">County charges to record the deed and deed of trust. Texas has <strong>no transfer tax</strong> — one less line item than most states.</span>
+              </div>
+              <div class="field">
+                <label for="prepaidDays">Days of prepaid interest</label>
+                <input class="num" type="number" id="prepaidDays" min="0" max="31" step="1" value="15" inputmode="numeric" />
+                <span class="hint">Interest from closing day to month-end. Close late in the month and this shrinks.</span>
+              </div>
+              <div class="field">
+                <label for="insEscrowMonths">Months of insurance collected into escrow</label>
+                <input class="num" type="number" id="insEscrowMonths" min="0" max="6" step="1" value="2" inputmode="numeric" />
+              </div>
+              <div class="field">
+                <label for="surveyFee">Survey (if you have to buy one)</label>
+                <input class="money" type="number" id="surveyFee" min="0" step="25" value="0" inputmode="numeric" />
+                <span class="hint">Builders usually supply the survey on new construction — leave at $0 unless yours doesn't.</span>
+              </div>
+            </div>
+          </fieldset>
+        </form>
+
+        <!-- ============ RESULTS ============ -->
+        <aside class="card results" aria-live="polite">
+          <h2>Your estimate</h2>
+          <div style="margin-top:14px;">
+            <div class="biglabel">Cash to close</div>
+            <div class="bignum" id="cashToClose">$0</div>
+            <p class="bigsub" id="cashSub">Down payment plus closing costs, minus what you've already paid and any credits.</p>
+          </div>
+          <div class="splitrows">
+            <div class="splitrow"><span>Down payment</span><span class="amt" id="rDown">$0</span></div>
+            <div class="splitrow"><span>Total closing costs</span><span class="amt" id="rCosts">$0</span></div>
+            <div class="splitrow credit"><span>Credits (deposits, builder, tax proration)</span><span class="amt" id="rCredits">−$0</span></div>
+            <div class="splitrow hidden" id="rFinancedRow"><span>Financed into the loan instead of paid in cash</span><span class="amt" id="rFinanced">$0</span></div>
+          </div>
+          <p class="bigsub" id="pctNote" style="margin-top:12px;"></p>
+
+          <div class="bar" id="costBar" role="img" aria-label="How the closing costs break down by category">
+            <span style="background:var(--bar-lender)" id="barLender"></span>
+            <span style="background:var(--bar-title)" id="barTitle"></span>
+            <span style="background:var(--bar-prepaid)" id="barPrepaid"></span>
+            <span style="background:var(--bar-gov)" id="barGov"></span>
+          </div>
+          <div class="barlegend">
+            <span><i style="background:var(--bar-lender)"></i>Lender fees</span>
+            <span><i style="background:var(--bar-title)"></i>Title &amp; closing</span>
+            <span><i style="background:var(--bar-prepaid)"></i>Prepaids &amp; escrows</span>
+            <span><i style="background:var(--bar-gov)"></i>HOA &amp; county</span>
+          </div>
+
+          <div class="monthly">
+            <div class="mhead">
+              <span class="biglabel">Estimated monthly payment</span>
+              <span class="mamt" id="monthlyAmt">$0</span>
+            </div>
+            <p id="monthlyNote"></p>
+          </div>
+
+          <div class="actions">
+            <button class="btn ghost" type="button" id="copyBtn">Copy my estimate</button>
+            <button class="btn ghost" type="button" id="dlBtn">Download summary</button>
+          </div>
+          <p class="hint" style="margin-top:12px;">Estimates only — your lender's official Loan Estimate and the title company's settlement statement are the numbers that count. Defaults reflect typical DFW new-build figures as of October 2026.</p>
+        </aside>
+      </div>
+
+      <!-- ============ BREAKDOWN ============ -->
+      <section class="card breakdown">
+        <h2>Every line item, in plain English</h2>
+        <p class="sub">No jargon without a translation. This is the same order these charges appear on a real settlement statement.</p>
+        <div id="breakdownGroups"></div>
+      </section>
+
+      <!-- ============ TEXAS NOTES ============ -->
+      <section class="notes">
+        <h2>Three Texas new-build traps this estimator protects you from</h2>
+        <p class="sub">These are the surprises that catch DFW new-build buyers off guard — usually after the contract is signed.</p>
+
+        <article class="note">
+          <div class="n">1</div>
+          <div>
+            <h3>The land-value tax trap</h3>
+            <p>When you close on a brand-new home, the county often hasn't assessed the finished house yet — so your lender may build your escrow on the <strong>land value alone</strong>. A year later the completed home hits the tax rolls, your escrow comes up short, and your monthly payment can jump by hundreds. Budget from day one using the <strong>full completed value</strong> toggle above, and treat any early “savings” as a reserve for that adjustment.</p>
+          </div>
+        </article>
+
+        <article class="note">
+          <div class="n">2</div>
+          <div>
+            <h3>MUD and PID districts hiding in the fine print</h3>
+            <p>Many new DFW subdivisions sit in a <strong>Municipal Utility District (MUD)</strong> or <strong>Public Improvement District (PID)</strong> that taxes you on top of the regular county, city, and school rates to pay for the neighborhood's roads and utilities. It can add <strong>0.5%–1.0%+ of your home's value every year</strong>. The builder must disclose it — ask for the district's tax rate in writing before you sign, then turn on the MUD/PID switch above to see the real number.</p>
+          </div>
+        </article>
+
+        <article class="note">
+          <div class="n">3</div>
+          <div>
+            <h3>“Free” incentives that steer your lender choice</h3>
+            <p>Builders offer closing-cost credits and rate buydowns — but often <strong>only if you use their preferred lender</strong>, whose rate or fees may quietly cost more than the credit is worth. Run this estimator both ways: once with the builder's credit, once with an outside lender at 0% concessions and a sharper rate. If the outside deal wins, you have real leverage to negotiate. And remember: in Texas the <strong>seller customarily pays the owner's title policy</strong> — if a builder's contract shifts it to you, that's a negotiable give-back worth thousands.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============ CTA ============ -->
+      <section class="cta">
+        <h2>Want this run with real builder numbers?</h2>
+        <p>Bring any builder worksheet — or just a community and floor plan you're eyeing — and we'll pressure-test it line by line: title policy, tax district, incentives, and whether the preferred lender's deal actually wins. Free, no pressure, about 30 minutes.</p>
+        <div class="actions" style="margin-top:0;">
+          <a class="btn primary" href="https://zcal.co/pattymaxinerealty" target="_blank" rel="noopener">Book a free strategy call</a>
+          <a class="btn ghost" href="tel:+19405358977">Call (940) 535-8977</a>
+        </div>
+      </section>
+
+      <footer>
+        <div class="rule"></div>
+        <p><strong>Patty Maxine Realty Group</strong> · Mesquite, Texas · Serving the Dallas–Fort Worth area · <a href="https://www.PattyMaxine.com" target="_blank" rel="noopener">www.PattyMaxine.com</a></p>
+        <p>LaTosha Letchaw, Texas Real Estate Broker, License #706083-B. Information About Brokerage Services (IABS) and the TREC Consumer Protection Notice are available on request and at pattymaxine.com.</p>
+        <p>This estimator is for educational purposes only and is not a Loan Estimate, a settlement statement, or a quote. Closing costs vary by lender, title company, county, and contract terms. Title insurance premiums are estimated from the Texas Department of Insurance promulgated rate table; your title company will calculate the exact premium. Property tax figures are estimates based on the rate and value basis you enter — actual taxes depend on the appraisal district's assessed value and any exemptions (file your homestead exemption after closing). Nothing here is tax, legal, or financial advice.</p>
+        <p>Equal Housing Opportunity. If you are already working with a licensed real estate broker, this is not intended as a solicitation.</p>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        var $ = function (id) { return document.getElementById(id); };
+        var state = { loanType: "conv", basis: "land" };
+        var touched = { down: false, earnest: false, ins: false, taxMonths: false };
+
+        var els = {};
+        ["price","priceRange","downPct","downAmt","rate","term","taxRate","closeMonth","landPct",
+         "taxEscrowMonths","mudRate","insAnnual","hoaAnnual","hoaTransfer","hoaCapital","earnest",
+         "concessionPct","origPct","underwriting","processing","appraisal","creditReport","floodCert",
+         "escrowFee","endorsements","recording","prepaidDays","insEscrowMonths","surveyFee",
+         "sellerPaysTitle","hasMud","vaExempt"].forEach(function (id) { els[id] = $(id); });
+
+        function num(el, fallback) {
+          var v = parseFloat(el.value);
+          return isNaN(v) || v < 0 ? (fallback || 0) : v;
+        }
+        function money(v) {
+          return "$" + Math.round(v).toLocaleString("en-US");
+        }
+        function moneySigned(v) {
+          return (v < 0 ? "−$" : "$") + Math.abs(Math.round(v)).toLocaleString("en-US");
+        }
+
+        /* Texas Dept. of Insurance promulgated owner's-policy basic premium.
+           Piecewise-linear through the published rate-table breakpoints. */
+        var TITLE_POINTS = [
+          [0, 0], [100000, 783], [200000, 1485], [300000, 2093], [400000, 2701],
+          [500000, 3309], [600000, 3917], [700000, 4525], [800000, 5133],
+          [900000, 5741], [1000000, 6349], [1500000, 8174], [2000000, 9999],
+          [5000000, 20949], [10000000, 39199], [15000000, 57449]
+        ];
+        function titlePremium(amount) {
+          if (amount <= 0) return 0;
+          for (var i = 1; i < TITLE_POINTS.length; i++) {
+            if (amount <= TITLE_POINTS[i][0]) {
+              var p0 = TITLE_POINTS[i - 1], p1 = TITLE_POINTS[i];
+              return p0[1] + (amount - p0[0]) * (p1[1] - p0[1]) / (p1[0] - p0[0]);
+            }
+          }
+          var last = TITLE_POINTS[TITLE_POINTS.length - 1];
+          return last[1] + (amount - last[0]) * 0.00365;
+        }
+        function suggestedTaxMonths(month) {
+          return Math.min(14, Math.max(2, 15 - month));
+        }
+
+        function compute() {
+          var price = Math.max(0, num(els.price));
+          /* Suggested defaults follow the price until the user overrides them. */
+          if (!touched.down) {
+            var dp = price * num(els.downPct) / 100;
+            els.downAmt.value = Math.round(dp);
+          }
+          if (!touched.earnest) els.earnest.value = Math.round(price * 0.01);
+          if (!touched.ins) els.insAnnual.value = Math.round(price * 0.0055 / 10) * 10;
+
+          var downPct = Math.min(100, num(els.downPct));
+          var down = Math.min(price, num(els.downAmt));
+          var loan = Math.max(0, price - down);
+          var rate = num(els.rate);
+          var termYears = parseInt(els.term.value, 10) || 30;
+          var ltv = price > 0 ? loan / price : 0;
+
+          /* ---- Taxes ---- */
+          var month = parseInt(els.closeMonth.value, 10) || 10;
+          if (!touched.taxMonths) els.taxEscrowMonths.value = suggestedTaxMonths(month);
+          var taxRatePct = num(els.taxRate) + (els.hasMud.checked ? num(els.mudRate) : 0);
+          var landBasis = state.basis === "land";
+          var basisValue = landBasis ? price * num(els.landPct) / 100 : price;
+          var taxAtClosingBasis = basisValue * taxRatePct / 100;         // what escrow is built on
+          var taxFullValue = price * taxRatePct / 100;                   // once the county catches up
+          var prorateCredit = taxFullValue * (month - 0.5) / 12;         // seller's share, Jan 1 → closing
+          var taxEscrow = taxAtClosingBasis / 12 * num(els.taxEscrowMonths);
+
+          /* ---- Insurance / HOA ---- */
+          var insAnnual = num(els.insAnnual);
+          var hoaAnnual = num(els.hoaAnnual);
+          var hoaPrepaid = hoaAnnual / 12 * 2;
+
+          /* ---- Loan-program fees ---- */
+          var govtFee = 0, govtName = "", govtNote = "", financed = 0;
+          var monthlyMI = 0, miNote = "";
+          if (state.loanType === "fha") {
+            govtFee = loan * 0.0175;
+            financed = govtFee;
+            govtName = "FHA upfront mortgage insurance (UFMIP)";
+            govtNote = "1.75% of the loan. Almost always rolled into the loan balance instead of paid in cash — it's counted in your financed total below, not your cash to close.";
+            var mipRate = ltv > 0.95 ? 0.0055 : 0.0050;
+            monthlyMI = loan * mipRate / 12;
+            miNote = " plus FHA monthly mortgage insurance";
+          } else if (state.loanType === "va") {
+            var ffRate = downPct >= 10 ? 0.0125 : (downPct >= 5 ? 0.0150 : 0.0215);
+            govtFee = els.vaExempt.checked ? 0 : loan * ffRate;
+            financed = govtFee;
+            govtName = "VA funding fee";
+            govtNote = els.vaExempt.checked
+              ? "You marked yourself exempt (service-connected disability), so the fee is $0."
+              : (ffRate * 100).toFixed(2) + "% of the loan at your down payment (first use). Usually financed into the loan rather than paid in cash — counted in your financed total below. VA loans have no monthly mortgage insurance.";
+          } else if (ltv > 0.80) {
+            var pmiRate = ltv > 0.95 ? 0.0085 : (ltv > 0.90 ? 0.0062 : 0.0042);
+            monthlyMI = loan * pmiRate / 12;
+            miNote = " plus private mortgage insurance (PMI) until you reach ~20% equity";
+          }
+
+          /* ---- Line items ---- */
+          var ownerPremium = titlePremium(price);
+          var sellerPays = els.sellerPaysTitle.checked;
+          var lenderFees = [
+            { name: "Loan origination fee", amt: loan * num(els.origPct) / 100, note: num(els.origPct) > 0 ? num(els.origPct) + "% of the loan amount." : "Set to 0% — common with builder-preferred lenders. If a lender quotes an origination fee, add it above." },
+            { name: "Underwriting fee", amt: num(els.underwriting), note: "The lender's charge for verifying your file and approving the loan." },
+            { name: "Processing fee", amt: num(els.processing), note: "Paperwork handling between application and closing." },
+            { name: "Appraisal", amt: num(els.appraisal), note: "An independent valuation of the finished home. New builds sometimes need a second “final inspection” visit — ask if that's included." },
+            { name: "Credit report", amt: num(els.creditReport), note: "What the lender pays to pull your credit file." },
+            { name: "Flood certification", amt: num(els.floodCert), note: "Confirms whether the home sits in a flood zone (which would require flood insurance)." }
+          ];
+          if (state.loanType !== "conv") {
+            lenderFees.push({ name: govtName, amt: govtFee, note: govtNote, tag: "Financed" });
+          }
+          var titleFees = [
+            { name: "Owner's title policy", amt: sellerPays ? 0 : ownerPremium, struck: sellerPays,
+              note: sellerPays
+                ? "Texas custom puts this on the seller/builder — the premium on this home would be " + money(ownerPremium) + ", and it's $0 to you. It's calculated from the Texas Department of Insurance rate table."
+                : "You unchecked the Texas custom, so this premium is on you. It's calculated from the Texas Department of Insurance rate table — the rate is set by the state, not negotiated." },
+            { name: "Lender's title policy", amt: 100, note: "Protects the lender's interest. Texas sets this at a flat $100 when it's issued at the same time as the owner's policy." },
+            { name: "Title endorsements", amt: num(els.endorsements), note: "Add-ons your lender requires on its policy (survey, restrictions, environmental). Priced as state-set percentages of the policy." },
+            { name: "Escrow / settlement fee (your share)", amt: num(els.escrowFee), note: "The title company's fee for running the closing and handling the money. Usually split with the builder/seller." }
+          ];
+          if (num(els.surveyFee) > 0) {
+            titleFees.push({ name: "Survey", amt: num(els.surveyFee), note: "You entered a survey cost — most builders include one with a new build." });
+          }
+          var prepaids = [
+            { name: "Prepaid interest (" + Math.round(num(els.prepaidDays)) + " days)", amt: rate > 0 ? loan * rate / 100 / 365 * num(els.prepaidDays) : 0, note: "Interest from closing day until the end of that month. Closing late in the month shrinks this." },
+            { name: "Homeowner's insurance — first year prepaid", amt: insAnnual, note: "Lenders collect the full first year of insurance at closing." },
+            { name: "Insurance escrow reserve (" + Math.round(num(els.insEscrowMonths)) + " months)", amt: insAnnual / 12 * num(els.insEscrowMonths), note: "A cushion so there's always money set aside when the next premium comes due." },
+            { name: "Property tax escrow (" + Math.round(num(els.taxEscrowMonths)) + " months)", amt: taxEscrow,
+              note: "Collected up front so the lender can pay the county when the bill comes due. Built on the " + (landBasis ? "land-only value" : "full completed value") + " — " + money(taxAtClosingBasis) + " a year at your " + taxRatePct.toFixed(2) + "% total rate." },
+            { name: "HOA dues prepaid (2 months)", amt: hoaPrepaid, note: "Most associations collect a couple of months ahead at closing." }
+          ];
+          var hoaGov = [
+            { name: "HOA transfer / resale fee", amt: num(els.hoaTransfer), note: "The association's charge for moving the account into your name." },
+            { name: "HOA capital contribution", amt: num(els.hoaCapital), note: "A one-time move-in contribution to the community's reserves — standard in new DFW subdivisions." },
+            { name: "County recording fees", amt: num(els.recording), note: "Recording the deed and deed of trust. Texas charges no real-estate transfer tax, which saves you thousands versus many states." }
+          ];
+
+          function sum(list) { return list.reduce(function (a, i) { return a + i.amt; }, 0); }
+          var lenderTotal = sum(lenderFees);
+          var titleTotal = sum(titleFees);
+          var prepaidTotal = sum(prepaids);
+          var hoaGovTotal = sum(hoaGov);
+          var totalCosts = lenderTotal + titleTotal + prepaidTotal + hoaGovTotal;
+
+          var concessions = price * num(els.concessionPct) / 100;
+          var creditsTotal = num(els.earnest) + concessions + prorateCredit;
+          var cashToClose = down + totalCosts - creditsTotal - financed;
+          if (cashToClose < 0) cashToClose = 0;
+
+          /* ---- Monthly payment ---- */
+          var r = rate / 100 / 12, n = termYears * 12;
+          var pi = r > 0 ? loan * r / (1 - Math.pow(1 + r, -n)) : (n > 0 ? loan / n : 0);
+          var monthlyTaxShown = taxFullValue / 12;
+          var monthlyTotal = pi + monthlyTaxShown + insAnnual / 12 + hoaAnnual / 12 + monthlyMI;
+
+          /* ---- Render summary ---- */
+          $("cashToClose").textContent = money(cashToClose);
+          $("rDown").textContent = money(down);
+          $("rCosts").textContent = money(totalCosts);
+          $("rCredits").textContent = "−" + money(creditsTotal);
+          $("rFinancedRow").classList.toggle("hidden", financed <= 0);
+          $("rFinanced").textContent = money(financed);
+          $("pctNote").textContent = "Closing costs come to about " + (price > 0 ? (totalCosts / price * 100).toFixed(1) : "0.0") +
+            "% of the price. On Texas new builds, 2%–4% is the normal band — much above that, ask what you're paying for.";
+          $("monthlyAmt").textContent = money(monthlyTotal);
+          $("monthlyNote").textContent = "Principal & interest of " + money(pi) + ", plus taxes at the full completed value (" +
+            money(monthlyTaxShown) + "/mo), insurance, and HOA" + miNote + ". Taxes shown at full value on purpose — that's the payment to budget for once the county assesses the finished home.";
+
+          var barTotal = Math.max(1, lenderTotal - financed + titleTotal + prepaidTotal + hoaGovTotal);
+          function setBar(id, v) { $(id).style.width = Math.max(0, v / barTotal * 100) + "%"; }
+          setBar("barLender", lenderTotal - financed);
+          setBar("barTitle", titleTotal);
+          setBar("barPrepaid", prepaidTotal);
+          setBar("barGov", hoaGovTotal);
+
+          /* ---- Render breakdown ---- */
+          var groups = [
+            { title: "Lender fees", total: lenderTotal, items: lenderFees },
+            { title: "Title & closing (title company)", total: titleTotal, items: titleFees },
+            { title: "Prepaids & escrow reserves", total: prepaidTotal, items: prepaids },
+            { title: "HOA & county charges", total: hoaGovTotal, items: hoaGov }
+          ];
+          var html = "";
+          groups.forEach(function (g) {
+            html += '<div class="group"><div class="grouphead"><h3>' + g.title + '</h3><span class="gtotal">' + money(g.total) + "</span></div>";
+            g.items.forEach(function (it) {
+              html += '<div class="line' + (it.struck ? " struck" : "") + '"><div><span class="lname">' + it.name + "</span>" +
+                (it.tag ? '<span class="tag">' + it.tag + "</span>" : "") +
+                '<span class="lnote">' + it.note + '</span></div><span class="lamt">' + money(it.amt) + "</span></div>";
+            });
+            html += "</div>";
+          });
+          html += '<div class="group"><div class="grouphead"><h3>Credits — money that lowers your check</h3><span class="gtotal" style="color:var(--good)">−' + money(creditsTotal) + "</span></div>";
+          html += '<div class="line credit"><div><span class="lname">Earnest money &amp; deposits already paid</span><span class="lnote">Already in the builder\'s hands — it comes off your cash to close.</span></div><span class="lamt">−' + money(num(els.earnest)) + "</span></div>";
+          html += '<div class="line credit"><div><span class="lname">Builder credits / concessions</span><span class="lnote">' + num(els.concessionPct) + '% of the price. Only count concessions a builder has put in writing.</span></div><span class="lamt">−' + money(concessions) + "</span></div>";
+          html += '<div class="line credit"><div><span class="lname">Seller tax proration credit</span><span class="lnote">Texas taxes are paid in arrears, so the builder/seller credits you for the part of the year before you owned the home (January 1 to your ' + els.closeMonth.options[els.closeMonth.selectedIndex].text + ' closing), calculated at the full completed value.</span></div><span class="lamt">−' + money(prorateCredit) + "</span></div>";
+          if (landBasis && taxFullValue > taxAtClosingBasis + 1) {
+            html += '<div class="line"><div><span class="lname">Heads-up: your escrow is built on the land value</span><span class="lnote">Taxes on the finished home run about <strong>' + money(taxFullValue) + '/yr</strong> versus ' + money(taxAtClosingBasis) + '/yr on the land value. Expect an escrow shortage and a higher payment once the county assesses the completed house — budget the difference from day one.</span></div><span class="lamt">' + money(taxFullValue - taxAtClosingBasis) + "/yr</span></div>";
+          }
+          html += "</div>";
+          $("breakdownGroups").innerHTML = html;
+
+          /* ---- Summary text for copy / download ---- */
+          var lines = [];
+          lines.push("NEW-BUILD CLOSING COST ESTIMATE — Patty Maxine Realty Group");
+          lines.push("Home price: " + money(price) + " | " + (state.loanType === "conv" ? "Conventional" : state.loanType.toUpperCase()) +
+            " loan, " + downPct + "% down, " + termYears + "-year term at " + rate + "%");
+          lines.push("Loan amount: " + money(loan));
+          lines.push("");
+          groups.forEach(function (g) {
+            lines.push(g.title.toUpperCase() + ": " + money(g.total));
+            g.items.forEach(function (it) { lines.push("  - " + it.name + ": " + money(it.amt)); });
+          });
+          lines.push("CREDITS: −" + money(creditsTotal) + " (deposits " + money(num(els.earnest)) + ", builder credits " + money(concessions) + ", tax proration " + money(prorateCredit) + ")");
+          if (financed > 0) lines.push("Financed into the loan (not paid in cash): " + money(financed));
+          lines.push("");
+          lines.push("Down payment: " + money(down));
+          lines.push("Total closing costs: " + money(totalCosts));
+          lines.push("ESTIMATED CASH TO CLOSE: " + money(cashToClose));
+          lines.push("ESTIMATED MONTHLY PAYMENT: " + money(monthlyTotal) + " (incl. taxes at full completed value, insurance, HOA" + (monthlyMI > 0 ? ", mortgage insurance" : "") + ")");
+          lines.push("");
+          lines.push("Estimate only — not a Loan Estimate or settlement statement. Prepared with the Patty Maxine Realty Group New-Build Closing Cost Estimator (Oct 2026 defaults).");
+          state.summaryText = lines.join("\n");
+        }
+
+        /* ---- Wiring ---- */
+        function onInput(e) {
+          var id = e.target.id;
+          if (id === "price" || id === "priceRange") {
+            els.priceRange.value = Math.min(1200000, Math.max(200000, num(els.price)));
+            if (id === "priceRange") els.price.value = els.priceRange.value;
+            if (touched.down && num(els.price) > 0) els.downPct.value = Math.round(num(els.downAmt) / num(els.price) * 1000) / 10;
+          }
+          if (id === "downAmt") { touched.down = true; if (num(els.price) > 0) els.downPct.value = Math.round(num(els.downAmt) / num(els.price) * 1000) / 10; }
+          if (id === "downPct") { touched.down = false; }
+          if (id === "earnest") touched.earnest = true;
+          if (id === "price" && touched.earnest) { /* keep user's earnest figure */ }
+          if (id === "insAnnual") touched.ins = true;
+          if (id === "taxEscrowMonths") touched.taxMonths = true;
+          if (id === "closeMonth") touched.taxMonths = false;
+          compute();
+          var dp = num(els.price) > 0 ? num(els.downAmt) / num(els.price) * 100 : 0;
+          $("downHint").textContent = dp.toFixed(1).replace(/\.0$/, "") + "% down on this price.";
+        }
+        document.querySelectorAll("#estimator input, #estimator select").forEach(function (el) {
+          el.addEventListener("input", onInput);
+          el.addEventListener("change", onInput);
+        });
+
+        function wireSegmented(selector, key, after) {
+          var btns = document.querySelectorAll(selector + " button");
+          btns.forEach(function (b) {
+            b.addEventListener("click", function () {
+              btns.forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+              b.setAttribute("aria-pressed", "true");
+              state[key] = b.getAttribute("data-loan") || b.getAttribute("data-basis");
+              if (after) after();
+              compute();
+            });
+          });
+        }
+        wireSegmented('[aria-label="Loan type"]', "loanType", function () {
+          $("vaExemptField").classList.toggle("hidden", state.loanType !== "va");
+        });
+        wireSegmented('[aria-label="Tax value basis"]', "basis", function () {
+          $("landPctField").classList.toggle("hidden", state.basis !== "land");
+        });
+        els.hasMud.addEventListener("change", function () {
+          $("mudField").classList.toggle("hidden", !els.hasMud.checked);
+          compute();
+        });
+        els.vaExempt.addEventListener("change", compute);
+        els.sellerPaysTitle.addEventListener("change", compute);
+
+        /* ---- Copy / download ---- */
+        var copyBtn = $("copyBtn");
+        copyBtn.addEventListener("click", function () {
+          function done() {
+            copyBtn.textContent = "Copied — paste it anywhere";
+            setTimeout(function () { copyBtn.textContent = "Copy my estimate"; }, 2400);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(state.summaryText).then(done, function () { fallback(); });
+          } else { fallback(); }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = state.summaryText;
+            ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand("copy"); done(); } catch (e) { copyBtn.textContent = "Copy didn't work here — use Download"; }
+            document.body.removeChild(ta);
+          }
+        });
+        $("dlBtn").addEventListener("click", function () {
+          var blob = new Blob([state.summaryText], { type: "text/plain" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url; a.download = "new-build-closing-cost-estimate.txt";
+          document.body.appendChild(a); a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+        });
+
+        compute();
+      })();
+    </script>
+  </body>
+</html>

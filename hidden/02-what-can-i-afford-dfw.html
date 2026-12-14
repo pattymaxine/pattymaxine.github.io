@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>What Can I Afford in DFW New Construction?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #FFFFFF;
+        --surface: #FFFFFF;
+        --surface-2: #F4F4F4;
+        --ink: #111111;
+        --muted: #4A4A4A;
+        --line: #DDDDDD;
+        --forest: #141414;
+        --forest-soft: #EFEFEF;
+        --gold: #C9A86A;
+        --gold-deep: #8A6D2F;
+        --clay: #8C8C8C;
+        --warn-bg: #F4F4F4;
+        --warn-ink: #111111;
+        --warn-line: #C9A86A;
+        --c-pi: #141414;
+        --c-tax: #C9A86A;
+        --c-ins: #9A9A9A;
+        --c-hoa: #6E6E6E;
+        --c-pmi: #B4552D;
+        --shadow: 0 10px 30px rgba(26, 26, 26, 0.08);
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121212;
+          --surface: #1D1D1D;
+          --surface-2: #292929;
+          --ink: #F5F5F5;
+          --muted: #B8B8B8;
+          --line: #3A3A3A;
+          --forest: #EDEDED;
+          --forest-soft: #2C2C2C;
+          --gold: #C9A86A;
+          --gold-deep: #E5E5E5;
+          --clay: #D9D9D9;
+          --warn-bg: #262626;
+          --warn-ink: #F5F5F5;
+          --warn-line: #C9A86A;
+          --c-pi: #EDEDED;
+          --c-tax: #C9A86A;
+          --c-ins: #D9D9D9;
+          --c-hoa: #9A9A9A;
+          --c-pmi: #D98A5F;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+          color-scheme: dark;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Header ---------- */
+      header.hero {
+        background: var(--forest);
+        color: #F7F7F7;
+        padding: 44px 0 40px;
+      }
+      @media (prefers-color-scheme: dark) {
+        header.hero { background: #1A1A1A; }
+      }
+      .brandline {
+        display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline;
+        font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase;
+        color: var(--gold); font-weight: 700; margin-bottom: 18px;
+      }
+      .brandline .dot { color: rgba(255,255,255,0.5); letter-spacing: 0; }
+      h1 {
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 800; font-size: clamp(1.9rem, 5vw, 3rem);
+        line-height: 1.12; margin: 0 0 14px; max-width: 22ch;
+      }
+      .hero p.lede { max-width: 62ch; margin: 0; color: rgba(255,255,255,0.88); font-size: 1.05rem; }
+      .hero .quickstats {
+        display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 24px;
+        font-size: 0.9rem; color: rgba(255,255,255,0.85);
+      }
+      .hero .quickstats strong { color: #fff; font-weight: 700; }
+
+      /* ---------- Tabs ---------- */
+      .tabs {
+        display: flex; gap: 6px; margin: 28px 0 0;
+        background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: 12px; padding: 6px;
+      }
+      .tabs button {
+        flex: 1; appearance: none; border: 0; cursor: pointer;
+        background: transparent; color: var(--muted);
+        font: inherit; font-weight: 700; font-size: 0.98rem;
+        padding: 12px 10px; border-radius: 8px;
+      }
+      .tabs button[aria-selected="true"] {
+        background: var(--surface); color: var(--ink);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+      }
+      .tabs button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+        outline: 3px solid var(--gold); outline-offset: 2px;
+      }
+
+      /* ---------- Layout ---------- */
+      .calc-grid {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 22px;
+        margin: 22px 0 8px; align-items: start;
+      }
+      @media (max-width: 860px) { .calc-grid { grid-template-columns: 1fr; } }
+      .card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 14px; padding: 24px; box-shadow: var(--shadow);
+      }
+      .card h2 {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 1.35rem; margin: 0 0 4px; font-weight: 700;
+      }
+      .card .sub { color: var(--muted); font-size: 0.92rem; margin: 0 0 18px; }
+
+      /* ---------- Fields ---------- */
+      .field { margin-bottom: 18px; }
+      .field:last-child { margin-bottom: 0; }
+      .field label, .field .flabel {
+        display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px;
+      }
+      .field .hint { font-weight: 400; color: var(--muted); font-size: 0.8rem; display: block; margin-top: 4px; }
+      .money-row { display: flex; gap: 10px; align-items: center; }
+      .money-input {
+        position: relative; flex: 1;
+      }
+      .money-input span {
+        position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+        color: var(--muted); font-weight: 600; pointer-events: none;
+      }
+      .money-input input {
+        width: 100%; font: inherit; font-weight: 700; font-size: 1.05rem;
+        padding: 11px 12px 11px 28px; border: 1.5px solid var(--line);
+        border-radius: 10px; background: var(--bg); color: var(--ink);
+      }
+      .pct-input input { padding-left: 12px; padding-right: 30px; }
+      .pct-input span { left: auto; right: 12px; }
+      input[type="range"] {
+        width: 100%; accent-color: var(--gold-deep); margin: 10px 0 2px; height: 28px;
+      }
+      .num-input {
+        width: 100%; font: inherit; font-weight: 700; font-size: 1.05rem;
+        padding: 11px 12px; border: 1.5px solid var(--line);
+        border-radius: 10px; background: var(--bg); color: var(--ink);
+      }
+      select.num-input { appearance: auto; }
+      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      @media (max-width: 480px) { .two-col { grid-template-columns: 1fr; } }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+      .chips button {
+        appearance: none; cursor: pointer; font: inherit; font-size: 0.85rem; font-weight: 600;
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--muted);
+        border-radius: 999px; padding: 6px 13px;
+      }
+      .chips button:hover { border-color: var(--gold); color: var(--ink); }
+
+      /* ---------- Results ---------- */
+      .total-payment { text-align: center; padding: 6px 0 2px; }
+      .total-payment .amount {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: clamp(2.4rem, 6vw, 3.2rem); font-weight: 800; line-height: 1;
+      }
+      .total-payment .per { color: var(--muted); font-weight: 600; margin-top: 6px; }
+      .donut-row { display: flex; gap: 20px; align-items: center; margin-top: 18px; flex-wrap: wrap; }
+      .donut-row svg { flex: 0 0 auto; }
+      .legend { flex: 1; min-width: 190px; }
+      .legend .row {
+        display: flex; align-items: baseline; gap: 10px;
+        padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 0.95rem;
+      }
+      .legend .row:last-child { border-bottom: 0; }
+      .legend .swatch { width: 12px; height: 12px; border-radius: 3px; flex: 0 0 auto; align-self: center; }
+      .legend .name { flex: 1; }
+      .legend .val { font-weight: 700; font-variant-numeric: tabular-nums; }
+      .mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+      .mini-stat { background: var(--surface-2); border-radius: 10px; padding: 12px 14px; }
+      .mini-stat .k { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+      .mini-stat .v { font-size: 1.15rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 2px; }
+      .mini-stat .n { font-size: 0.8rem; color: var(--muted); }
+
+      .afford-results { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 4px; }
+      @media (max-width: 480px) { .afford-results { grid-template-columns: 1fr; } }
+      .afford-box { border: 1.5px solid var(--line); border-radius: 12px; padding: 18px; text-align: center; }
+      .afford-box.featured { border-color: var(--gold); background: var(--forest-soft); }
+      .afford-box .k { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+      .afford-box .price { font-family: "Playfair Display", Georgia, serif; font-size: 2rem; font-weight: 800; margin: 6px 0 2px; }
+      .afford-box .n { font-size: 0.85rem; color: var(--muted); }
+
+      .warn {
+        background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn-ink);
+        border-radius: 12px; padding: 14px 16px; font-size: 0.92rem; margin-top: 18px;
+      }
+      .warn strong { font-weight: 800; }
+
+      /* ---------- Scenarios ---------- */
+      section.block { margin: 40px 0 0; }
+      section.block > h2 {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: clamp(1.5rem, 3.5vw, 2rem); margin: 0 0 6px; font-weight: 700;
+      }
+      section.block > p.intro { color: var(--muted); max-width: 68ch; margin: 0 0 20px; }
+      .scenario-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+      @media (max-width: 960px) { .scenario-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 520px) { .scenario-grid { grid-template-columns: 1fr; } }
+      .scenario {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 18px; box-shadow: var(--shadow);
+      }
+      .scenario.active { border: 2px solid var(--gold); }
+      .scenario .tag {
+        display: inline-block; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em;
+        text-transform: uppercase; background: var(--forest-soft); color: var(--forest);
+        padding: 4px 9px; border-radius: 999px; margin-bottom: 10px;
+      }
+      .scenario .pct { font-family: "Playfair Display", Georgia, serif; font-size: 1.7rem; font-weight: 800; line-height: 1; }
+      .scenario dl { margin: 14px 0 0; }
+      .scenario .line { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed var(--line); font-size: 0.9rem; }
+      .scenario .line:last-child { border-bottom: 0; }
+      .scenario dt { color: var(--muted); }
+      .scenario dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+      .scenario .big dd { font-size: 1.02rem; }
+      .scenario .note { font-size: 0.82rem; color: var(--muted); margin-top: 10px; }
+
+      /* ---------- Learn ---------- */
+      .learn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      @media (max-width: 860px) { .learn-grid { grid-template-columns: 1fr; } }
+      .learn {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px;
+      }
+      .learn h3 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 800; }
+      .learn p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+
+      /* ---------- CTA ---------- */
+      .cta {
+        margin: 44px 0 0; border-radius: 16px; padding: 32px 26px;
+        background: var(--forest); color: #F7F7F7; text-align: center;
+      }
+      @media (prefers-color-scheme: dark) { .cta { background: #1A1A1A; } }
+      .cta h2 { font-family: "Playfair Display", Georgia, serif; font-size: clamp(1.5rem, 3.5vw, 2.1rem); margin: 0 0 10px; }
+      .cta p { color: rgba(255,255,255,0.88); max-width: 56ch; margin: 0 auto 20px; }
+      .cta .buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+      .btn {
+        display: inline-block; text-decoration: none; font-weight: 800; font-size: 1rem;
+        padding: 14px 26px; border-radius: 10px;
+      }
+      .btn-gold { background: var(--gold); color: #1A1A1A; }
+      .btn-ghost { border: 1.5px solid rgba(255,255,255,0.55); color: #F7F7F7; }
+
+      footer { margin: 40px 0 48px; color: var(--muted); font-size: 0.82rem; }
+      footer .fine { border-top: 1px solid var(--line); padding-top: 18px; }
+      footer p { margin: 0 0 10px; max-width: 85ch; }
+      footer strong { color: var(--ink); }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <div class="brandline">
+          <span>Patty Maxine Realty Group</span>
+          <span class="dot">•</span>
+          <span>Buy · Invest · Sell</span>
+          <span class="dot">•</span>
+          <span>DFW New Construction</span>
+        </div>
+        <h1>What Can I Afford in DFW New Construction?</h1>
+        <p class="lede">
+          Run the real numbers before you fall in love with a model home. Enter a price — or start
+          from your income — and see the full monthly payment, what each down payment really costs
+          you, and how much cash you'll need at closing.
+        </p>
+        <div class="quickstats">
+          <span>Defaults use a <strong>1.58%</strong> DFW property tax estimate</span>
+          <span>Example rate <strong>7.40%</strong> — swap in your lender's quote</span>
+          <span>PMI, taxes, insurance &amp; HOA <strong>all included</strong></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="tabs" role="tablist" aria-label="Calculator mode">
+        <button type="button" role="tab" id="tab-price" aria-selected="true" aria-controls="panel-price">I have a home price in mind</button>
+        <button type="button" role="tab" id="tab-income" aria-selected="false" aria-controls="panel-income">Start from my income</button>
+      </div>
+
+      <!-- ============ PRICE MODE ============ -->
+      <div id="panel-price" role="tabpanel" aria-labelledby="tab-price">
+        <div class="calc-grid">
+          <div class="card">
+            <h2>Your new-build numbers</h2>
+            <p class="sub">Adjust anything — the payment updates as you type.</p>
+
+            <div class="field">
+              <label for="priceNum">Home price</label>
+              <div class="money-row">
+                <div class="money-input"><span>$</span><input type="number" id="priceNum" min="100000" max="2000000" step="1000" value="389000" inputmode="numeric" /></div>
+              </div>
+              <input type="range" id="priceRange" min="200000" max="900000" step="5000" value="389000" aria-label="Home price slider" />
+              <div class="chips" aria-label="Quick prices">
+                <button type="button" data-price="325000">$325K</button>
+                <button type="button" data-price="389000">$389K</button>
+                <button type="button" data-price="450000">$450K</button>
+                <button type="button" data-price="550000">$550K</button>
+                <button type="button" data-price="650000">$650K</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="downNum">Down payment</label>
+              <div class="money-row">
+                <div class="money-input pct-input"><input type="number" id="downNum" min="0" max="60" step="0.5" value="10" inputmode="decimal" /><span>%</span></div>
+                <div class="money-input"><span>$</span><input type="number" id="downDollars" min="0" step="500" value="38900" inputmode="numeric" aria-label="Down payment in dollars" /></div>
+              </div>
+              <input type="range" id="downRange" min="0" max="40" step="0.5" value="10" aria-label="Down payment percent slider" />
+              <span class="hint">Under 20% down usually means monthly PMI (mortgage insurance) until you reach 20% equity.</span>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="rateNum">Interest rate (%)</label>
+                <input class="num-input" type="number" id="rateNum" min="0" max="15" step="0.05" value="7.40" inputmode="decimal" />
+                <span class="hint">Example rate, Oct 2026. Builders often buy rates down — ask.</span>
+              </div>
+              <div class="field">
+                <label for="termSel">Loan term</label>
+                <select class="num-input" id="termSel">
+                  <option value="30" selected>30 years</option>
+                  <option value="20">20 years</option>
+                  <option value="15">15 years</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="taxNum">Property tax rate (%)</label>
+                <input class="num-input" type="number" id="taxNum" min="0" max="5" step="0.01" value="1.58" inputmode="decimal" />
+                <span class="hint">DFW average estimate. New communities in MUD/PID districts can run 2.2%–3%+.</span>
+              </div>
+              <div class="field">
+                <label for="insNum">Home insurance ($/mo)</label>
+                <input class="num-input" type="number" id="insNum" min="0" max="2000" step="10" value="260" inputmode="numeric" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="hoaNum">HOA dues ($/mo)</label>
+              <input class="num-input" type="number" id="hoaNum" min="0" max="1500" step="5" value="75" inputmode="numeric" />
+              <span class="hint">Most new DFW communities have an HOA — check the model home's disclosure sheet.</span>
+            </div>
+          </div>
+
+          <div class="card" aria-live="polite">
+            <h2>Your estimated monthly payment</h2>
+            <p class="sub">Everything in — not just principal &amp; interest.</p>
+            <div class="total-payment">
+              <div class="amount" id="totalPayment">$0</div>
+              <div class="per">per month, all-in</div>
+            </div>
+            <div class="donut-row">
+              <svg id="donut" width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="Payment breakdown chart"></svg>
+              <div class="legend" id="legend"></div>
+            </div>
+            <div class="mini-stats">
+              <div class="mini-stat">
+                <div class="k">Loan amount</div>
+                <div class="v" id="statLoan">$0</div>
+                <div class="n" id="statDownNote">after down payment</div>
+              </div>
+              <div class="mini-stat">
+                <div class="k">Est. cash to close</div>
+                <div class="v" id="statCash">$0</div>
+                <div class="n">down payment + ~2.5% closing costs</div>
+              </div>
+            </div>
+            <div class="warn" id="pmiWarn" hidden>
+              <strong>PMI is in this payment.</strong> With less than 20% down, you're paying mortgage
+              insurance every month. Compare the 20% scenario below — sometimes a builder credit toward
+              your down payment beats a rate buydown.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ INCOME MODE ============ -->
+      <div id="panel-income" role="tabpanel" aria-labelledby="tab-income" hidden>
+        <div class="calc-grid">
+          <div class="card">
+            <h2>Start from your paycheck</h2>
+            <p class="sub">Lenders qualify you on ratios. Here's the math they run — before they run it.</p>
+
+            <div class="field">
+              <label for="incNum">Gross monthly income (before taxes)</label>
+              <div class="money-input"><span>$</span><input type="number" id="incNum" min="0" step="100" value="8500" inputmode="numeric" /></div>
+              <span class="hint">Household total if you're buying together. $8,500/mo ≈ $102K/year.</span>
+            </div>
+
+            <div class="field">
+              <label for="debtNum">Other monthly debts</label>
+              <div class="money-input"><span>$</span><input type="number" id="debtNum" min="0" step="25" value="650" inputmode="numeric" /></div>
+              <span class="hint">Minimum payments only: car notes, credit cards, student loans. Not utilities or groceries.</span>
+            </div>
+
+            <div class="field">
+              <label for="cashNum">Cash saved for down payment</label>
+              <div class="money-input"><span>$</span><input type="number" id="cashNum" min="0" step="500" value="25000" inputmode="numeric" /></div>
+              <span class="hint">Keep your closing-cost money separate — budget roughly 2.5% of the price on top of this.</span>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="incRateNum">Interest rate (%)</label>
+                <input class="num-input" type="number" id="incRateNum" min="0" max="15" step="0.05" value="7.40" inputmode="decimal" />
+              </div>
+              <div class="field">
+                <label for="incTaxNum">Property tax rate (%)</label>
+                <input class="num-input" type="number" id="incTaxNum" min="0" max="5" step="0.01" value="1.58" inputmode="decimal" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card" aria-live="polite">
+            <h2>Your price range</h2>
+            <p class="sub">Two honest numbers: what feels comfortable, and what a lender may approve.</p>
+            <div class="afford-results">
+              <div class="afford-box featured">
+                <div class="k">Comfortable</div>
+                <div class="price" id="affordComfy">$0</div>
+                <div class="n">28% housing / 36% total debt ratios — room left to actually live</div>
+              </div>
+              <div class="afford-box">
+                <div class="k">Lender max</div>
+                <div class="price" id="affordMax">$0</div>
+                <div class="n">31% housing / 43% total debt ratios — approvable, but tight</div>
+              </div>
+            </div>
+            <div class="mini-stats">
+              <div class="mini-stat">
+                <div class="k">Comfortable payment budget</div>
+                <div class="v" id="budgetComfy">$0/mo</div>
+                <div class="n">all-in: P&amp;I, taxes, insurance, HOA, PMI</div>
+              </div>
+              <div class="mini-stat">
+                <div class="k">Max payment budget</div>
+                <div class="v" id="budgetMax">$0/mo</div>
+                <div class="n">before other debts are counted</div>
+              </div>
+            </div>
+            <div class="warn">
+              <strong>Approval ≠ affordable.</strong> Lenders don't budget for daycare, savings, or life.
+              The "comfortable" number is the one we'd shop with — then let builder incentives stretch it.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ SCENARIOS ============ -->
+      <section class="block" id="scenarios">
+        <h2>Down payment scenarios, side by side</h2>
+        <p class="intro">
+          Same house, four ways in. These update with the price, rate, and term you set above —
+          so you can see exactly what waiting to save more actually buys you, in dollars per month.
+        </p>
+        <div class="scenario-grid" id="scenarioGrid"></div>
+      </section>
+
+      <!-- ============ LEARN ============ -->
+      <section class="block">
+        <h2>Three things the model home won't tell you</h2>
+        <p class="intro">New construction math has fine print. Here's what to check before you sign a lot contract.</p>
+        <div class="learn-grid">
+          <div class="learn">
+            <h3>1. The tax rate can jump</h3>
+            <p>
+              A brand-new community's first tax bill is often based on the empty lot, not the finished
+              home. And MUD/PID districts — common in fast-growing DFW suburbs — add a second tax layer
+              that can push your real rate toward 3%. Ask for the total rate in writing.
+            </p>
+          </div>
+          <div class="learn">
+            <h3>2. Incentives have a best use</h3>
+            <p>
+              A builder's "$25K incentive" can go to a rate buydown, design upgrades, or closing costs —
+              and the same dollars are worth very different amounts in each spot. A buydown usually wins
+              on monthly payment; upgrades win on nothing but looks.
+            </p>
+          </div>
+          <div class="learn">
+            <h3>3. The builder's lender isn't your only option</h3>
+            <p>
+              Preferred-lender credits are real money, but so is shopping. Get one outside quote before
+              you commit — and remember, the builder's sales rep works for the builder. Your own agent
+              costs you nothing on new construction in most cases.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CTA ============ -->
+      <section class="cta">
+        <h2>Want these numbers run on a real community?</h2>
+        <p>
+          Bring a floor plan, a builder quote, or just a neighborhood you love. On a free strategy call,
+          we'll run your exact payment with that community's real tax rate, HOA, and current incentives —
+          and tell you straight if the deal works.
+        </p>
+        <div class="buttons">
+          <a class="btn btn-gold" href="https://zcal.co/pattymaxinerealty" target="_blank" rel="noopener">Book a Free Strategy Call</a>
+          <a class="btn btn-ghost" href="tel:+19405358977">Call (940) 535-8977</a>
+        </div>
+      </section>
+
+      <footer>
+        <div class="fine">
+          <p>
+            <strong>Estimates only — not a loan quote or an offer of credit.</strong> Payments are calculated
+            from the numbers you enter. The 7.40% example rate and 1.58% property tax figure are starting
+            points based on DFW market conditions in October 2026; your actual rate, taxes, insurance, HOA,
+            and PMI will vary by lender, community, credit profile, and loan program. PMI is estimated at
+            0.55% of the loan amount per year; FHA loans use a different mortgage insurance structure.
+            Closing costs are estimated at 2.5% of the purchase price. Always confirm figures with your
+            lender and the builder's disclosures before signing.
+          </p>
+          <p>
+            LaTosha Letchaw, Texas Real Estate Broker, License #706083-B · Patty Maxine Realty Group ·
+            Mesquite, TX, serving the Dallas–Fort Worth area. Equal Housing Opportunity.
+          </p>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+        var $ = function (id) { return document.getElementById(id); };
+        var money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+
+        function num(id, fallback) {
+          var v = parseFloat($(id).value);
+          return isNaN(v) ? fallback : v;
+        }
+        function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+        function monthlyPI(loan, annualRatePct, years) {
+          var r = annualRatePct / 100 / 12, n = years * 12;
+          if (loan <= 0) return 0;
+          if (r === 0) return loan / n;
+          var f = Math.pow(1 + r, n);
+          return loan * r * f / (f - 1);
+        }
+
+        // Full monthly breakdown for a given price/down structure.
+        function breakdown(price, downDollars, rate, term, taxRate, insMo, hoaMo) {
+          var loan = Math.max(0, price - downDollars);
+          var downPct = price > 0 ? (downDollars / price) * 100 : 0;
+          var pi = monthlyPI(loan, rate, term);
+          var tax = price * (taxRate / 100) / 12;
+          var pmi = (downPct < 20 && loan > 0) ? loan * 0.0055 / 12 : 0;
+          return {
+            down: downDollars, downPct: downPct, loan: loan,
+            pi: pi, tax: tax, ins: insMo, hoa: hoaMo, pmi: pmi,
+            total: pi + tax + insMo + hoaMo + pmi,
+            cashToClose: downDollars + price * 0.025
+          };
+        }
+
+        /* ---------- Tabs ---------- */
+        var tabPrice = $("tab-price"), tabIncome = $("tab-income");
+        var panelPrice = $("panel-price"), panelIncome = $("panel-income");
+        function selectTab(which) {
+          var priceActive = which === "price";
+          tabPrice.setAttribute("aria-selected", String(priceActive));
+          tabIncome.setAttribute("aria-selected", String(!priceActive));
+          panelPrice.hidden = !priceActive;
+          panelIncome.hidden = priceActive;
+          if (priceActive) { renderPrice(); } else { renderIncome(); renderScenarios(); }
+        }
+        tabPrice.addEventListener("click", function () { selectTab("price"); });
+        tabIncome.addEventListener("click", function () { selectTab("income"); });
+
+        /* ---------- Price mode ---------- */
+        var priceNum = $("priceNum"), priceRange = $("priceRange");
+        var downNum = $("downNum"), downRange = $("downRange"), downDollars = $("downDollars");
+
+        function syncDownFromPct() {
+          var price = num("priceNum", 0), pct = num("downNum", 0);
+          downDollars.value = Math.round(price * pct / 100);
+          downRange.value = pct;
+        }
+        function syncDownFromDollars() {
+          var price = num("priceNum", 0), d = num("downDollars", 0);
+          var pct = price > 0 ? (d / price) * 100 : 0;
+          downNum.value = Math.round(pct * 10) / 10;
+          downRange.value = clamp(pct, 0, 40);
+        }
+        priceNum.addEventListener("input", function () {
+          priceRange.value = clamp(num("priceNum", 0), 200000, 900000);
+          syncDownFromPct(); renderPrice(); renderScenarios();
+        });
+        priceRange.addEventListener("input", function () {
+          priceNum.value = priceRange.value;
+          syncDownFromPct(); renderPrice(); renderScenarios();
+        });
+        downNum.addEventListener("input", function () { syncDownFromPct(); renderPrice(); renderScenarios(); });
+        downRange.addEventListener("input", function () {
+          downNum.value = downRange.value; syncDownFromPct(); renderPrice(); renderScenarios();
+        });
+        downDollars.addEventListener("input", function () { syncDownFromDollars(); renderPrice(); renderScenarios(); });
+        ["rateNum", "termSel", "taxNum", "insNum", "hoaNum"].forEach(function (id) {
+          $(id).addEventListener("input", function () { renderPrice(); renderScenarios(); });
+          $(id).addEventListener("change", function () { renderPrice(); renderScenarios(); });
+        });
+        document.querySelectorAll("[data-price]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            priceNum.value = btn.getAttribute("data-price");
+            priceRange.value = btn.getAttribute("data-price");
+            syncDownFromPct(); renderPrice(); renderScenarios();
+          });
+        });
+
+        function cssVar(name) {
+          return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        }
+
+        function drawDonut(b) {
+          var parts = [
+            { key: "pi", label: "Principal & interest", value: b.pi, color: cssVar("--c-pi") },
+            { key: "tax", label: "Property taxes", value: b.tax, color: cssVar("--c-tax") },
+            { key: "ins", label: "Insurance", value: b.ins, color: cssVar("--c-ins") },
+            { key: "hoa", label: "HOA dues", value: b.hoa, color: cssVar("--c-hoa") },
+            { key: "pmi", label: "PMI (mortgage insurance)", value: b.pmi, color: cssVar("--c-pmi") }
+          ].filter(function (p) { return p.value > 0.5; });
+
+          var svg = $("donut"), C = 2 * Math.PI * 60, offset = 0, html = "";
+          html += '<circle cx="75" cy="75" r="60" fill="none" stroke="' + cssVar("--line") + '" stroke-width="20"/>';
+          parts.forEach(function (p) {
+            var frac = b.total > 0 ? p.value / b.total : 0;
+            var len = Math.max(0, frac * C - 2);
+            html += '<circle cx="75" cy="75" r="60" fill="none" stroke="' + p.color + '" stroke-width="20" ' +
+              'stroke-dasharray="' + len.toFixed(1) + ' ' + C.toFixed(1) + '" ' +
+              'stroke-dashoffset="' + (-offset).toFixed(1) + '" transform="rotate(-90 75 75)"/>';
+            offset += frac * C;
+          });
+          html += '<text x="75" y="71" text-anchor="middle" font-size="12" fill="' + cssVar("--muted") + '">monthly</text>';
+          html += '<text x="75" y="90" text-anchor="middle" font-size="15" font-weight="800" fill="' + cssVar("--ink") + '">' + money.format(b.total) + '</text>';
+          svg.innerHTML = html;
+
+          $("legend").innerHTML = parts.map(function (p) {
+            return '<div class="row"><span class="swatch" style="background:' + p.color + '"></span>' +
+              '<span class="name">' + p.label + '</span><span class="val">' + money.format(p.value) + '</span></div>';
+          }).join("");
+        }
+
+        function renderPrice() {
+          var price = num("priceNum", 0);
+          var b = breakdown(price, num("downDollars", 0), num("rateNum", 0),
+            parseInt($("termSel").value, 10), num("taxNum", 0), num("insNum", 0), num("hoaNum", 0));
+          $("totalPayment").textContent = money.format(b.total);
+          $("statLoan").textContent = money.format(b.loan);
+          $("statDownNote").textContent = "after " + money.format(b.down) + " down (" + (Math.round(b.downPct * 10) / 10) + "%)";
+          $("statCash").textContent = money.format(b.cashToClose);
+          $("pmiWarn").hidden = !(b.pmi > 0);
+          drawDonut(b);
+        }
+
+        /* ---------- Scenarios ---------- */
+        var SCENARIOS = [
+          { pct: 3.5, tag: "FHA minimum", note: "Lowest cash in. FHA mortgage insurance applies — ask how it comes off (on FHA, often only by refinancing)." },
+          { pct: 5, tag: "Conventional low-down", note: "A common first step up: a little more in, PMI a little cheaper than FHA's structure for strong credit." },
+          { pct: 10, tag: "Middle path", note: "Halves the PMI years vs. 3.5% down in many cases and trims the payment without draining savings." },
+          { pct: 20, tag: "No PMI", note: "No mortgage insurance at all, and the strongest file for rate pricing. The benchmark to compare against." }
+        ];
+        function renderScenarios() {
+          var price = num("priceNum", 0), rate = num("rateNum", 0);
+          var term = parseInt($("termSel").value, 10), tax = num("taxNum", 0);
+          var ins = num("insNum", 0), hoa = num("hoaNum", 0);
+          var currentPct = price > 0 ? (num("downDollars", 0) / price) * 100 : 0;
+          $("scenarioGrid").innerHTML = SCENARIOS.map(function (s) {
+            var b = breakdown(price, price * s.pct / 100, rate, term, tax, ins, hoa);
+            var active = Math.abs(currentPct - s.pct) < 0.26 ? " active" : "";
+            return '<article class="scenario' + active + '">' +
+              '<span class="tag">' + s.tag + '</span>' +
+              '<div class="pct">' + s.pct + '% down</div>' +
+              '<dl>' +
+              '<div class="line"><dt>Down payment</dt><dd>' + money.format(b.down) + '</dd></div>' +
+              '<div class="line"><dt>Loan amount</dt><dd>' + money.format(b.loan) + '</dd></div>' +
+              '<div class="line"><dt>Monthly PMI</dt><dd>' + (b.pmi > 0 ? money.format(b.pmi) : "None") + '</dd></div>' +
+              '<div class="line big"><dt>Monthly payment</dt><dd>' + money.format(b.total) + '</dd></div>' +
+              '<div class="line big"><dt>Cash to close*</dt><dd>' + money.format(b.cashToClose) + '</dd></div>' +
+              '</dl><p class="note">' + s.note + '</p></article>';
+          }).join("") +
+          '<p style="grid-column:1/-1;color:var(--muted);font-size:0.82rem;margin:2px 0 0">*Cash to close = down payment + estimated closing costs at 2.5% of price. Builder credits can reduce the closing-cost portion — sometimes to near zero.</p>';
+        }
+
+        /* ---------- Income mode ---------- */
+        ["incNum", "debtNum", "cashNum", "incRateNum", "incTaxNum"].forEach(function (id) {
+          $(id).addEventListener("input", renderIncome);
+        });
+
+        // Largest price whose all-in payment fits the budget, given fixed cash down.
+        function maxPriceFor(budget, cashDown, rate, taxRate) {
+          if (budget <= 0) return 0;
+          var lo = cashDown, hi = 3000000, mid, b;
+          for (var i = 0; i < 50; i++) {
+            mid = (lo + hi) / 2;
+            b = breakdown(mid, Math.min(cashDown, mid), rate, 30, taxRate, 260, 75);
+            if (b.total <= budget) { lo = mid; } else { hi = mid; }
+          }
+          return Math.floor(lo / 500) * 500;
+        }
+
+        function renderIncome() {
+          var inc = num("incNum", 0), debts = num("debtNum", 0), cash = num("cashNum", 0);
+          var rate = num("incRateNum", 0), tax = num("incTaxNum", 0);
+          var comfyBudget = Math.max(0, Math.min(inc * 0.28, inc * 0.36 - debts));
+          var maxBudget = Math.max(0, Math.min(inc * 0.31, inc * 0.43 - debts));
+          $("budgetComfy").textContent = money.format(comfyBudget) + "/mo";
+          $("budgetMax").textContent = money.format(maxBudget) + "/mo";
+          $("affordComfy").textContent = money.format(maxPriceFor(comfyBudget, cash, rate, tax));
+          $("affordMax").textContent = money.format(maxPriceFor(maxBudget, cash, rate, tax));
+        }
+
+        /* ---------- Init ---------- */
+        if (window.matchMedia) {
+          var mq = window.matchMedia("(prefers-color-scheme: dark)");
+          if (mq.addEventListener) { mq.addEventListener("change", renderPrice); }
+        }
+        syncDownFromPct();
+        renderPrice();
+        renderScenarios();
+        renderIncome();
+      })();
+    </script>
+  </body>
+</html>

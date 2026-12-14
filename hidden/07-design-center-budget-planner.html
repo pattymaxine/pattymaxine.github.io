@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Design Center Budget Planner — Patty Maxine Realty Group</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #FFFFFF;
+        --surface: #FFFFFF;
+        --surface-2: #F4F4F4;
+        --ink: #111111;
+        --ink-soft: #1A1A1A;
+        --ink-faint: #595959;
+        --line: #E3E3E3;
+        --forest: #141414;
+        --forest-ink: #FFFFFF;
+        --gold: #C9A86A;
+        --gold-deep: #8A6D2F;
+        --good: #2E6B34;
+        --good-bg: #EFEFEF;
+        --warn: #8A5E0B;
+        --warn-bg: #FFFFFF;
+        --bad: #9C2B1E;
+        --bad-bg: #FFFFFF;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101010;
+          --surface: #1A1A1A;
+          --surface-2: #242424;
+          --ink: #F5F5F5;
+          --ink-soft: #E2E2E2;
+          --ink-faint: #A8A8A8;
+          --line: #333333;
+          --forest: #262626;
+          --forest-ink: #FFFFFF;
+          --gold: #C9A86A;
+          --gold-deep: #D9BC7F;
+          --good: #8FCB93;
+          --good-bg: #1F2A1F;
+          --warn: #E3B341;
+          --warn-bg: #2B2716;
+          --bad: #F09A8D;
+          --bad-bg: #33201C;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Jost", system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+      }
+      h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; font-weight: 600; line-height: 1.15; margin: 0; }
+      button, input, select { font: inherit; color: inherit; }
+      :focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 2px; }
+
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 72px; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 44px 0 8px; max-width: 760px; }
+      .hero .brand-line {
+        font-size: 0.82rem; letter-spacing: 0.18em; text-transform: uppercase;
+        color: var(--gold-deep); font-weight: 600; margin: 0 0 14px;
+      }
+      .hero h1 { font-size: clamp(2.1rem, 5.4vw, 3.3rem); }
+      .hero h1 em { font-style: italic; color: var(--gold-deep); }
+      .hero p.lede { font-size: 1.13rem; color: var(--ink-soft); margin: 18px 0 0; max-width: 640px; }
+      .hero .stat-row { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 22px; }
+      .hero .stat-row div { font-size: 0.95rem; color: var(--ink-faint); }
+      .hero .stat-row strong { display: block; font-family: "Playfair Display", serif; font-size: 1.5rem; color: var(--ink); }
+
+      /* ---------- Budget setup ---------- */
+      .setup {
+        margin-top: 30px; background: var(--forest); color: var(--forest-ink);
+        border-radius: var(--radius); padding: 24px 26px; box-shadow: var(--shadow);
+      }
+      .setup h2 { font-size: 1.35rem; margin-bottom: 4px; }
+      .setup p { margin: 0 0 18px; opacity: 0.85; font-size: 0.98rem; }
+      .setup-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .setup label { display: block; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; margin-bottom: 6px; opacity: 0.9; }
+      .setup input {
+        width: 100%; padding: 11px 12px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.35);
+        background: rgba(255,255,255,0.1); color: inherit; font-size: 1.1rem;
+      }
+      .setup input::placeholder { color: rgba(255,255,255,0.55); }
+      .setup .hint { font-size: 0.85rem; opacity: 0.75; margin-top: 6px; text-transform: none; letter-spacing: 0; font-weight: 400; }
+      @media (prefers-color-scheme: dark) {
+        .setup input { border-color: rgba(255,255,255,0.25); }
+      }
+
+      /* ---------- Sticky summary ---------- */
+      .summary {
+        position: sticky; top: 10px; z-index: 20;
+        margin-top: 22px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 20px 14px;
+      }
+      .summary-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 26px; }
+      .summary .big { font-family: "Playfair Display", serif; font-size: 1.9rem; font-weight: 700; }
+      .summary .of { color: var(--ink-faint); font-size: 1rem; }
+      .summary .remaining { margin-left: auto; text-align: right; }
+      .summary .remaining .amt { font-family: "Playfair Display", serif; font-size: 1.4rem; font-weight: 700; }
+      .summary .remaining .lbl, .summary .split span { font-size: 0.8rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-faint); font-weight: 600; }
+      .meter { height: 10px; border-radius: 99px; background: var(--surface-2); margin: 12px 0 10px; overflow: hidden; }
+      .meter > div { height: 100%; width: 0%; border-radius: 99px; background: var(--good); transition: width 0.35s ease, background 0.35s ease; }
+      .meter.tight > div { background: var(--warn); }
+      .meter.over > div { background: var(--bad); }
+      .summary .split { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 0.95rem; }
+      .summary .split b { font-weight: 600; }
+      .verdict { margin-top: 10px; padding: 10px 14px; border-radius: 9px; font-size: 0.98rem; background: var(--good-bg); color: var(--good); display: none; }
+      .verdict.show { display: block; }
+      .verdict.tight { background: var(--warn-bg); color: var(--warn); }
+      .verdict.over { background: var(--bad-bg); color: var(--bad); }
+      .verdict p { margin: 0; }
+      .verdict ul { margin: 8px 0 2px; padding-left: 20px; }
+      .verdict .cut-title { font-weight: 600; }
+
+      .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; align-items: center; }
+      .toolbar .spacer { flex: 1; }
+      .btn {
+        border: 1px solid var(--line); background: var(--surface); border-radius: 99px;
+        padding: 9px 18px; cursor: pointer; font-weight: 500; font-size: 0.95rem;
+      }
+      .btn:hover { border-color: var(--gold); }
+      .btn.primary { background: var(--forest); color: var(--forest-ink); border-color: var(--forest); }
+      .btn.gold { background: var(--gold); color: #1A1A1A; border-color: var(--gold); font-weight: 600; }
+      .toggle { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; font-size: 0.95rem; font-weight: 500; }
+      .toggle input { width: 19px; height: 19px; accent-color: var(--forest); cursor: pointer; }
+
+      /* ---------- Step 2 heading ---------- */
+      .step2-head { margin-top: 38px; }
+      .step2-head h2 { font-size: 1.8rem; margin-bottom: 6px; }
+      .step2-head p { color: var(--ink-soft); margin: 0; max-width: 680px; }
+
+      /* ---------- Categories ---------- */
+      .cat {
+        margin-top: 26px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); overflow: hidden;
+      }
+      .cat-head {
+        display: flex; align-items: baseline; gap: 14px; padding: 20px 24px 6px; flex-wrap: wrap;
+      }
+      .cat-head h2 { font-size: 1.45rem; }
+      .cat-head .cat-note { color: var(--ink-faint); font-size: 0.95rem; flex: 1; min-width: 220px; }
+      .cat-head .cat-sub { font-family: "Playfair Display", serif; font-size: 1.25rem; font-weight: 700; white-space: nowrap; }
+      .cat-head .cat-sub small { font-family: "Jost", sans-serif; font-weight: 400; font-size: 0.82rem; color: var(--ink-faint); display: block; text-align: right; }
+      .items { padding: 8px 12px 14px; }
+      .item {
+        display: grid; grid-template-columns: auto 1fr auto; gap: 6px 14px; align-items: center;
+        padding: 12px 12px; border-radius: 10px;
+      }
+      .item + .item { border-top: 1px solid var(--line); }
+      .item:hover { background: var(--surface-2); }
+      .item input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--forest); cursor: pointer; margin: 0; }
+      .item .name { font-weight: 500; }
+      .item .note { display: block; font-weight: 400; font-size: 0.88rem; color: var(--ink-faint); margin-top: 1px; }
+      .item .controls { display: flex; align-items: center; gap: 10px; }
+      .prio { display: inline-flex; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; }
+      .prio button {
+        border: 0; background: transparent; padding: 6px 12px; cursor: pointer; font-size: 0.85rem; font-weight: 500; color: var(--ink-faint);
+      }
+      .prio button.on-must { background: var(--forest); color: var(--forest-ink); }
+      .prio button.on-nice { background: var(--gold); color: #1A1A1A; }
+      .price { display: inline-flex; align-items: center; gap: 2px; font-size: 1rem; }
+      .price input {
+        width: 92px; padding: 7px 8px; border: 1px solid var(--line); border-radius: 8px;
+        background: var(--bg); text-align: right; font-weight: 600;
+      }
+      .item.unchecked .name, .item.unchecked .note { opacity: 0.62; }
+      body.must-only .item.is-nice.checked { opacity: 0.45; }
+      @media (max-width: 640px) {
+        .item { grid-template-columns: auto 1fr; }
+        .item .controls { grid-column: 2; flex-wrap: wrap; }
+        .setup-grid { grid-template-columns: 1fr; }
+        .summary .remaining { margin-left: 0; text-align: left; }
+      }
+
+      /* ---------- Rules ---------- */
+      .rules { margin-top: 40px; }
+      .rules > h2 { font-size: 1.8rem; margin-bottom: 6px; }
+      .rules > p { color: var(--ink-soft); margin: 0 0 20px; max-width: 640px; }
+      .rule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+      .rule { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
+      .rule .num { font-family: "Playfair Display", serif; font-style: italic; color: var(--gold-deep); font-size: 1.3rem; }
+      .rule h3 { font-size: 1.12rem; margin: 6px 0 6px; font-family: "Jost", sans-serif; font-weight: 600; }
+      .rule p { margin: 0; font-size: 0.95rem; color: var(--ink-soft); }
+
+      /* ---------- CTA / footer ---------- */
+      .cta {
+        margin-top: 44px; background: var(--forest); color: var(--forest-ink);
+        border-radius: var(--radius); padding: 34px 30px; text-align: center;
+      }
+      .cta h2 { font-size: 1.9rem; margin-bottom: 10px; }
+      .cta p { margin: 0 auto 22px; max-width: 560px; opacity: 0.88; }
+      .cta .btn { font-size: 1.02rem; padding: 13px 28px; }
+      footer { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--ink-faint); }
+      footer p { margin: 0 0 8px; }
+      .toast {
+        position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px);
+        background: var(--ink); color: var(--bg); padding: 11px 22px; border-radius: 99px;
+        font-size: 0.95rem; opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; z-index: 50;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      @media (prefers-reduced-motion: reduce) {
+        .meter > div, .toast { transition: none; }
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="hero">
+        <p class="brand-line">Patty Maxine Realty Group · New-Build Buyer Series</p>
+        <h1>Walk into the design studio with a plan — <em>not a panic.</em></h1>
+        <p class="lede">
+          The design center is where new-build budgets quietly blow up: beautiful samples, a ticking
+          appointment clock, and prices revealed one upgrade at a time. Build your upgrade list here
+          first — every pick priced, prioritized, and totaled — so the studio works from
+          <strong>your</strong> list, not theirs.
+        </p>
+        <div class="stat-row">
+          <div><strong>$30,000</strong> the amount buyers commonly overspend at the studio, unplanned</div>
+          <div><strong>50%</strong> a common builder cap on upgrades rolled into the loan — check yours</div>
+          <div><strong>2 hours</strong> a typical design appointment. Not enough time to decide $30K of choices cold</div>
+        </div>
+      </header>
+
+      <section class="setup" aria-labelledby="setup-h">
+        <h2 id="setup-h">Step 1 — Set your upgrade budget</h2>
+        <p>Decide the ceiling before you see a single sample. Everything below measures itself against this number.</p>
+        <div class="setup-grid">
+          <div>
+            <label for="budget">Total upgrade budget ($)</label>
+            <input id="budget" type="number" min="0" step="500" value="30000" inputmode="numeric" />
+            <div class="hint">Your hard ceiling for the studio — not a starting point.</div>
+          </div>
+          <div>
+            <label for="homeprice">Home base price ($, optional)</label>
+            <input id="homeprice" type="number" min="0" step="1000" placeholder="e.g. 420000" inputmode="numeric" />
+            <div class="hint">Adds a “% of home price” reality check to your total.</div>
+          </div>
+          <div>
+            <label for="contingency">Safety cushion (%)</label>
+            <input id="contingency" type="number" min="0" max="30" step="1" value="10" inputmode="numeric" />
+            <div class="hint">Held back for price changes between contract and appointment.</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="summary" role="region" aria-label="Budget summary">
+        <div class="summary-top">
+          <div>
+            <span class="big" id="sum-total">$0</span>
+            <span class="of">of <span id="sum-budget">$30,000</span> budget</span>
+          </div>
+          <div class="remaining">
+            <div class="amt" id="sum-remaining">$30,000</div>
+            <div class="lbl" id="sum-remaining-lbl">left to spend</div>
+          </div>
+        </div>
+        <div class="meter" id="meter"><div id="meter-fill"></div></div>
+        <div class="split">
+          <span>Must-haves <b id="sum-must">$0</b></span>
+          <span>Nice-to-haves <b id="sum-nice">$0</b></span>
+          <span>Safety cushion <b id="sum-cushion">$0</b></span>
+          <span id="sum-pct-wrap" style="display:none">Upgrades = <b id="sum-pct">0%</b> of home price</span>
+        </div>
+        <div class="verdict" id="verdict" role="status"></div>
+        <div class="toolbar">
+          <label class="toggle"><input type="checkbox" id="must-only" /> Must-haves only view</label>
+          <span class="spacer"></span>
+          <button class="btn" id="btn-popular" type="button">Load popular picks</button>
+          <button class="btn" id="btn-clear" type="button">Clear all</button>
+          <button class="btn gold" id="btn-download" type="button">Download my plan</button>
+          <button class="btn" id="btn-copy" type="button">Copy summary</button>
+        </div>
+      </div>
+
+      <section class="step2-head" aria-labelledby="step2-h">
+        <h2 id="step2-h">Step 2 — Build your upgrade list</h2>
+        <p>
+          Check what you want, tag each pick as a must-have or a nice-to-have, and edit any price to match
+          your builder's price book. The summary above keeps score as you go — it sticks to the top of the
+          screen while you work.
+        </p>
+      </section>
+
+      <main id="categories" aria-label="Upgrade categories"></main>
+
+      <section class="rules" aria-labelledby="rules-h">
+        <h2 id="rules-h">Step 3 — Five rules for studio day</h2>
+        <p>The planner handles the math. These handle the pressure.</p>
+        <div class="rule-grid">
+          <div class="rule">
+            <div class="num">No. 1</div>
+            <h3>Structural first, pretty later</h3>
+            <p>Ceiling height, extra rooms, garage space, and window placement are decided at contract and can never be added after framing. Spend design-center money knowing the bones are already right.</p>
+          </div>
+          <div class="rule">
+            <div class="num">No. 2</div>
+            <h3>Ask what the builder charges vs. a contractor later</h3>
+            <p>Some upgrades (lighting fixtures, closet systems, hardware) are cheaper to do after closing. Others (flooring, tile, electrical) cost far more to retrofit. Upgrade the painful-to-change, defer the easy.</p>
+          </div>
+          <div class="rule">
+            <div class="num">No. 3</div>
+            <h3>Watch the appraisal gap</h3>
+            <p>Upgrades rolled into your loan still have to appraise. If the home appraises at base value, the upgrade overage can come out of your pocket at closing. Keep total upgrades near or under 10–15% of base price unless you're prepared to cover a gap.</p>
+          </div>
+          <div class="rule">
+            <div class="num">No. 4</div>
+            <h3>Never decide under the sample lights</h3>
+            <p>Studio lighting flatters everything. Take photos of your finalists, sleep on anything over $1,000, and use the must-haves-only view above to see what your plan looks like stripped to essentials.</p>
+          </div>
+          <div class="rule">
+            <div class="num">No. 5</div>
+            <h3>Get every price in writing before you sign the selections sheet</h3>
+            <p>Verbal “around two thousand” becomes $3,400 on the change order. Your downloaded plan is your checklist — if it isn't on the builder's sheet at the agreed price, it doesn't get signed.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta">
+        <h2>Bringing this plan to a builder?</h2>
+        <p>
+          Bring an agent with you — on most DFW new builds, the builder pays your buyer's agent, and having
+          one in the room changes how the design studio conversation goes. Book a free strategy call and we'll
+          review your plan, your contract, and your community before your appointment.
+        </p>
+        <a class="btn gold" href="https://zcal.co/pattymaxinerealty" target="_blank" rel="noopener">Book a Free Strategy Call</a>
+      </section>
+
+      <footer>
+        <p>
+          Prices shown are planning estimates for typical DFW-area builder design centers, provided so you can
+          budget before your appointment. Every builder prices differently — your builder's current price book
+          is the final word, and you can edit every price on this page to match it.
+        </p>
+        <p>
+          Patty Maxine Realty Group · Mesquite, TX, serving the DFW metroplex ·
+          LaTosha Letchaw, Texas Real Estate Broker, License #706083-B ·
+          <a href="https://www.PattyMaxine.com" target="_blank" rel="noopener">www.PattyMaxine.com</a>
+        </p>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      var CATEGORIES = [
+        {
+          id: "structural", title: "Structural Options",
+          note: "Decided at contract — impossible or impractical to change later. These get first claim on the budget.",
+          items: [
+            { name: "Taller ceilings (10-ft first floor)", note: "Changes how the whole home feels; cannot be retrofitted.", price: 3900 },
+            { name: "Extra bedroom / study conversion", note: "Flex room framed as a true bedroom with closet and door.", price: 4500 },
+            { name: "3-car garage or garage extension", note: "Storage and resale value; far cheaper now than any addition later.", price: 5800 },
+            { name: "Bay windows / additional windows", note: "Natural light is a structural decision, not a décor one.", price: 1600 },
+            { name: "Jack-and-Jill bathroom add", note: "Shared bath between secondary bedrooms — a favorite at resale.", price: 3300 }
+          ]
+        },
+        {
+          id: "kitchen", title: "Kitchen",
+          note: "Where the studio makes its money. Countertops and cabinets are worth pricing here first.",
+          items: [
+            { name: "Quartz or granite countertop upgrade", note: "Above the included level — the single most-touched surface in the home.", price: 4800 },
+            { name: "Cabinet upgrade (painted / shaker, soft-close)", note: "Cabinet boxes are painful to replace later; doors and finish even more so.", price: 3400 },
+            { name: "Oversized island or waterfall edge", note: "Adds seating and prep space; confirm it doesn't crowd the walkway.", price: 2600 },
+            { name: "Full-height tile backsplash", note: "Included options often stop at 4 inches — full height changes the whole wall.", price: 1900 },
+            { name: "Farmhouse / workstation sink + faucet upgrade", note: "Used every day; a quality sink outlasts trendier picks.", price: 850 },
+            { name: "Under-cabinet lighting", note: "Cheap at build time, annoying to wire later.", price: 650 }
+          ]
+        },
+        {
+          id: "flooring", title: "Flooring",
+          note: "Priced per square foot at the studio — bring your plan's square footage so the math is honest.",
+          items: [
+            { name: "Luxury vinyl plank throughout main level", note: "Waterproof and kid/pet-proof; the most popular DFW upgrade right now.", price: 5200 },
+            { name: "Real hardwood in living areas", note: "Premium feel and resale story — confirm the moisture warranty in Texas humidity.", price: 7800 },
+            { name: "Upgraded carpet + premium pad upstairs", note: "The pad matters more than the carpet. Never accept the base pad.", price: 2400 },
+            { name: "Large-format tile in wet areas", note: "Bigger tile, fewer grout lines, easier cleaning in baths and laundry.", price: 1600 },
+            { name: "Wood stair treads / stair runner", note: "Stairs are the first thing guests see from the entry.", price: 1100 }
+          ]
+        },
+        {
+          id: "primary-bath", title: "Primary Bathroom",
+          note: "Your daily retreat. Tile and glass are expensive to redo — prioritize them over fixtures.",
+          items: [
+            { name: "Tile shower surround to the ceiling", note: "Included surrounds often stop short; full height looks custom and seals better.", price: 2300 },
+            { name: "Frameless glass shower enclosure", note: "The upgrade that makes a standard shower read as a spa.", price: 2200 },
+            { name: "Freestanding soaking tub", note: "Only worth it if you'll truly use it — be honest with yourself here.", price: 1800 },
+            { name: "Heated bathroom floors", note: "A small luxury with an outsized daily payoff in winter.", price: 1500 },
+            { name: "Double vanity quartz + fixture upgrade", note: "Counter space for two, matched to the kitchen stone if you like continuity.", price: 1400 }
+          ]
+        },
+        {
+          id: "secondary-bath", title: "Secondary Bathrooms",
+          note: "Guest and kids' baths: durability beats drama here.",
+          items: [
+            { name: "Tub-to-shower conversion (guest bath)", note: "Walk-in shower for guests or aging parents — strong resale feature.", price: 2700 },
+            { name: "Tile surrounds instead of fiberglass inserts", note: "Inserts date a home fast; tile reads built-in and lasts.", price: 1900 },
+            { name: "Vanity, mirror + lighting package", note: "One coordinated package is usually cheaper than three separate picks.", price: 950 }
+          ]
+        },
+        {
+          id: "lighting", title: "Lighting & Electrical",
+          note: "Anything inside the walls is a now-or-never. Fixtures themselves can wait.",
+          items: [
+            { name: "Recessed can-light package (whole home)", note: "Rough-in after closing means drywall repair — do it at build.", price: 1800 },
+            { name: "Pendant + chandelier allowance upgrade", note: "Or take the standard fixtures and swap later for less — compare both ways.", price: 1200 },
+            { name: "Ceiling fan pre-wires + installs", note: "Pre-wire every bedroom; Texas summers make this a must, not a maybe.", price: 750 },
+            { name: "Extra outlets / USB outlets", note: "Kitchen island, nightstands, garage, patio — think through your charging life.", price: 450 },
+            { name: "Dimmer switches throughout", note: "Small line item, big mood difference.", price: 300 }
+          ]
+        },
+        {
+          id: "appliances", title: "Appliances",
+          note: "Compare the builder's package price against retail — sometimes the studio wins, sometimes it doesn't.",
+          items: [
+            { name: "Pro-style range / cooktop upgrade", note: "If you cook daily, this earns its place; if not, it's jewelry.", price: 1950 },
+            { name: "Washer / dryer package", note: "Builder pricing is often competitive here, and it's installed at move-in.", price: 1700 },
+            { name: "Counter-depth / built-in-look refrigerator", note: "Cleaner lines; confirm the cubic footage still fits your household.", price: 1300 },
+            { name: "Quiet dishwasher upgrade", note: "Open-plan homes make decibel ratings a real quality-of-life spec.", price: 600 }
+          ]
+        },
+        {
+          id: "exterior", title: "Exterior & Outdoor Living",
+          note: "Texas living happens outside. Rough-ins are cheap now and costly later.",
+          items: [
+            { name: "Covered patio extension", note: "Adds usable months to your yard; structure is far cheaper during the build.", price: 6500 },
+            { name: "Gas fireplace + stone surround", note: "Interior focal point — price the stone carefully, it escalates fast.", price: 2800 },
+            { name: "Full sod + sprinkler system upgrade", note: "Included landscaping is often minimal; price full-yard coverage.", price: 2100 },
+            { name: "Outdoor kitchen rough-in (gas / water / electric)", note: "Stub-outs now, kitchen later — the smart-money way to phase it.", price: 1850 },
+            { name: "8-ft doors / upgraded front door", note: "Curb appeal and ceiling-height continuity in one move.", price: 1400 }
+          ]
+        },
+        {
+          id: "smart", title: "Smart Home & Low-Voltage",
+          note: "Pre-wiring is the value. Gadgets themselves are cheaper at retail and easy to add later.",
+          items: [
+            { name: "Structured wiring / media pre-wire panel", note: "The backbone for internet, TV, and future tech in every room.", price: 900 },
+            { name: "Surround-sound pre-wire (media room)", note: "Speaker wire in walls now beats fishing it through later.", price: 800 },
+            { name: "Security system pre-wire", note: "Sensors and keypad wiring without the long contract, if you prefer your own provider.", price: 700 },
+            { name: "Smart thermostat + video doorbell package", note: "Convenient bundled — or buy retail and pocket the difference.", price: 550 }
+          ]
+        },
+        {
+          id: "finishes", title: "Finishes & Details",
+          note: "The final layer. This is where budgets quietly bleed — every item looks small on its own.",
+          items: [
+            { name: "Crown molding package", note: "Main living areas only is the value play; whole-home adds up.", price: 1300 },
+            { name: "Primary closet system", note: "Or price a retail closet system after closing — often half the studio price.", price: 1100 },
+            { name: "Whole-home paint upgrade (two-tone)", note: "Walls + contrasting trim/doors; confirm sheen levels room by room.", price: 950 },
+            { name: "Interior door style upgrade", note: "Solid-core doors feel and sound noticeably more substantial.", price: 850 },
+            { name: "Hardware package (matte black / brass)", note: "Hinges, knobs, and pulls in one finish keep the home cohesive.", price: 600 }
+          ]
+        }
+      ];
+
+      var POPULAR = [
+        "Taller ceilings (10-ft first floor)",
+        "Quartz or granite countertop upgrade",
+        "Cabinet upgrade (painted / shaker, soft-close)",
+        "Luxury vinyl plank throughout main level",
+        "Upgraded carpet + premium pad upstairs",
+        "Tile shower surround to the ceiling",
+        "Frameless glass shower enclosure",
+        "Recessed can-light package (whole home)",
+        "Ceiling fan pre-wires + installs",
+        "Outdoor kitchen rough-in (gas / water / electric)",
+        "Structured wiring / media pre-wire panel"
+      ];
+
+      var state = {}; // key -> {checked, priority, price}
+      var fmt = function (n) {
+        return "$" + Math.round(n).toLocaleString("en-US");
+      };
+      var key = function (ci, ii) { return ci + "-" + ii; };
+
+      function buildCategories() {
+        var main = document.getElementById("categories");
+        var html = "";
+        CATEGORIES.forEach(function (cat, ci) {
+          html += '<section class="cat" aria-labelledby="cat-' + cat.id + '">'
+            + '<div class="cat-head"><h2 id="cat-' + cat.id + '">' + cat.title + "</h2>"
+            + '<p class="cat-note">' + cat.note + "</p>"
+            + '<div class="cat-sub"><span id="sub-' + ci + '">$0</span><small>selected</small></div></div>'
+            + '<div class="items">';
+          cat.items.forEach(function (item, ii) {
+            var k = key(ci, ii);
+            state[k] = { checked: false, priority: "must", price: item.price };
+            html += '<div class="item unchecked" id="row-' + k + '">'
+              + '<input type="checkbox" id="chk-' + k + '" aria-label="Include: ' + item.name + '" />'
+              + '<label for="chk-' + k + '"><span class="name">' + item.name + '</span>'
+              + '<span class="note">' + item.note + "</span></label>"
+              + '<div class="controls">'
+              + '<span class="prio" role="group" aria-label="Priority for ' + item.name + '">'
+              + '<button type="button" id="must-' + k + '" class="on-must">Must-have</button>'
+              + '<button type="button" id="nice-' + k + '">Nice-to-have</button></span>'
+              + '<span class="price">$<input type="number" id="price-' + k + '" min="0" step="50" value="' + item.price + '" inputmode="numeric" aria-label="Price for ' + item.name + '" /></span>'
+              + "</div></div>";
+          });
+          html += "</div></section>";
+        });
+        main.innerHTML = html;
+
+        CATEGORIES.forEach(function (cat, ci) {
+          cat.items.forEach(function (item, ii) {
+            var k = key(ci, ii);
+            document.getElementById("chk-" + k).addEventListener("change", function () {
+              state[k].checked = this.checked; render();
+            });
+            document.getElementById("price-" + k).addEventListener("input", function () {
+              var v = parseFloat(this.value);
+              state[k].price = isNaN(v) || v < 0 ? 0 : v; render();
+            });
+            document.getElementById("must-" + k).addEventListener("click", function () {
+              state[k].priority = "must"; render();
+            });
+            document.getElementById("nice-" + k).addEventListener("click", function () {
+              state[k].priority = "nice"; render();
+            });
+          });
+        });
+      }
+
+      function totals() {
+        var must = 0, nice = 0;
+        Object.keys(state).forEach(function (k) {
+          var s = state[k];
+          if (!s.checked) return;
+          if (s.priority === "must") must += s.price; else nice += s.price;
+        });
+        var budget = parseFloat(document.getElementById("budget").value) || 0;
+        var cushionPct = parseFloat(document.getElementById("contingency").value) || 0;
+        var cushion = Math.round(budget * cushionPct / 100);
+        var selected = must + nice;
+        var total = selected + cushion;
+        return { must: must, nice: nice, selected: selected, cushion: cushion, total: total, budget: budget };
+      }
+
+      function render() {
+        var t = totals();
+
+        // per-item row states
+        Object.keys(state).forEach(function (k) {
+          var s = state[k];
+          var row = document.getElementById("row-" + k);
+          row.classList.toggle("unchecked", !s.checked);
+          row.classList.toggle("checked", s.checked);
+          row.classList.toggle("is-nice", s.priority === "nice");
+          var mb = document.getElementById("must-" + k), nb = document.getElementById("nice-" + k);
+          mb.className = s.priority === "must" ? "on-must" : "";
+          nb.className = s.priority === "nice" ? "on-nice" : "";
+        });
+
+        // category subtotals
+        CATEGORIES.forEach(function (cat, ci) {
+          var sub = 0;
+          cat.items.forEach(function (item, ii) {
+            var s = state[key(ci, ii)];
+            if (s.checked) sub += s.price;
+          });
+          document.getElementById("sub-" + ci).textContent = fmt(sub);
+        });
+
+        // summary
+        document.getElementById("sum-total").textContent = fmt(t.total);
+        document.getElementById("sum-budget").textContent = fmt(t.budget);
+        document.getElementById("sum-must").textContent = fmt(t.must);
+        document.getElementById("sum-nice").textContent = fmt(t.nice);
+        document.getElementById("sum-cushion").textContent = fmt(t.cushion);
+        var remaining = t.budget - t.total;
+        var remEl = document.getElementById("sum-remaining");
+        remEl.textContent = fmt(Math.abs(remaining));
+        document.getElementById("sum-remaining-lbl").textContent = remaining >= 0 ? "left to spend" : "over budget";
+
+        var homePrice = parseFloat(document.getElementById("homeprice").value) || 0;
+        var pctWrap = document.getElementById("sum-pct-wrap");
+        if (homePrice > 0) {
+          pctWrap.style.display = "";
+          document.getElementById("sum-pct").textContent = (t.selected / homePrice * 100).toFixed(1) + "%";
+        } else {
+          pctWrap.style.display = "none";
+        }
+
+        var meter = document.getElementById("meter");
+        var pct = t.budget > 0 ? Math.min(t.total / t.budget * 100, 100) : 0;
+        document.getElementById("meter-fill").style.width = pct + "%";
+        meter.classList.toggle("over", remaining < 0);
+        meter.classList.toggle("tight", remaining >= 0 && t.budget > 0 && t.total / t.budget > 0.9);
+
+        // verdict
+        var v = document.getElementById("verdict");
+        v.className = "verdict";
+        if (t.selected === 0) {
+          v.innerHTML = "";
+          return;
+        }
+        v.classList.add("show");
+        if (remaining < 0) {
+          v.classList.add("over");
+          var over = Math.abs(remaining);
+          // greedy cut list: largest nice-to-haves covering the overage
+          var nices = [];
+          CATEGORIES.forEach(function (cat, ci) {
+            cat.items.forEach(function (item, ii) {
+              var s = state[key(ci, ii)];
+              if (s.checked && s.priority === "nice") nices.push({ name: item.name, price: s.price });
+            });
+          });
+          nices.sort(function (a, b) { return b.price - a.price; });
+          var cut = [], covered = 0;
+          for (var i = 0; i < nices.length && covered < over; i++) { cut.push(nices[i]); covered += nices[i].price; }
+          var html = "<p><strong>You're " + fmt(over) + " over your ceiling.</strong> That's exactly how it happens at the studio — one “small” upgrade at a time.</p>";
+          if (cut.length) {
+            html += '<p class="cut-title">Fastest way back under budget — cut or defer these nice-to-haves:</p><ul>';
+            cut.forEach(function (c) { html += "<li>" + c.name + " — " + fmt(c.price) + "</li>"; });
+            html += "</ul>";
+            if (covered < over) html += "<p>That covers " + fmt(covered) + " — the rest has to come out of must-haves or a bigger budget, decided now, not at the studio.</p>";
+          } else {
+            html += "<p>Everything selected is marked must-have — so the honest move is raising the budget on purpose, or unchecking items here while it's still free to change your mind.</p>";
+          }
+          v.innerHTML = html;
+        } else if (t.budget > 0 && t.total / t.budget > 0.9) {
+          v.classList.add("tight");
+          v.innerHTML = "<p><strong>Right at the line.</strong> You have " + fmt(remaining) + " of headroom. Design studios are famous for the one last “while we're at it” item — guard this margin or consciously spend it, don't drift past it.</p>";
+        } else {
+          v.innerHTML = "<p><strong>Room to breathe.</strong> Your plan sits " + fmt(remaining) + " under your ceiling, cushion included. Walk in with this list and let the studio sell against it — not the other way around.</p>";
+        }
+      }
+
+      function planText() {
+        var t = totals();
+        var lines = [];
+        lines.push("DESIGN CENTER BUDGET PLAN");
+        lines.push("Patty Maxine Realty Group — New-Build Buyer Series");
+        lines.push("");
+        lines.push("Upgrade budget: " + fmt(t.budget) + "  |  Safety cushion: " + fmt(t.cushion) + "  |  Planned total: " + fmt(t.total));
+        lines.push("Must-haves: " + fmt(t.must) + "  |  Nice-to-haves: " + fmt(t.nice) + "  |  Remaining: " + fmt(t.budget - t.total));
+        var homePrice = parseFloat(document.getElementById("homeprice").value) || 0;
+        if (homePrice > 0) lines.push("Home base price: " + fmt(homePrice) + "  |  Upgrades = " + (t.selected / homePrice * 100).toFixed(1) + "% of base price");
+        lines.push("");
+        CATEGORIES.forEach(function (cat, ci) {
+          var picked = [];
+          cat.items.forEach(function (item, ii) {
+            var s = state[key(ci, ii)];
+            if (s.checked) picked.push("  - " + item.name + " — " + fmt(s.price) + (s.priority === "must" ? " (must-have)" : " (nice-to-have)"));
+          });
+          if (picked.length) {
+            lines.push(cat.title.toUpperCase());
+            lines = lines.concat(picked);
+            lines.push("");
+          }
+        });
+        if (t.selected === 0) lines.push("(No upgrades selected yet.)");
+        lines.push("Prices are planning estimates — confirm each against your builder's price book before signing selections.");
+        lines.push("Book a free strategy call: https://zcal.co/pattymaxinerealty");
+        return lines.join("\n");
+      }
+
+      function toast(msg) {
+        var el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        setTimeout(function () { el.classList.remove("show"); }, 2400);
+      }
+
+      buildCategories();
+      render();
+
+      ["budget", "homeprice", "contingency"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", render);
+      });
+      document.getElementById("must-only").addEventListener("change", function () {
+        document.body.classList.toggle("must-only", this.checked);
+      });
+      document.getElementById("btn-clear").addEventListener("click", function () {
+        Object.keys(state).forEach(function (k) {
+          state[k].checked = false;
+          document.getElementById("chk-" + k).checked = false;
+        });
+        render();
+        toast("Plan cleared — fresh start.");
+      });
+      document.getElementById("btn-popular").addEventListener("click", function () {
+        CATEGORIES.forEach(function (cat, ci) {
+          cat.items.forEach(function (item, ii) {
+            var k = key(ci, ii);
+            var on = POPULAR.indexOf(item.name) !== -1;
+            state[k].checked = on;
+            document.getElementById("chk-" + k).checked = on;
+          });
+        });
+        render();
+        toast("Popular picks loaded — adjust prices to your builder's book.");
+      });
+      document.getElementById("btn-download").addEventListener("click", function () {
+        var blob = new Blob([planText()], { type: "text/plain" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "design-center-budget-plan.txt";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        toast("Your plan is downloading.");
+      });
+      document.getElementById("btn-copy").addEventListener("click", function () {
+        var text = planText();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            toast("Summary copied — paste it anywhere.");
+          }, function () { toast("Copy didn't work here — use Download instead."); });
+        } else {
+          toast("Copy isn't available here — use Download instead.");
+        }
+      });
+    </script>
+  </body>
+</html>

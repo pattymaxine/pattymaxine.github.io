@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>10 Questions to Ask Any DFW Builder — Model Home Scorecard</title>
+    <meta name="description" content="Take this scorecard into any DFW model home. Ten questions that expose the true price, the contract traps, and the answers a good builder should give — with room to score and compare up to three builders side by side." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --ivory: #FFFFFF;
+        --paper: #FFFFFF;
+        --espresso: #1A1A1A;
+        --forest: #111111;
+        --forest-soft: #2E2E2E;
+        --gold: #C9A86A;
+        --gold-deep: #A8823F;
+        --clay: #A8823F;
+        --burgundy: #6E1423;
+        --ink: #1A1A1A;
+        --muted: #4F4F4F;
+        --line: #E8E8E8;
+        --good-bg: #EDF3EA;
+        --good-ink: #2C5230;
+        --bad-bg: #F5F5F5;
+        --bad-ink: #7C2233;
+        --seg-off: #EFEFEF;
+        --shadow: 0 10px 30px rgba(26, 26, 26, 0.08);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --ivory: #1A1A1A;
+          --paper: #1C1C1C;
+          --espresso: #0B0B0B;
+          --forest: #333333;
+          --forest-soft: #4D4D4D;
+          --gold: #C9A86A;
+          --gold-deep: #E5E5E5;
+          --clay: #C9A86A;
+          --burgundy: #C96A7A;
+          --ink: #F7F7F7;
+          --muted: #B8B8B8;
+          --line: #333333;
+          --good-bg: #1E2E1C;
+          --good-ink: #A9CDA4;
+          --bad-bg: #38202A;
+          --bad-ink: #E5A3AF;
+          --seg-off: #2A2A2A;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { animation: none !important; transition: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--ivory);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, sans-serif;
+        font-size: 16.5px;
+        line-height: 1.55;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      h1, h2, h3, .display { font-family: "Marcellus", Georgia, serif; font-weight: 400; }
+      a { color: var(--forest-soft); }
+      @media (prefers-color-scheme: dark) { a { color: var(--gold); } }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Hero ---------- */
+      .hero { border-bottom: 3px solid var(--gold); }
+      .hero-grid {
+        display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 0;
+        max-width: 1180px; margin: 0 auto; align-items: stretch;
+      }
+      .hero-text { padding: 52px 44px 52px 20px; display: flex; flex-direction: column; justify-content: center; }
+      .brandline {
+        font-size: 12.5px; letter-spacing: 0.22em; text-transform: uppercase;
+        color: var(--gold-deep); font-weight: 700; margin: 0 0 18px;
+      }
+      .hero h1 { font-size: clamp(34px, 4.6vw, 52px); line-height: 1.08; margin: 0 0 18px; color: var(--ink); }
+      .hero h1 em { font-style: normal; color: var(--forest-soft); }
+      @media (prefers-color-scheme: dark) { .hero h1 em { color: var(--gold); } }
+      .hero .lede { font-size: 18px; color: var(--muted); margin: 0 0 26px; max-width: 34em; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      .btn {
+        display: inline-block; text-decoration: none; font-weight: 700; font-size: 15.5px;
+        padding: 13px 24px; border-radius: 999px; border: 2px solid transparent; cursor: pointer;
+        transition: transform 0.15s ease, background 0.15s ease;
+      }
+      .btn:active { transform: scale(0.98); }
+      .btn-forest { background: var(--forest); color: #F7F7F7; }
+      .btn-forest:hover { background: var(--forest-soft); }
+      .btn-outline { border-color: var(--forest); color: var(--forest-soft); background: transparent; }
+      @media (prefers-color-scheme: dark) { .btn-outline { border-color: var(--gold); color: var(--gold); } }
+      .btn-outline:hover { background: var(--seg-off); }
+      .hero-note { font-size: 13.5px; color: var(--muted); margin: 16px 0 0; }
+      .hero-fig { margin: 0; position: relative; min-height: 320px; }
+      .hero-fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+      .hero-fig figcaption {
+        position: absolute; left: 16px; bottom: 16px; background: rgba(0, 0, 0, 0.88); color: #F7F7F7;
+        font-size: 13px; padding: 8px 14px; border-radius: 8px; max-width: 85%;
+      }
+
+      /* ---------- How to use ---------- */
+      .how { padding: 44px 0 8px; }
+      .how h2 { font-size: 28px; margin: 0 0 6px; }
+      .how .sub { color: var(--muted); margin: 0 0 24px; max-width: 46em; }
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .step {
+        background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 20px 20px 16px; box-shadow: var(--shadow);
+      }
+      .step .n {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 30px; height: 30px; border-radius: 50%; background: var(--gold); color: #1A1A1A;
+        font-weight: 700; font-size: 14.5px; margin-bottom: 10px;
+      }
+      .step h3 { font-size: 18.5px; margin: 0 0 6px; }
+      .step p { margin: 0; font-size: 14.5px; color: var(--muted); }
+      .alert {
+        margin-top: 20px; border: 1.5px solid var(--burgundy); border-radius: var(--radius);
+        background: var(--bad-bg); color: var(--ink); padding: 16px 20px; display: flex; gap: 14px; align-items: flex-start;
+      }
+      .alert svg { flex: 0 0 auto; margin-top: 2px; }
+      .alert p { margin: 0; font-size: 15px; }
+      .alert strong { color: var(--bad-ink); }
+      .legend {
+        margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center;
+        font-size: 14px; color: var(--muted);
+      }
+      .legend b { color: var(--ink); }
+      .chip { display: inline-flex; align-items: center; gap: 7px; }
+      .dot { width: 13px; height: 13px; border-radius: 50%; display: inline-block; }
+      .dot-hi { background: var(--forest-soft); } .dot-mid { background: var(--clay); } .dot-lo { background: var(--burgundy); }
+
+      /* ---------- Setup ---------- */
+      .setup {
+        margin-top: 34px; background: var(--forest); color: #F7F7F7; border-radius: var(--radius);
+        padding: 24px; box-shadow: var(--shadow);
+      }
+      @media (prefers-color-scheme: dark) { .setup { background: #1A1A1A; border: 1px solid var(--line); } }
+      .setup h2 { margin: 0 0 4px; font-size: 23px; color: #F7F7F7; }
+      .setup p { margin: 0 0 18px; font-size: 14.5px; color: #E8E8E8; }
+      .setup-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .setup label { display: block; font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--gold); margin-bottom: 7px; }
+      .setup input {
+        width: 100%; padding: 12px 14px; border-radius: 9px; border: 1.5px solid rgba(201, 168, 106, 0.55);
+        background: rgba(255,255,255,0.08); color: #FFFFFF; font: inherit; font-size: 16px;
+      }
+      .setup input::placeholder { color: rgba(255, 255, 255, 0.55); }
+      .setup input:focus { outline: 2px solid var(--gold); outline-offset: 1px; background: rgba(255,255,255,0.14); }
+
+      /* ---------- Question cards ---------- */
+      .scorecard { padding: 30px 0 6px; }
+      .qcard {
+        background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 24px; margin-bottom: 18px;
+      }
+      .qhead { display: flex; gap: 14px; align-items: flex-start; }
+      .qnum {
+        flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%;
+        border: 2px solid var(--gold); color: var(--gold-deep);
+        display: flex; align-items: center; justify-content: center;
+        font-family: "Marcellus", Georgia, serif; font-size: 20px;
+      }
+      @media (prefers-color-scheme: dark) { .qnum { color: var(--gold); } }
+      .qhead h3 { margin: 2px 0 0; font-size: 21.5px; line-height: 1.3; }
+      .why { color: var(--muted); font-size: 15px; margin: 12px 0 0; }
+      .why strong { color: var(--ink); }
+      .flags { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+      .flag { border-radius: 10px; padding: 12px 14px; font-size: 14px; }
+      .flag p { margin: 0; }
+      .flag .tag { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 4px; }
+      .flag.good { background: var(--good-bg); color: var(--ink); }
+      .flag.good .tag { color: var(--good-ink); }
+      .flag.bad { background: var(--bad-bg); color: var(--ink); }
+      .flag.bad .tag { color: var(--bad-ink); }
+      .scoring { margin-top: 18px; border-top: 1px dashed var(--line); padding-top: 16px; display: grid; gap: 12px; }
+      .brow { display: grid; grid-template-columns: 130px auto 1fr; gap: 14px; align-items: center; }
+      .bname { font-weight: 700; font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .seg { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--seg-off); }
+      .seg button {
+        appearance: none; border: 0; background: transparent; color: var(--muted);
+        font: inherit; font-weight: 700; font-size: 15px; width: 40px; height: 38px; cursor: pointer;
+      }
+      .seg button + button { border-left: 1px solid var(--line); }
+      .seg button:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: -2px; }
+      .seg button[aria-pressed="true"].v1, .seg button[aria-pressed="true"].v2 { background: var(--burgundy); color: #FFF; }
+      .seg button[aria-pressed="true"].v3 { background: var(--clay); color: #FFF; }
+      .seg button[aria-pressed="true"].v4, .seg button[aria-pressed="true"].v5 { background: var(--forest-soft); color: #FFF; }
+      .ans {
+        width: 100%; font: inherit; font-size: 14.5px; padding: 9px 12px;
+        border: 1px solid var(--line); border-radius: 8px; background: var(--ivory); color: var(--ink);
+      }
+      .ans:focus { outline: 2px solid var(--gold); outline-offset: 0; }
+      .bonus {
+        border: 1.5px dashed var(--gold-deep); border-radius: var(--radius); padding: 18px 22px;
+        background: var(--paper); margin-bottom: 18px;
+      }
+      .bonus h3 { margin: 0 0 4px; font-size: 19px; }
+      .bonus p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+      /* ---------- Photo band ---------- */
+      .band { margin: 34px 0 0; position: relative; border-radius: var(--radius); overflow: hidden; }
+      .band img { width: 100%; height: 300px; object-fit: cover; display: block; }
+      .band .caption {
+        position: absolute; inset: auto 0 0 0; padding: 38px 26px 20px;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.88)); color: #F7F7F7;
+      }
+      .band .caption p { margin: 0; font-family: "Marcellus", Georgia, serif; font-size: clamp(19px, 2.6vw, 25px); line-height: 1.35; max-width: 30em; }
+      .band .caption span { display: block; margin-top: 8px; font-family: "Public Sans", sans-serif; font-size: 13.5px; color: #E8E8E8; max-width: 44em; }
+
+      /* ---------- Totals ---------- */
+      .totals { padding: 40px 0 10px; }
+      .totals h2 { font-size: 28px; margin: 0 0 6px; }
+      .totals .sub { color: var(--muted); margin: 0 0 22px; }
+      .leader-line { font-weight: 700; font-size: 17px; margin: 0 0 18px; min-height: 1.4em; }
+      .leader-line:empty { display: none; }
+      .tgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .tcard {
+        background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 22px; box-shadow: var(--shadow); position: relative;
+      }
+      .tcard.leading { border: 2px solid var(--gold); }
+      .tcard .crown {
+        position: absolute; top: -12px; right: 16px; background: var(--gold); color: #1A1A1A;
+        font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+        padding: 4px 10px; border-radius: 999px; display: none;
+      }
+      .tcard.leading .crown { display: inline-block; }
+      .tcard h3 { margin: 0 0 2px; font-size: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .tcard .answered { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+      .bigscore { font-family: "Marcellus", Georgia, serif; font-size: 46px; line-height: 1; }
+      .bigscore small { font-size: 19px; color: var(--muted); }
+      .bar { height: 9px; border-radius: 999px; background: var(--seg-off); margin: 14px 0 12px; overflow: hidden; }
+      .bar i { display: block; height: 100%; width: 0%; border-radius: 999px; background: var(--gold); transition: width 0.35s ease; }
+      .verdict { font-size: 14.5px; margin: 0; }
+      .gaps { margin: 12px 0 0; padding: 0; list-style: none; }
+      .gaps li { font-size: 13.5px; color: var(--bad-ink); padding: 5px 0 0; }
+      .gaps li::before { content: "Flag — "; font-weight: 700; }
+      .copyrow { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      .copy-status { font-size: 14px; color: var(--good-ink); font-weight: 600; }
+
+      /* ---------- CTA ---------- */
+      .cta {
+        margin: 40px 0 0; background: var(--forest); color: #F7F7F7; border-radius: var(--radius);
+        padding: 36px 34px; box-shadow: var(--shadow);
+      }
+      @media (prefers-color-scheme: dark) { .cta { background: #1A1A1A; border: 1px solid var(--line); } }
+      .cta h2 { margin: 0 0 10px; font-size: clamp(24px, 3.4vw, 32px); color: #F7F7F7; }
+      .cta p { margin: 0 0 22px; color: #E8E8E8; max-width: 44em; }
+      .cta .btn-gold { background: var(--gold); color: #1A1A1A; }
+      .cta .btn-gold:hover { background: #E5E5E5; }
+      .cta .btn-ghost { border-color: rgba(255,255,255,0.6); color: #F7F7F7; }
+      .cta .btn-ghost:hover { background: rgba(255,255,255,0.08); }
+
+      /* ---------- Footer ---------- */
+      footer { margin-top: 46px; border-top: 1px solid var(--line); padding: 26px 0 40px; }
+      footer p { font-size: 12.5px; color: var(--muted); margin: 0 0 8px; max-width: 72em; }
+      footer .firm { font-size: 13.5px; color: var(--ink); font-weight: 600; }
+
+
+      /* ---------- Mobile ---------- */
+      @media (max-width: 860px) {
+        .hero-grid { grid-template-columns: 1fr; }
+        .hero-text { padding: 36px 20px 30px; }
+        .hero-fig { min-height: 240px; order: -1; }
+        .hero-fig img { position: relative; height: 240px; }
+        .steps, .setup-grid, .tgrid { grid-template-columns: 1fr; }
+        .flags { grid-template-columns: 1fr; }
+        .brow { grid-template-columns: 1fr; gap: 8px; }
+        .bname { white-space: normal; }
+        .seg button { width: 46px; height: 42px; }
+        .band img { height: 230px; }
+        .cta { padding: 28px 22px; }
+      }
+
+      /* ---------- Print ---------- */
+      @media print {
+        body { background: #FFF; font-size: 13px; }
+        .hero-fig, .band, .hero-actions, .copyrow, .cta .btn { display: none !important; }
+        .hero-text { padding: 10px 0; }
+        .qcard, .step, .tcard { box-shadow: none; break-inside: avoid; }
+        .setup { background: #FFF; color: #000; border: 1px solid #999; }
+        .setup input { color: #000; background: #FFF; border-color: #999; }
+        .setup h2, .setup label { color: #000; }
+        .setup p { color: #333; }
+        .cta { background: #FFF; color: #000; border: 1px solid #999; }
+        .cta h2, .cta p { color: #000; }
+        a { color: #000; text-decoration: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <p class="brandline">Patty Maxine Realty Group &middot; Buy &middot; Invest &middot; Sell</p>
+          <h1>10 Questions to Ask <em>Any DFW Builder</em> Before You Sign</h1>
+          <p class="lede">The model home is staged to sell you the dream. This scorecard flips the script: ten questions that surface the true price, the tax traps, and the fine print &mdash; with room to score up to three builders side by side and take the results with you.</p>
+          <div class="hero-actions">
+            <a class="btn btn-forest" href="#scorecard">Start scoring</a>
+            <a class="btn btn-outline" href="https://zcal.co/pattymaxinerealty" target="_blank" rel="noopener">Book a free strategy call</a>
+          </div>
+          <p class="hero-note">From LaTosha Letchaw, Texas Broker &mdash; free to use at any model home, with any builder, anywhere in DFW.</p>
+        </div>
+        <figure class="hero-fig">
+          <img src="assets/hero.jpg" alt="A newly built two-story stone home in a Texas subdivision, with fresh landscaping and a wide concrete driveway" />
+          <figcaption>That beautiful spec sheet price? It&rsquo;s the starting line, not the finish line. Here&rsquo;s how to find the real number.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <!-- How to use -->
+      <section class="how">
+        <h2>How to use this scorecard</h2>
+        <p class="sub">Score each builder right there in the sales office, while the answers are fresh. A builder who answers clearly and puts it in writing earns points. A builder who dodges, rushes you, or says &ldquo;don&rsquo;t worry about that&rdquo; loses them.</p>
+        <div class="steps">
+          <div class="step reveal">
+            <span class="n">1</span>
+            <h3>Name your builders</h3>
+            <p>Add up to three builders or communities below &mdash; the names carry through every question and the final comparison.</p>
+          </div>
+          <div class="step reveal">
+            <span class="n">2</span>
+            <h3>Ask out loud, then score</h3>
+            <p>Ask each question exactly as written. Jot the answer in their own words, then tap a score from 1 to 5.</p>
+          </div>
+          <div class="step reveal">
+            <span class="n">3</span>
+            <h3>Compare the totals</h3>
+            <p>Totals and red flags update as you go, out of 50 points per builder. Copy your finished scorecard before you leave.</p>
+          </div>
+        </div>
+        <div class="alert reveal">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3L22 20H2L12 3Z" stroke="#7C2233" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10V14.5" stroke="#7C2233" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.15" fill="#7C2233"/></svg>
+          <p><strong>Do this first, before any tour:</strong> most DFW builders require your agent to be <strong>registered on your very first visit</strong> &mdash; sometimes before you walk through the door. Arrive unregistered and the builder may refuse to recognize (or pay) your agent, leaving you unrepresented against a contract the builder&rsquo;s own lawyers wrote. Question&nbsp;1 handles it.</p>
+        </div>
+        <div class="legend" aria-label="Scoring legend">
+          <span><b>How to score:</b></span>
+          <span class="chip"><span class="dot dot-hi"></span> 4&ndash;5 &mdash; Clear, specific, in writing</span>
+          <span class="chip"><span class="dot dot-mid"></span> 3 &mdash; Answered, but vague or verbal only</span>
+          <span class="chip"><span class="dot dot-lo"></span> 1&ndash;2 &mdash; Dodged it, rushed you, or &ldquo;trust us&rdquo;</span>
+        </div>
+      </section>
+
+      <!-- Setup -->
+      <section class="setup reveal" aria-label="Name your builders">
+        <h2>Who are you comparing?</h2>
+        <p>Type the builder or community name from each model home you visit. Leave a column blank if you&rsquo;re only touring one or two.</p>
+        <div class="setup-grid">
+          <div>
+            <label for="name0">Builder A</label>
+            <input id="name0" class="name-input" data-b="0" type="text" placeholder="e.g. Highland Homes &mdash; Frisco" autocomplete="off" />
+          </div>
+          <div>
+            <label for="name1">Builder B</label>
+            <input id="name1" class="name-input" data-b="1" type="text" placeholder="e.g. Perry Homes &mdash; Prosper" autocomplete="off" />
+          </div>
+          <div>
+            <label for="name2">Builder C</label>
+            <input id="name2" class="name-input" data-b="2" type="text" placeholder="e.g. Toll Brothers &mdash; Allen" autocomplete="off" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Scorecard (cards rendered by script) -->
+      <main class="scorecard" id="scorecard" aria-label="Builder scorecard questions"></main>
+
+      <!-- Photo band -->
+      <figure class="band reveal">
+        <img src="assets/interior.jpg" alt="A staged model-home living room with tall windows looking out over lots still under construction" loading="lazy" />
+        <figcaption class="caption">
+          <p>&ldquo;The model home is the best version of the dream. Your questions find out what the contract actually delivers.&rdquo;</p>
+          <span>Notice what&rsquo;s outside those windows: homes still being built. Phase timing, unfinished amenities, and years of construction traffic are part of what you&rsquo;re buying &mdash; Question&nbsp;9 covers it.</span>
+        </figcaption>
+      </figure>
+
+      <!-- Totals -->
+      <section class="totals" id="totals" aria-label="Score totals">
+        <h2>Your side-by-side results</h2>
+        <p class="sub">Fifty points is a perfect score. Anything you scored 2 or lower shows up as a flag &mdash; those are the answers to get in writing, renegotiate, or walk away over.</p>
+        <p class="leader-line" id="leaderLine" role="status"></p>
+        <div class="tgrid" id="tgrid"></div>
+        <div class="copyrow">
+          <button class="btn btn-forest" id="copyBtn" type="button">Copy my scorecard</button>
+          <span class="copy-status" id="copyStatus" role="status"></span>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta reveal">
+        <h2>Walking into a model home this weekend?</h2>
+        <p>Don&rsquo;t walk in unrepresented. A free 30-minute strategy call gets your agent registered before your first visit, your incentive math checked against outside lenders, and a second set of eyes on that builder contract before your earnest money goes hard. That&rsquo;s the Private Vault Guarantee: you never negotiate with a builder alone.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="https://zcal.co/pattymaxinerealty" target="_blank" rel="noopener">Book a free strategy call</a>
+          <a class="btn btn-ghost" href="tel:+19405358977">Call (940) 535-8977</a>
+        </div>
+      </section>
+
+      <footer>
+        <p class="firm">Patty Maxine Realty Group &middot; LaTosha Letchaw, Texas Broker, License #706083-B
+        <p>Information About Brokerage Services (IABS) and the Consumer Protection Notice are available from your agent and at trec.texas.gov. Builder policies on agent registration, incentives, deposits, warranties, and timelines vary by builder and community and change over time &mdash; always confirm current terms in writing before signing.</p>
+        <p>This scorecard is a free educational tool, not legal, tax, or financial advice, and it is not affiliated with or endorsed by any home builder. Home photos shown are representative new-construction homes (via M/I Homes and David Weekley Homes on NewHomeSource) and do not depict a specific listing.</p>
+        <p>Equal Housing Opportunity. If you are currently working with another broker, this is not intended as a solicitation.</p>
+      </footer>
+    </div>
+
+    <noscript><p style="padding:20px;text-align:center">This scorecard needs JavaScript enabled to score and total your builders.</p></noscript>
+
+    <script>
+      var QUESTIONS = [
+        {
+          q: "\u201CWill you register my agent today \u2014 and will you pay their commission?\u201D",
+          why: "<strong>Why it matters:</strong> Most DFW builders require your agent to be registered on your <em>very first visit</em> \u2014 sometimes before you tour. Show up unregistered and you can lose your representation and the builder may not pay your agent\u2019s commission. Their sales team is friendly, but they work for the builder.",
+          good: "\u201CYes \u2014 we\u2019ll register them right now and note it on your file.\u201D",
+          bad: "\u201CYou don\u2019t need an agent, our team handles everything.\u201D That\u2019s the builder negotiating against you, politely."
+        },
+        {
+          q: "\u201CWhat\u2019s the true total price \u2014 base price, lot premium, structural options, and design studio?\u201D",
+          why: "<strong>Why it matters:</strong> The price on the sign is the base plan on the least expensive lot with standard finishes. Lot premiums, structural options (a media room, an extended patio, a third garage bay), and design-studio selections routinely add tens of thousands. Ask what buyers in this community spend at the design studio <em>on average</em>.",
+          good: "An itemized price sheet plus an honest average design-studio spend for this community.",
+          bad: "\u201CMost people don\u2019t spend much on upgrades\u201D \u2014 with no numbers and no sheet to take home."
+        },
+        {
+          q: "\u201CWhat incentives are running right now \u2014 and what changes if I use my own lender?\u201D",
+          why: "<strong>Why it matters:</strong> Headline incentives \u2014 rate buydowns, closing-cost credits, design allowances \u2014 are usually tied to the builder\u2019s preferred lender and title company. A big credit can still cost you more than a better rate from an outside lender. Compare the total cost of the loan, not the size of the carrot.",
+          good: "Incentives spelled out in writing, and no penalty for getting an outside lender quote to compare.",
+          bad: "The incentive \u201Cexpires today,\u201D or disappears the moment you mention shopping lenders."
+        },
+        {
+          q: "\u201CWhat\u2019s the full tax picture here \u2014 is this a MUD or PID community, and what are the HOA dues?\u201D",
+          why: "<strong>Why it matters:</strong> Many new DFW communities sit in special taxing districts \u2014 a MUD (Municipal Utility District) or PID (Public Improvement District) that pays for the water, sewer, and roads. Add that to city, county, and school taxes plus HOA dues, and two homes at the same price can carry very different monthly payments.",
+          good: "A written breakdown: total tax rate including any MUD/PID assessment, plus annual HOA dues.",
+          bad: "They quote only the base tax rate and wave off the district question. That gap can run hundreds a month."
+        },
+        {
+          q: "\u201CWhat\u2019s the real timeline \u2014 and what does the contract let you do if you run late, or let me do if I need out?\u201D",
+          why: "<strong>Why it matters:</strong> Builder contracts are written by the builder. Many allow long delays with no penalty, require larger earnest-money deposits than a resale purchase (sometimes turning non-refundable as you select designs), and sharply limit your right to cancel. Ask when each deposit goes \u201Chard\u201D \u2014 meaning gone if you walk.",
+          good: "A specific completion window, the deposit schedule in writing, and cancellation terms explained in plain language.",
+          bad: "\u201CWe never run late,\u201D or a refusal to let you read the contract before putting money down."
+        },
+        {
+          q: "\u201CWhat happens if the home appraises for less than the contract price?\u201D",
+          why: "<strong>Why it matters:</strong> On a months-long build, the market can move between signing and closing. Some builder contracts require you to bring the appraisal difference in cash; others allow renegotiation or an exit. Know your gap exposure before you sign, not at the closing table.",
+          good: "The appraisal-gap clause pointed out in the contract, with your options explained clearly.",
+          bad: "\u201CAppraisals always come in fine here.\u201D Past performance is not a clause."
+        },
+        {
+          q: "\u201CWhat exactly does the warranty cover, who handles claims \u2014 and can I read the warranty book before I sign?\u201D",
+          why: "<strong>Why it matters:</strong> Most large builders offer a 1-2-10 style warranty: roughly one year on workmanship, two years on systems (plumbing, electrical, HVAC), ten years on major structural defects \u2014 often administered by a third-party company, not the builder. The exclusions and the claims process are where warranties succeed or fail.",
+          good: "The warranty booklet in your hand, a local service contact, and a clear claims process.",
+          bad: "\u201CEverything\u2019s covered, don\u2019t worry about it\u201D \u2014 with no document to prove it."
+        },
+        {
+          q: "\u201CCan I bring my own inspector \u2014 before drywall goes up, and again before closing?\u201D",
+          why: "<strong>Why it matters:</strong> City inspections check code minimums, not quality. A pre-drywall inspection lets your own inspector see framing, plumbing, and wiring before it\u2019s buried behind walls \u2014 the cheapest moment to catch a problem. Some builders restrict outside inspectors or squeeze them into tight scheduling windows.",
+          good: "\u201CAbsolutely \u2014 here\u2019s how to schedule both inspections with our build team.\u201D",
+          bad: "Outside inspectors discouraged, heavily restricted, or dismissed because \u201Cour quality process is enough.\u201D"
+        },
+        {
+          q: "\u201CWhat does this neighborhood look like when it\u2019s finished \u2014 future phases, amenities, schools, and that open land across the street?\u201D",
+          why: "<strong>Why it matters:</strong> You may be buying into phase one of five: years of construction traffic, amenities that open \u201Clater,\u201D and open land whose future use (more homes? apartments? retail?) shapes your daily life and your resale value. The master plan exists \u2014 ask to see it.",
+          good: "The community master plan on the table, honest answers about adjacent land and amenity timing.",
+          bad: "\u201CNothing planned\u201D for land the builder is actively developing in the next phase."
+        },
+        {
+          q: "\u201CCan I take the full contract and every addendum home to review \u2014 with my agent, and an attorney if I want \u2014 before I sign?\u201D",
+          why: "<strong>Why it matters:</strong> A builder contract can run dozens of pages, and the addenda are where price changes, timelines, and your rights actually live. Texas has no standard cooling-off period once you sign. A builder confident in their paperwork will hand it over and tell you to take your time.",
+          good: "\u201COf course \u2014 take it home, and here\u2019s a copy of every addendum too.\u201D",
+          bad: "\u201CThis price is only good if you sign today.\u201D Pressure is not a pricing strategy; it\u2019s a tell."
+        }
+      ];
+
+      var state = {
+        names: ["", "", ""],
+        scores: QUESTIONS.map(function () { return [0, 0, 0]; }),
+        answers: QUESTIONS.map(function () { return ["", "", ""]; })
+      };
+
+      function builderName(b) {
+        var n = state.names[b].trim();
+        return n ? n : "Builder " + "ABC"[b];
+      }
+
+      function buildCards() {
+        var main = document.getElementById("scorecard");
+        QUESTIONS.forEach(function (item, qi) {
+          var card = document.createElement("article");
+          card.className = "qcard reveal";
+          var rows = "";
+          for (var b = 0; b < 3; b++) {
+            var btns = "";
+            for (var v = 1; v <= 5; v++) {
+              btns += '<button type="button" class="v' + v + '" data-q="' + qi + '" data-b="' + b + '" data-v="' + v + '" aria-pressed="false" aria-label="Score ' + v + ' of 5">' + v + "</button>";
+            }
+            rows +=
+              '<div class="brow">' +
+                '<span class="bname" data-name-for="' + b + '">Builder ' + "ABC"[b] + "</span>" +
+                '<div class="seg" role="group" aria-label="Score">' + btns + "</div>" +
+                '<input class="ans" type="text" data-q="' + qi + '" data-b="' + b + '" placeholder="Their answer, in their words\u2026" autocomplete="off" />' +
+              "</div>";
+          }
+          card.innerHTML =
+            '<div class="qhead"><span class="qnum">' + (qi + 1) + "</span><h3>" + item.q + "</h3></div>" +
+            '<p class="why">' + item.why + "</p>" +
+            '<div class="flags">' +
+              '<div class="flag good"><span class="tag">A strong answer sounds like</span><p>' + item.good + "</p></div>" +
+              '<div class="flag bad"><span class="tag">A red flag sounds like</span><p>' + item.bad + "</p></div>" +
+            "</div>" +
+            '<div class="scoring">' + rows + "</div>";
+          main.appendChild(card);
+        });
+
+        var bonus = document.createElement("div");
+        bonus.className = "bonus reveal";
+        bonus.innerHTML =
+          "<h3>Bonus question, if the conversation is going well</h3>" +
+          "<p>\u201CWhat do buyers in this community most often say they wish they\u2019d asked before they signed?\u201D The answer tells you as much about the builder\u2019s honesty as any item on this card.</p>";
+        main.appendChild(bonus);
+      }
+
+      function buildTotals() {
+        var grid = document.getElementById("tgrid");
+        var html = "";
+        for (var b = 0; b < 3; b++) {
+          html +=
+            '<div class="tcard" id="tcard' + b + '">' +
+              '<span class="crown">Leading</span>' +
+              '<h3 data-name-for="' + b + '">Builder ' + "ABC"[b] + "</h3>" +
+              '<p class="answered" id="answered' + b + '">0 of 10 questions scored</p>' +
+              '<div class="bigscore"><span id="total' + b + '">0</span><small> / 50</small></div>' +
+              '<div class="bar"><i id="bar' + b + '"></i></div>' +
+              '<p class="verdict" id="verdict' + b + '">Start scoring above and your read on this builder appears here.</p>' +
+              '<ul class="gaps" id="gaps' + b + '"></ul>' +
+            "</div>";
+        }
+        grid.innerHTML = html;
+      }
+
+      function verdictFor(pct, answered) {
+        if (answered === 0) return "Start scoring above and your read on this builder appears here.";
+        if (answered < 10 && pct >= 0.8) return "Strong so far \u2014 finish all ten before you judge. A builder is only as good as their weakest answer.";
+        if (pct >= 0.84) return "Strong showing. This builder answered like a partner: clear, specific, and willing to put it in writing.";
+        if (pct >= 0.68) return "Solid overall. Tighten up the flagged answers in writing before you sign anything.";
+        if (pct >= 0.5) return "Mixed. Every verbal promise needs to become a written one, and your agent should be in the room for the rest.";
+        return "Red-flag territory. Slow down. Do not sign or hand over deposit money until these answers improve \u2014 in writing.";
+      }
+
+      function refresh() {
+        var totals = [0, 0, 0], answered = [0, 0, 0];
+        QUESTIONS.forEach(function (_, qi) {
+          for (var b = 0; b < 3; b++) {
+            if (state.scores[qi][b] > 0) { totals[b] += state.scores[qi][b]; answered[b]++; }
+          }
+        });
+
+        var best = -1, bestTotal = -1;
+        for (var b2 = 0; b2 < 3; b2++) {
+          if (answered[b2] > 0 && totals[b2] > bestTotal) { bestTotal = totals[b2]; best = b2; }
+        }
+        var scoredBuilders = answered.filter(function (n) { return n > 0; }).length;
+
+        for (var b3 = 0; b3 < 3; b3++) {
+          document.getElementById("total" + b3).textContent = totals[b3];
+          document.getElementById("answered" + b3).textContent =
+            answered[b3] + " of 10 questions scored";
+          document.getElementById("bar" + b3).style.width = (totals[b3] / 50 * 100) + "%";
+          var pct = answered[b3] ? totals[b3] / (answered[b3] * 5) : 0;
+          document.getElementById("verdict" + b3).textContent = verdictFor(pct, answered[b3]);
+          var gaps = document.getElementById("gaps" + b3);
+          var gapHtml = "";
+          QUESTIONS.forEach(function (item, qi) {
+            var s = state.scores[qi][b3];
+            if (s > 0 && s <= 2) {
+              gapHtml += "<li>Q" + (qi + 1) + " scored " + s + "/5 \u2014 revisit before signing.</li>";
+            }
+          });
+          gaps.innerHTML = gapHtml;
+          document.getElementById("tcard" + b3).classList.toggle(
+            "leading", scoredBuilders >= 2 && b3 === best && bestTotal > 0
+          );
+        }
+
+        var leader = document.getElementById("leaderLine");
+        if (scoredBuilders >= 2 && best >= 0) {
+          var sorted = [0, 1, 2].filter(function (x) { return answered[x] > 0; })
+            .sort(function (x, y) { return totals[y] - totals[x]; });
+          var top = sorted[0], second = sorted[1];
+          if (totals[top] === totals[second]) {
+            leader.textContent = "It\u2019s a tie at the top \u2014 let the flagged questions below break it.";
+          } else {
+            leader.textContent = builderName(top) + " is leading " + builderName(second) +
+              " by " + (totals[top] - totals[second]) + " point" + (totals[top] - totals[second] === 1 ? "" : "s") + ".";
+          }
+        } else {
+          leader.textContent = "";
+        }
+      }
+
+      function syncNames() {
+        document.querySelectorAll("[data-name-for]").forEach(function (el) {
+          el.textContent = builderName(parseInt(el.getAttribute("data-name-for"), 10));
+        });
+      }
+
+      function copySummary() {
+        var lines = [];
+        lines.push("MY DFW BUILDER SCORECARD \u2014 Patty Maxine Realty Group");
+        lines.push("Totals (out of 50):");
+        for (var b = 0; b < 3; b++) {
+          var total = 0, answered = 0;
+          QUESTIONS.forEach(function (_, qi) {
+            if (state.scores[qi][b] > 0) { total += state.scores[qi][b]; answered++; }
+          });
+          if (answered > 0 || state.names[b].trim()) {
+            lines.push("- " + builderName(b) + ": " + total + "/50 (" + answered + " of 10 scored)");
+          }
+        }
+        lines.push("");
+        QUESTIONS.forEach(function (item, qi) {
+          var plain = item.q.replace(/[\u201C\u201D]/g, '"');
+          lines.push("Q" + (qi + 1) + ". " + plain);
+          for (var b2 = 0; b2 < 3; b2++) {
+            var s = state.scores[qi][b2];
+            var a = state.answers[qi][b2].trim();
+            if (s > 0 || a) {
+              lines.push("   " + builderName(b2) + ": " + (s > 0 ? s + "/5" : "not scored") + (a ? " \u2014 " + a : ""));
+            }
+          }
+        });
+        lines.push("");
+        lines.push("Next step: free strategy call with LaTosha Letchaw, Texas Broker #706083-B — https://zcal.co/pattymaxinerealty or (940) 535-8977");
+        var text = lines.join("\n");
+        var status = document.getElementById("copyStatus");
+        function done() { status.textContent = "Copied \u2014 paste it into your notes or text it to your agent."; }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); done(); }
+          catch (e) { status.textContent = "Copy didn\u2019t work here \u2014 a screenshot of your totals works too."; }
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fallback);
+        } else { fallback(); }
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        buildCards();
+        buildTotals();
+
+        document.querySelectorAll(".name-input").forEach(function (input) {
+          input.addEventListener("input", function () {
+            state.names[parseInt(input.getAttribute("data-b"), 10)] = input.value;
+            syncNames(); refresh();
+          });
+        });
+
+        document.getElementById("scorecard").addEventListener("click", function (e) {
+          var btn = e.target.closest(".seg button");
+          if (!btn) return;
+          var qi = parseInt(btn.getAttribute("data-q"), 10);
+          var b = parseInt(btn.getAttribute("data-b"), 10);
+          var v = parseInt(btn.getAttribute("data-v"), 10);
+          state.scores[qi][b] = (state.scores[qi][b] === v) ? 0 : v;
+          btn.parentElement.querySelectorAll("button").forEach(function (sib) {
+            sib.setAttribute("aria-pressed",
+              parseInt(sib.getAttribute("data-v"), 10) === state.scores[qi][b] ? "true" : "false");
+          });
+          refresh();
+        });
+
+        document.getElementById("scorecard").addEventListener("input", function (e) {
+          if (!e.target.classList.contains("ans")) return;
+          state.answers[parseInt(e.target.getAttribute("data-q"), 10)]
+                      [parseInt(e.target.getAttribute("data-b"), 10)] = e.target.value;
+        });
+
+        document.getElementById("copyBtn").addEventListener("click", copySummary);
+
+        refresh();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>New-Build vs. Resale True-Cost Calculator — Patty Maxine Realty Group</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #FFFFFF;
+        --surface: #FFFFFF;
+        --surface-2: #F7F7F7;
+        --ink: #1A1A1A;
+        --ink-soft: #1A1A1A;
+        --line: #E8E8E8;
+        --forest: #1A1A1A;
+        --forest-soft: #EFEFEF;
+        --clay: #9A7B3F;
+        --clay-soft: #F5F5F5;
+        --gold: #C9A86A;
+        --gold-deep: #9A7B3F;
+        --good: #1A1A1A;
+        --shadow: 0 10px 30px rgba(26, 26, 26, 0.08);
+        color-scheme: light;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px 64px; }
+
+      /* ---------- Header ---------- */
+      header { padding: 40px 0 8px; }
+      .brand-row {
+        display: flex; align-items: center; gap: 10px;
+        font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
+        color: var(--gold-deep); font-weight: 700;
+      }
+      .brand-row::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      h1 {
+        font-family: "DM Serif Display", Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(30px, 5.4vw, 46px);
+        line-height: 1.12;
+        margin: 16px 0 12px;
+        max-width: 20ch;
+      }
+      .lede { color: var(--ink-soft); max-width: 62ch; margin: 0 0 6px; font-size: 17px; }
+      .lede strong { color: var(--ink); }
+
+      /* ---------- Verdict banner ---------- */
+      .verdict {
+        margin: 26px 0 8px;
+        border: 1px solid var(--line);
+        border-top: 4px solid var(--gold);
+        background: var(--surface);
+        border-radius: 10px;
+        padding: 20px 22px;
+        box-shadow: var(--shadow);
+        display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: baseline;
+      }
+      .verdict .v-label { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); font-weight: 700; width: 100%; }
+      .verdict .v-main { font-family: "DM Serif Display", Georgia, serif; font-size: clamp(21px, 3.4vw, 28px); line-height: 1.25; }
+      .verdict .v-main em { font-style: normal; color: var(--gold-deep); }
+      .verdict .v-sub { color: var(--ink-soft); font-size: 15px; }
+
+      /* ---------- Input cards ---------- */
+      .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 22px; }
+      @media (max-width: 760px) { .cards { grid-template-columns: 1fr; } }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .card-head { padding: 18px 22px 14px; border-bottom: 1px solid var(--line); }
+      .card.nb .card-head { background: var(--forest-soft); }
+      .card.rs .card-head { background: var(--clay-soft); }
+      .card-head h2 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 24px; margin: 0; }
+      .card-head p { margin: 4px 0 0; color: var(--ink-soft); font-size: 14px; }
+      .total-line { padding: 14px 22px 4px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+      .total-line .amt { font-family: "DM Serif Display", Georgia, serif; font-size: 36px; line-height: 1; }
+      .total-line .per { color: var(--ink-soft); font-size: 14px; }
+      .total-line .tag {
+        margin-left: auto; font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+        padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line);
+        color: var(--ink-soft); background: var(--surface-2);
+      }
+      .total-line .tag:empty { display: none; }
+      .total-line .tag.win { background: var(--forest); color: #FFFFFF; border-color: var(--forest); }
+
+      .fields { padding: 10px 22px 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+      @media (max-width: 420px) { .fields { grid-template-columns: 1fr; } }
+      .field label { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: 0.03em; color: var(--ink-soft); margin-bottom: 5px; }
+      .field .hint { font-weight: 400; letter-spacing: 0; }
+      .input-wrap { position: relative; }
+      .input-wrap .prefix, .input-wrap .suffix {
+        position: absolute; top: 50%; transform: translateY(-50%);
+        color: var(--ink-soft); font-size: 14px; pointer-events: none;
+      }
+      .input-wrap .prefix { left: 11px; }
+      .input-wrap .suffix { right: 11px; }
+      input[type="number"], select {
+        width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+        background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+        padding: 9px 11px; appearance: none; -moz-appearance: textfield;
+      }
+      input[type="number"]::-webkit-outer-spin-button,
+      input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+      input.has-prefix { padding-left: 26px; }
+      input.has-suffix { padding-right: 30px; }
+      input:focus, select:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--gold); }
+
+      .reset-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+      .btn-ghost {
+        font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
+        background: transparent; color: var(--ink); border: 1px solid var(--line);
+        border-radius: 999px; padding: 8px 16px;
+      }
+      .btn-ghost:hover { border-color: var(--gold-deep); color: var(--gold-deep); }
+
+      /* ---------- Breakdown ---------- */
+      section.block { margin-top: 40px; }
+      section.block > h2 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 28px; margin: 0 0 6px; }
+      section.block > p.sub { color: var(--ink-soft); margin: 0 0 18px; max-width: 66ch; }
+      .legend { display: flex; gap: 18px; font-size: 13.5px; color: var(--ink-soft); margin-bottom: 12px; flex-wrap: wrap; }
+      .legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+      .sw-nb { background: var(--forest); }
+      .sw-rs { background: var(--clay); }
+
+      .bd-table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      .bd-table th, .bd-table td { padding: 13px 16px; text-align: right; font-size: 15px; }
+      .bd-table th:first-child, .bd-table td:first-child { text-align: left; }
+      .bd-table thead th { background: var(--surface-2); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); }
+      .bd-table tbody tr { border-top: 1px solid var(--line); }
+      .bd-table tfoot td { border-top: 2px solid var(--gold); font-weight: 700; font-size: 16.5px; background: var(--surface-2); }
+      .bd-table .diff-pos { color: var(--gold-deep); font-weight: 700; }
+      .bars { margin-top: 4px; }
+      .bar-row { display: grid; grid-template-columns: 118px 1fr; gap: 6px 12px; align-items: center; margin-top: 8px; }
+      .bar-row .b-label { font-size: 12.5px; color: var(--ink-soft); text-align: right; }
+      .bar-track { height: 9px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+      .bar-fill { height: 100%; border-radius: 99px; transition: width 0.35s ease; }
+      .bar-fill.nb { background: var(--forest); }
+      .bar-fill.rs { background: var(--clay); }
+      .bar-cell { min-width: 150px; }
+      @media (max-width: 640px) {
+        .bd-table th, .bd-table td { padding: 11px 10px; font-size: 13.5px; }
+        .bar-cell { display: none; }
+      }
+
+      /* ---------- Long view ---------- */
+      .horizon { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      @media (max-width: 760px) { .horizon { grid-template-columns: 1fr; } }
+      .h-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; box-shadow: var(--shadow); }
+      .h-card h3 { margin: 0 0 4px; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+      .h-card .h-note { font-size: 13px; color: var(--ink-soft); margin: 0 0 14px; }
+      .h-row { display: flex; justify-content: space-between; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--line); font-size: 15px; }
+      .h-row .who { display: flex; align-items: center; gap: 8px; }
+      .h-row .val { font-weight: 700; font-variant-numeric: tabular-nums; }
+      .h-row .val.cheaper { color: var(--gold-deep); }
+
+      /* ---------- Notes ---------- */
+      .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      @media (max-width: 760px) { .notes { grid-template-columns: 1fr; } }
+      .note { border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; background: var(--surface); }
+      .note h3 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 20px; margin: 0 0 8px; }
+      .note p { margin: 0; color: var(--ink-soft); font-size: 14.5px; }
+      .note p + p { margin-top: 8px; }
+
+      /* ---------- CTA ---------- */
+      .cta {
+        margin-top: 44px; background: var(--forest); color: #FFFFFF;
+        border-radius: 14px; padding: 30px 28px;
+        display: flex; flex-wrap: wrap; gap: 18px 30px; align-items: center;
+      }
+      .cta h2 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: clamp(22px, 3.6vw, 30px); margin: 0 0 6px; }
+      .cta p { margin: 0; color: #E8E8E8; max-width: 52ch; font-size: 15.5px; }
+      .cta .actions { margin-left: auto; display: flex; flex-direction: column; gap: 10px; }
+      @media (max-width: 700px) { .cta .actions { margin-left: 0; width: 100%; } }
+      .btn-gold {
+        display: inline-block; text-align: center; text-decoration: none;
+        background: var(--gold); color: #1A1A1A; font-weight: 700; font-size: 16px;
+        padding: 13px 24px; border-radius: 999px;
+      }
+      .btn-gold:hover { background: #E5E5E5; }
+      .btn-outline {
+        display: inline-block; text-align: center; text-decoration: none;
+        border: 1px solid #FFFFFF; color: #FFFFFF; font-weight: 700; font-size: 15px;
+        padding: 12px 24px; border-radius: 999px;
+      }
+      .btn-outline:hover { background: rgba(255, 255, 255, 0.12); }
+
+      footer { margin-top: 34px; border-top: 1px solid var(--line); padding-top: 18px; color: var(--ink-soft); font-size: 12.5px; }
+      footer p { margin: 0 0 8px; max-width: 90ch; }
+      footer .firm { font-weight: 700; color: var(--ink); font-size: 13.5px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand-row">Patty Maxine Realty Group · Mesquite, TX · Serving DFW</div>
+        <h1>New-Build vs. Resale: The True-Cost Calculator</h1>
+        <p class="lede">
+          The sticker price is only part of the story. In Texas, the home that looks cheaper can cost more
+          every single month once you add <strong>property taxes, insurance, HOA dues, energy, and upkeep</strong>.
+          Put your two homes in below — the numbers update as you type.
+        </p>
+      </header>
+
+      <div class="verdict" role="status" aria-live="polite">
+        <div class="v-label">The bottom line</div>
+        <div class="v-main" id="verdictMain">Enter both homes to see which one truly costs less.</div>
+        <div class="v-sub" id="verdictSub"></div>
+      </div>
+
+      <div class="cards">
+        <!-- NEW BUILD -->
+        <div class="card nb">
+          <div class="card-head">
+            <h2>The New Build</h2>
+            <p>Brand-new construction — builder community, fresh systems, full warranty.</p>
+          </div>
+          <div class="total-line">
+            <span class="amt" id="nbTotal">$0</span>
+            <span class="per">true cost / month</span>
+            <span class="tag" id="nbTag"></span>
+          </div>
+          <div class="fields">
+            <div class="field">
+              <label for="nbPrice">Purchase price</label>
+              <div class="input-wrap"><span class="prefix">$</span><input class="has-prefix" type="number" id="nbPrice" inputmode="numeric" min="0" step="1000" value="450000" /></div>
+            </div>
+            <div class="field">
+              <label for="nbDown">Down payment <span class="hint">(%)</span></label>
+              <div class="input-wrap"><input class="has-suffix" type="number" id="nbDown" inputmode="decimal" min="0" max="100" step="0.5" value="10" /><span class="suffix">%</span></div>
+            </div>
+            <div class="field">
+              <label for="nbRate">Interest rate <span class="hint">(builder buydowns are common)</span></label>
+              <div class="input-wrap"><input class="has-suffix" type="number" id="nbRate" inputmode="decimal" min="0" step="0.125" value="5.99" /><span class="suffix">%</span></div>
+            </div>
+            <div class="field">
+              <label for="nbTerm">Loan term</label>
+              <select id="nbTerm">
+                <option value="30" selected>30 years</option>
+                <option value="20">20 years</option>
+                <option value="15">15 years</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="nbTax">Property tax rate <span class="hint">(watch for MUD / PID districts)</span></label>
+              <div class="input-wrap"><input class="has-suffix" type="number" id="nbTax" inputmode="decimal" min="0" step="0.05" value="2.20" /><span class="suffix">%</span></div>
+            </div>
+            <div class="field">
+              <label for="nbIns">Homeowner's insurance <span class="hint">(per year)</span></label>
+              <div class="input-wrap"><span class="prefix">$</span><input class="has-prefix" type="number" id="nbIns" inputmode="numeric" min="0" step="50" value="2400" /></div>
+            </div>
+            <div class="field">
+              <label for="nbHoa">HOA dues <span class="hint">(per month)</span></label>
+              <div class="input-wrap"><span class="prefix">$</span><input class="has-prefix" type="number" id="nbHoa" inputmode="numeric" min="0" step="10" value="150" /></div>
+            </div>
+            <div class="field">
+              <label for="nbEnergy">Energy / utilities <span class="hint">(avg per month)</span></label>
+              <div class="input-wrap"><span class="prefix">$</span><input class="has-prefix" type="number" id="nbEnergy" inputmode="numeric" min="0" step="10" value="140" /></div>
+            </div>
+            <div class="field">
+              <label for="nbMaint">Maintenance reserve <span class="hint">(% of price / year)</span></label>
+              <div class="input-wrap"><input class="has-suffix" type="number" id="nbMaint" inputmode="decimal" min="0" step="0.1" value="0.5" /><span class="suffix">%</span></div>
+            </div>
+            <div class="field">
+              <label for="nbDownAmt">Down payment amount</label>
+              <div class="input-wrap"><span class="prefix">$</span><input class="has-prefix" type="text" id="nbDownAmt" readonly tabindex="-1" value="45,000" /></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESALE -->
+        <div class="card rs">
+          <div class="card-head">
+            <h2>The Resale Home</h2>
+            <p>An existing home — established neighborhood, mature trees, systems with some miles on them.</p>
+          </div>
+          <div class="total-line">
+            <span class="amt" id="rsTotal">$0</span>
+            <span class="per">true cost / month</span>
+            <span class="tag" id="rsTag"></span>
+          </div>
+          <div class="fields">
+            <div class="field">
+              <label for="rsPrice">Purchase price</label>
+              <div class="input-wrap"><span class="prefix">$</span><input class="has-prefix" type="number" id="rsPrice" inputmode="numeric" min="0" step="1000" value="425000" /></div>
+            </div>
+            <div class="field">
+              <label for="rsDown">Down payment <span class="hint">(%)</span></label>
+              <div class="input-wrap"><input class="has-suffix" type="number" id="rsDown" inputmode="decimal" min="0" max="100" step="0.5" value="10" /><span class="suffix">%</span></div>
+            </div>
+            <div class="field">
+              <label for="rsRate">Interest rate</label>
+              <div class="input-wrap"><input class="has-suffix" type="number" id="rsRate" inputmode="decimal" min="0" step="0.125" value="6.75" /><span class="suffix">%</span></div>
+            </div>
+            <div class="field">
+              <label for="rsTerm">Loan term</label>
+              <select id="rsTerm">
+                <option value="30" selected>30 years</option>
+                <option value="20">20 years</option>
+                <option value="15">15 years</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rsTax">Property tax rate</label>
+              <div class="input-wrap"><input class="has-suffix" type="number" id="rsTax" inputmode="decimal" min="0" step="0.05" value="1.60" /><span class="suffix">%</span></div>
+            </div>
+            <div class="field">
+              <label for="rsIns">Homeowner's insurance <span class="hint">(per year)</span></label>
+              <div class="input-wrap"><span class="prefix">$</span><input class="has-prefix" type="number" id="rsIns" inputmode="numeric" min="0" step="50" value="2800" /></div>
+            </div>
+            <div class="field">
+              <label for="rsHoa">HOA dues <span class="hint">(per month)</span></label>
+              <div class="input-wrap"><span class="prefix">$</span><input class="has-prefix" type="number" id="rsHoa" inputmode="numeric" min="0" step="10" value="75" /></div>
+            </div>
+            <div class="field">
+              <label for="rsEnergy">Energy / utilities <span class="hint">(avg per month)</span></label>
+              <div class="input-wrap"><span class="prefix">$</span><input class="has-prefix" type="number" id="rsEnergy" inputmode="numeric" min="0" step="10" value="215" /></div>
+            </div>
+            <div class="field">
+              <label for="rsMaint">Maintenance reserve <span class="hint">(% of price / year)</span></label>
+              <div class="input-wrap"><input class="has-suffix" type="number" id="rsMaint" inputmode="decimal" min="0" step="0.1" value="1.0" /><span class="suffix">%</span></div>
+            </div>
+            <div class="field">
+              <label for="rsDownAmt">Down payment amount</label>
+              <div class="input-wrap"><span class="prefix">$</span><input class="has-prefix" type="text" id="rsDownAmt" readonly tabindex="-1" value="42,500" /></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reset-row">
+        <button class="btn-ghost" id="resetBtn" type="button">Reset to typical DFW examples</button>
+      </div>
+
+      <!-- BREAKDOWN -->
+      <section class="block">
+        <h2>Where the money goes, month by month</h2>
+        <p class="sub">Every line of the true monthly cost, side by side. The gap column shows how much more the pricier option costs you on that line.</p>
+        <div class="legend">
+          <span><span class="sw sw-nb"></span>New build</span>
+          <span><span class="sw sw-rs"></span>Resale home</span>
+        </div>
+        <table class="bd-table">
+          <thead>
+            <tr>
+              <th>Monthly cost</th>
+              <th>New build</th>
+              <th>Resale</th>
+              <th>Gap</th>
+              <th class="bar-cell">Side by side</th>
+            </tr>
+          </thead>
+          <tbody id="bdBody"></tbody>
+          <tfoot>
+            <tr>
+              <td>Total true cost</td>
+              <td id="ftNb">$0</td>
+              <td id="ftRs">$0</td>
+              <td id="ftGap">$0</td>
+              <td class="bar-cell"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </section>
+
+      <!-- LONG VIEW -->
+      <section class="block">
+        <h2>The long view</h2>
+        <p class="sub">Total cash out of pocket — down payment plus every monthly cost — if you stay 5, 10, or 30 years. Small monthly gaps turn into real money.</p>
+        <div class="horizon">
+          <div class="h-card">
+            <h3>After 5 years</h3>
+            <p class="h-note">Down payment + 60 months of true cost</p>
+            <div class="h-row"><span class="who"><span class="sw sw-nb"></span>New build</span><span class="val" id="h5Nb">$0</span></div>
+            <div class="h-row"><span class="who"><span class="sw sw-rs"></span>Resale</span><span class="val" id="h5Rs">$0</span></div>
+            <div class="h-row"><span class="who">Difference</span><span class="val" id="h5Diff">$0</span></div>
+          </div>
+          <div class="h-card">
+            <h3>After 10 years</h3>
+            <p class="h-note">Down payment + 120 months of true cost</p>
+            <div class="h-row"><span class="who"><span class="sw sw-nb"></span>New build</span><span class="val" id="h10Nb">$0</span></div>
+            <div class="h-row"><span class="who"><span class="sw sw-rs"></span>Resale</span><span class="val" id="h10Rs">$0</span></div>
+            <div class="h-row"><span class="who">Difference</span><span class="val" id="h10Diff">$0</span></div>
+          </div>
+          <div class="h-card">
+            <h3>After 30 years</h3>
+            <p class="h-note">Down payment + 360 months of true cost</p>
+            <div class="h-row"><span class="who"><span class="sw sw-nb"></span>New build</span><span class="val" id="h30Nb">$0</span></div>
+            <div class="h-row"><span class="who"><span class="sw sw-rs"></span>Resale</span><span class="val" id="h30Rs">$0</span></div>
+            <div class="h-row"><span class="who">Difference</span><span class="val" id="h30Diff">$0</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NOTES -->
+      <section class="block">
+        <h2>What Texas buyers miss</h2>
+        <p class="sub">Four things this calculator is quietly accounting for — and why they swing the answer.</p>
+        <div class="notes">
+          <div class="note">
+            <h3>MUD &amp; PID taxes</h3>
+            <p>Many brand-new DFW communities sit in Municipal Utility Districts or Public Improvement Districts. Those extra assessments can push the effective tax rate well above an established neighborhood's — sometimes by half a percent or more of the home's value, every year. Always ask for the full tax breakdown before you fall in love with a model home.</p>
+          </div>
+          <div class="note">
+            <h3>The tax-value jump</h3>
+            <p>A new build is often taxed on the lot alone during construction, then reassessed at full value the year after you move in. Your payment can jump hundreds of dollars a month at the first escrow adjustment. Budget for the full-value tax bill from day one, not the teaser bill.</p>
+          </div>
+          <div class="note">
+            <h3>Energy &amp; upkeep</h3>
+            <p>New construction usually wins here: modern insulation, efficient HVAC, and a builder warranty keep utility bills and repair costs low for the first several years. An older resale home trades that for location and lot size — just budget honestly for the roof, HVAC, and water heater timelines.</p>
+          </div>
+          <div class="note">
+            <h3>Builder rate buydowns</h3>
+            <p>Builders frequently buy down the interest rate or offer closing-cost credits through their preferred lender — a real advantage a resale seller rarely matches. That is why the new-build rate above starts lower. Get the incentive in writing, and compare it against an outside lender quote before you sign.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <div class="cta">
+        <div>
+          <h2>Want these numbers run on real homes?</h2>
+          <p>Bring me the two addresses — or the two communities — you're torn between. I'll pull the actual tax rates, HOA docs, and current builder incentives and run this comparison with your real numbers, free.</p>
+        </div>
+        <div class="actions">
+          <a class="btn-gold" href="https://zcal.co/pattymaxinerealty" target="_blank" rel="noopener">Book a Free Strategy Call</a>
+          <a class="btn-outline" href="https://www.PattyMaxine.com" target="_blank" rel="noopener">PattyMaxine.com</a>
+        </div>
+      </div>
+
+      <footer>
+        <p class="firm">Patty Maxine Realty Group · LaTosha Letchaw, Texas Broker · License #706083-B</p>
+        <p>
+          This calculator is an educational estimate only — not a loan offer, quote, or guarantee of costs. Property tax figures use the
+          purchase price as a stand-in for assessed value; actual taxes depend on the taxing jurisdictions, exemptions you claim
+          (such as a homestead exemption), and annual reappraisal. Insurance, HOA, utility, and maintenance figures vary by property.
+          Interest rates change daily. Verify all figures with your lender, the county appraisal district, and the HOA before making a decision.
+        </p>
+        <p>Equal Housing Opportunity. Information deemed reliable but not guaranteed.</p>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var DEFAULTS = {
+          nb: { price: 450000, down: 10, rate: 5.99, term: 30, tax: 2.20, ins: 2400, hoa: 150, energy: 140, maint: 0.5 },
+          rs: { price: 425000, down: 10, rate: 6.75, term: 30, tax: 1.60, ins: 2800, hoa: 75, energy: 215, maint: 1.0 }
+        };
+
+        function $(id) { return document.getElementById(id); }
+
+        function num(id) {
+          var v = parseFloat($(id).value);
+          return isNaN(v) || v < 0 ? 0 : v;
+        }
+
+        function fmt(n) {
+          return "$" + Math.round(n).toLocaleString("en-US");
+        }
+
+        function monthlyPI(loan, annualRatePct, years) {
+          var n = years * 12;
+          if (loan <= 0 || n <= 0) return 0;
+          var r = annualRatePct / 100 / 12;
+          if (r === 0) return loan / n;
+          var f = Math.pow(1 + r, n);
+          return loan * r * f / (f - 1);
+        }
+
+        function readSide(p) {
+          var price = num(p + "Price");
+          var downPct = Math.min(num(p + "Down"), 100);
+          var downAmt = price * downPct / 100;
+          var loan = price - downAmt;
+          var term = parseInt($(p + "Term").value, 10) || 30;
+          return {
+            price: price,
+            downAmt: downAmt,
+            pi: monthlyPI(loan, num(p + "Rate"), term),
+            tax: price * (num(p + "Tax") / 100) / 12,
+            ins: num(p + "Ins") / 12,
+            hoa: num(p + "Hoa"),
+            energy: num(p + "Energy"),
+            maint: price * (num(p + "Maint") / 100) / 12
+          };
+        }
+
+        function total(s) {
+          return s.pi + s.tax + s.ins + s.hoa + s.energy + s.maint;
+        }
+
+        var ROWS = [
+          { key: "pi", label: "Mortgage (principal & interest)" },
+          { key: "tax", label: "Property taxes" },
+          { key: "ins", label: "Homeowner's insurance" },
+          { key: "hoa", label: "HOA dues" },
+          { key: "energy", label: "Energy / utilities" },
+          { key: "maint", label: "Maintenance reserve" }
+        ];
+
+        function render() {
+          var nb = readSide("nb");
+          var rs = readSide("rs");
+          var nbT = total(nb);
+          var rsT = total(rs);
+
+          $("nbDownAmt").value = Math.round(nb.downAmt).toLocaleString("en-US");
+          $("rsDownAmt").value = Math.round(rs.downAmt).toLocaleString("en-US");
+          $("nbTotal").textContent = fmt(nbT);
+          $("rsTotal").textContent = fmt(rsT);
+          $("ftNb").textContent = fmt(nbT);
+          $("ftRs").textContent = fmt(rsT);
+
+          var diff = Math.abs(nbT - rsT);
+          var nbCheaper = nbT < rsT;
+          var tie = Math.round(diff) === 0;
+
+          $("nbTag").textContent = tie ? "" : (nbCheaper ? "Lower monthly cost" : "");
+          $("nbTag").className = "tag" + (!tie && nbCheaper ? " win" : "");
+          $("rsTag").textContent = tie ? "" : (!nbCheaper ? "Lower monthly cost" : "");
+          $("rsTag").className = "tag" + (!tie && !nbCheaper ? " win" : "");
+
+          if (tie) {
+            $("verdictMain").innerHTML = "It's a dead heat — both homes land at the same true monthly cost.";
+            $("verdictSub").textContent = "When the monthly numbers tie, decide on location, lot, and how long you'll stay.";
+            $("ftGap").textContent = "$0";
+          } else {
+            var winner = nbCheaper ? "new build" : "resale home";
+            var winnerPrice = nbCheaper ? nb.price : rs.price;
+            var loserPrice = nbCheaper ? rs.price : nb.price;
+            var stickerNote;
+            if (winnerPrice > loserPrice) {
+              stickerNote = " — even though its sticker price is higher. Proof the sticker price never tells the whole story.";
+            } else if (winnerPrice < loserPrice) {
+              stickerNote = " — and its sticker price is lower, too.";
+            } else {
+              stickerNote = " — with identical sticker prices.";
+            }
+            $("verdictMain").innerHTML =
+              "The <em>" + winner + "</em> costs less to own — by " + fmt(diff) + " every month.";
+            $("verdictSub").textContent =
+              "That's " + fmt(diff * 12) + " a year, or " + fmt(diff * 120) +
+              " over ten years" + stickerNote;
+            $("ftGap").textContent = fmt(diff) + (nbCheaper ? " → resale" : " → new build");
+          }
+
+          // Breakdown rows
+          var html = "";
+          ROWS.forEach(function (row) {
+            var a = nb[row.key], b = rs[row.key];
+            var max = Math.max(a, b, 1);
+            var gap = Math.abs(a - b);
+            html += "<tr>" +
+              "<td>" + row.label + "</td>" +
+              "<td>" + fmt(a) + "</td>" +
+              "<td>" + fmt(b) + "</td>" +
+              "<td class='" + (gap > 0 ? "diff-pos" : "") + "'>" + (gap > 0 ? fmt(gap) : "—") + "</td>" +
+              "<td class='bar-cell'><div class='bars'>" +
+                "<div class='bar-track'><div class='bar-fill nb' style='width:" + (a / max * 100).toFixed(1) + "%'></div></div>" +
+                "<div class='bar-track' style='margin-top:4px'><div class='bar-fill rs' style='width:" + (b / max * 100).toFixed(1) + "%'></div></div>" +
+              "</div></td>" +
+              "</tr>";
+          });
+          $("bdBody").innerHTML = html;
+
+          // Long view
+          [5, 10, 30].forEach(function (yrs) {
+            var months = yrs * 12;
+            var a = nb.downAmt + nbT * months;
+            var b = rs.downAmt + rsT * months;
+            $("h" + yrs + "Nb").textContent = fmt(a);
+            $("h" + yrs + "Rs").textContent = fmt(b);
+            var d = Math.abs(a - b);
+            var el = $("h" + yrs + "Diff");
+            el.textContent = d === 0 ? "$0" : fmt(d) + (a < b ? " less in the new build" : " less in the resale");
+            $("h" + yrs + "Nb").className = "val" + (a < b ? " cheaper" : "");
+            $("h" + yrs + "Rs").className = "val" + (b < a ? " cheaper" : "");
+          });
+        }
+
+        function setSide(p, d) {
+          $(p + "Price").value = d.price;
+          $(p + "Down").value = d.down;
+          $(p + "Rate").value = d.rate;
+          $(p + "Term").value = String(d.term);
+          $(p + "Tax").value = d.tax;
+          $(p + "Ins").value = d.ins;
+          $(p + "Hoa").value = d.hoa;
+          $(p + "Energy").value = d.energy;
+          $(p + "Maint").value = d.maint;
+        }
+
+        ["nb", "rs"].forEach(function (p) {
+          ["Price", "Down", "Rate", "Term", "Tax", "Ins", "Hoa", "Energy", "Maint"].forEach(function (f) {
+            $(p + f).addEventListener("input", render);
+            $(p + f).addEventListener("change", render);
+          });
+        });
+
+        $("resetBtn").addEventListener("click", function () {
+          setSide("nb", DEFAULTS.nb);
+          setSide("rs", DEFAULTS.rs);
+          render();
+        });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
