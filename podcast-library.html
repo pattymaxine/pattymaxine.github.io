@@ -1,0 +1,1358 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="HINDSIGHT | The Human Experience Through the Lens of Mission and Marketplace — daily reflections from the book HINDSIGHT by LaTosha Letchaw." />
+    <link rel="icon" href="data:," />
+    <title>HINDSIGHT | The Human Experience Through the Lens of Mission and Marketplace — Listen &amp; Subscribe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Prata&family=Pinyon+Script&family=Noto+Sans:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --black: #0b0b0b;
+        --ink: #141414;
+        --white: #ffffff;
+        --paper: #ffffff;
+        --gold: #C6A15B;
+        --gold-deep: #B9975B;
+        --gold-soft: #e9dcc0;
+        --line: #e3e0d8;
+        --muted: #5c574e;
+        --serif: "Prata", Georgia, "Times New Roman", serif;
+        --sans: "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        color: var(--ink);
+        background: var(--paper);
+        line-height: 1.65;
+        font-size: 17px;
+        -webkit-font-smoothing: antialiased;
+      }
+      img { max-width: 100%; display: block; }
+      a { color: inherit; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+      /* ---------- buttons ---------- */
+      .btn {
+        display: inline-flex; align-items: center; gap: 10px;
+        font-family: var(--sans); font-weight: 900; font-size: 15px;
+        letter-spacing: 0.14em; text-transform: uppercase;
+        text-decoration: none; padding: 16px 30px;
+        border: 1px solid transparent; cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      }
+      .btn svg { width: 18px; height: 18px; flex: none; }
+      .btn-gold { background: var(--gold); color: #0b0b0b; border-color: var(--gold); }
+      .btn-gold:hover { background: var(--gold-deep); border-color: var(--gold-deep); color: #fff; }
+      .btn-outline-light { background: transparent; color: #fff; border-color: rgba(255,255,255,0.55); }
+      .btn-outline-light:hover { border-color: var(--gold); color: var(--gold-soft); }
+      .btn-outline-dark { background: transparent; color: var(--ink); border-color: var(--ink); }
+      .btn-outline-dark:hover { border-color: var(--gold-deep); color: var(--gold-deep); }
+      .btn-dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+      .btn-dark:hover { background: var(--gold-deep); border-color: var(--gold-deep); }
+
+      /* ---------- hero ---------- */
+      .hero {
+        background:
+          radial-gradient(1100px 500px at 85% -10%, rgba(193,154,61,0.16), transparent 60%),
+          radial-gradient(700px 420px at -10% 110%, rgba(193,154,61,0.10), transparent 60%),
+          var(--black);
+        color: #f4f1ea;
+        padding: 36px 0 56px;
+        border-bottom: 3px solid var(--gold);
+      }
+      .hero-grid {
+        display: grid; grid-template-columns: 420px 1fr; gap: 48px; align-items: stretch;
+      }
+      .hero-art {
+        border: 1px solid rgba(193,154,61,0.65);
+        padding: 10px; background: #000;
+        box-shadow: 0 30px 70px rgba(0,0,0,0.65);
+      }
+      .hero-art img { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+      .hero-media { border: 1px solid rgba(193,154,61,0.65); padding: 10px; background: #000; box-shadow: 0 30px 70px rgba(0,0,0,0.65); display: flex; flex-direction: column; }
+      .hero-media video { width: 100%; flex: 1 1 auto; min-height: 320px; object-fit: cover; display: block; background: #000; }
+      .hero-media-frame { position: relative; flex: 1 1 auto; display: flex; min-height: 320px; }
+      .hero-media-frame video { flex: 1 1 auto; min-height: 0; }
+      /* hero video captions — the clip is silent; quiet brand captions ride the 10s loop */
+      .hero-caps { position: absolute; left: 0; right: 0; bottom: 0; padding: 34px 14px 12px; background: linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,0)); text-align: center; pointer-events: none; }
+      .hero-caps span { position: absolute; left: 0; right: 0; bottom: 12px; font-family: "Noto Sans", sans-serif; font-weight: 700; font-size: 13px; letter-spacing: .24em; text-transform: uppercase; color: #E9DCC0; opacity: 0; animation: capCycle 10s linear infinite; }
+      .hero-caps span:nth-child(2) { animation-delay: 3.33s; }
+      .hero-caps span:nth-child(3) { animation-delay: 6.66s; }
+      @keyframes capCycle { 0% { opacity: 0; } 4% { opacity: 1; } 29% { opacity: 1; } 33.33% { opacity: 0; } 100% { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { .hero-caps span { animation: none; } .hero-caps span:nth-child(1) { opacity: 1; } }
+      .hero-media-cap { margin: 10px 2px 2px; font-size: 13px; letter-spacing: .06em; color: #9d968a; text-align: center; }
+      .hero-media-cap em { color: #e9e4d6; }
+
+      /* Inside the Book accordion (v4) */
+      .inside-book { background: #EDEEEB; }
+      .parts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+      .part-card { background: #fff; border: 2px solid #C6A15B; border-radius: 14px; padding: 28px 28px 24px; box-shadow: 0 10px 28px rgba(22,22,22,.07); }
+      .part-top { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+      .part-num { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 10px; background: #C6A15B; color: #111; font-family: "Prata", serif; font-size: 20px; display: flex; align-items: center; justify-content: center; }
+      .part-name { font-family: "Prata", serif; font-size: 26px; letter-spacing: .05em; color: #141414; line-height: 1.1; }
+      .si-b { font-size: 1.58em; transform: rotate(-3deg); }
+      .part-card p { margin: 0 0 14px; line-height: 1.6; color: #333; font-size: 16px; }
+      .part-card ul { margin: 0; padding-left: 18px; line-height: 1.65; color: #141414; font-size: 15.5px; }
+      .part-card li { margin-bottom: 4px; }
+      .acc-closing { text-align: center; color: #5c574e; margin: 22px 0 0; font-size: 14.5px; letter-spacing: .03em; }
+      .inside-book .feed-box { text-align: center; margin-top: 18px; }
+      @media (max-width: 760px) { .parts-grid { grid-template-columns: 1fr; } .part-name { font-size: 23px; } .part-card { padding: 24px 20px 20px; } }
+
+      .hero-kicker {
+        font-size: 13px; font-weight: 900; letter-spacing: 0.32em;
+        text-transform: uppercase; color: var(--gold); margin: 0 0 18px;
+      }
+      .hero h1 {
+        font-family: var(--serif); font-weight: 800;
+        font-size: clamp(52px, 7.5vw, 92px); line-height: 0.98;
+        margin: 0; letter-spacing: 0.01em; color: #fff;
+      }
+      .hero-tagline {
+        font-family: var(--serif); font-style: italic; font-weight: 500;
+        font-size: clamp(20px, 2.6vw, 27px); line-height: 1.4;
+        color: #e9e4d6; margin: 26px 0 18px; max-width: 34ch;
+      }
+      .hero-copy { color: #c9c4b8; max-width: 52ch; margin: 0 0 34px; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+      .hero-note {
+        margin: 22px 0 0; font-size: 14px; color: #9d968a; letter-spacing: 0.04em;
+      }
+      .hero-note strong { color: var(--gold-soft); font-weight: 700; }
+
+      /* ---------- sections ---------- */
+      section { padding: 84px 0; }
+      .section-head { max-width: 720px; margin-bottom: 44px; }
+      .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+      .rule-label {
+        display: flex; align-items: center; gap: 14px;
+        font-size: 12.5px; font-weight: 900; letter-spacing: 0.3em;
+        text-transform: uppercase; color: var(--gold-deep); margin: 0 0 16px;
+      }
+      .section-head.center .rule-label { justify-content: center; }
+      .rule-label::after { content: ""; height: 1px; width: 56px; background: var(--gold); }
+      .section-head.center .rule-label::before { content: ""; height: 1px; width: 56px; background: var(--gold); }
+      h2 {
+        font-family: var(--serif); font-weight: 700;
+        font-size: clamp(32px, 4.4vw, 46px); line-height: 1.12;
+        margin: 0 0 16px; color: var(--ink);
+      }
+      .section-head p { color: var(--muted); margin: 0; font-size: 18px; }
+
+      /* ---------- featured episode / player ---------- */
+      .featured { background: #0A0A0A; padding-top: 76px; }
+      .featured .section-head h2 { color: #fff; }
+      .featured .section-head p { color: #c9c4b8; }
+      .feat-stage { display: grid; grid-template-columns: 250px 1fr; gap: 34px; background: #111; border: 2px solid #C6A15B; border-radius: 16px; padding: 30px; align-items: start; }
+      .feat-cover { border: 1px solid rgba(198,161,91,.65); padding: 6px; background: #000; }
+      .feat-cover img { width: 100%; height: auto; display: block; }
+      .feat-qr { margin-top: 16px; text-align: center; }
+      .feat-qr img { width: 118px; height: 118px; background: #fff; padding: 7px; border-radius: 10px; margin: 0 auto; display: block; }
+      .feat-qr p { margin: 9px 0 0; font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #C6A15B; line-height: 1.5; }
+      .feat-body .ep-meta { color: #C6A15B; }
+      .feat-body h3 { font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.2; margin: 0 0 12px; color: #fff; }
+      .feat-body .ep-desc { color: #c9c4b8; margin: 0 0 24px; max-width: 56ch; }
+      @media (max-width: 760px) { .feat-stage { grid-template-columns: 1fr; padding: 22px; } .feat-cover { max-width: 220px; margin: 0 auto; } }
+      .player-card {
+        display: grid; grid-template-columns: 300px 1fr; gap: 44px;
+        border: 1px solid var(--line); border-top: 3px solid var(--gold);
+        padding: 40px; align-items: start; background: #fff;
+      }
+      .player-art { border: 1px solid rgba(193,154,61,0.6); padding: 6px; background: #000; align-self: start; }
+      .player-art img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+      .ep-meta {
+        font-size: 13px; font-weight: 900; letter-spacing: 0.22em;
+        text-transform: uppercase; color: var(--gold-deep); margin: 0 0 10px;
+      }
+      .player-body h3 {
+        font-family: var(--serif); font-weight: 700;
+        font-size: clamp(26px, 3.4vw, 36px); line-height: 1.2; margin: 0 0 12px;
+      }
+      .player-body .ep-desc { color: var(--muted); margin: 0 0 28px; max-width: 56ch; }
+      .player-controls { display: flex; align-items: center; gap: 16px; }
+      .play-btn {
+        width: 64px; height: 64px; border-radius: 50%; flex: none;
+        background: var(--black); color: var(--gold-soft);
+        border: 1px solid var(--black); cursor: pointer;
+        display: inline-flex; align-items: center; justify-content: center;
+        transition: background 0.2s ease, transform 0.15s ease;
+      }
+      .play-btn:hover { background: var(--gold-deep); }
+      .play-btn:active { transform: scale(0.96); }
+      .play-btn svg { width: 26px; height: 26px; }
+      .play-btn .icon-pause { display: none; }
+      .play-btn.playing .icon-play { display: none; }
+      .play-btn.playing .icon-pause { display: block; }
+      .skip-btn {
+        width: 44px; height: 44px; border-radius: 50%; flex: none;
+        background: transparent; color: var(--ink);
+        border: 1px solid var(--line); cursor: pointer;
+        display: inline-flex; align-items: center; justify-content: center;
+        font-size: 11px; font-weight: 900; letter-spacing: 0.02em;
+        transition: border-color 0.2s ease, color 0.2s ease;
+      }
+      .skip-btn:hover { border-color: var(--gold-deep); color: var(--gold-deep); }
+      .progress-wrap { flex: 1; min-width: 120px; }
+      .progress-track {
+        position: relative; height: 6px; background: #eceade;
+        cursor: pointer; border-radius: 3px;
+      }
+      .progress-fill {
+        position: absolute; inset: 0 auto 0 0; width: 0%;
+        background: var(--gold); border-radius: 3px;
+      }
+      .progress-times {
+        display: flex; justify-content: space-between;
+        font-size: 13px; color: var(--muted); margin-top: 8px;
+        font-variant-numeric: tabular-nums;
+      }
+      .player-status { font-size: 14px; color: var(--muted); margin: 16px 0 0; min-height: 1.4em; }
+      .player-status:empty { display: none; }
+
+      /* ---------- about the show ---------- */
+      .about-show { background: #EDEEEB; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .about-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: start; }
+      .about-grid p { color: #33302a; margin: 0 0 18px; font-size: 18px; }
+      .about-grid p:last-child { margin-bottom: 0; }
+      .themes { border-left: 2px solid var(--gold); padding-left: 28px; }
+      .themes h3 {
+        font-family: var(--serif); font-size: 22px; margin: 0 0 18px; font-weight: 700;
+      }
+      .themes dl { margin: 0; }
+      .themes dt {
+        font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase;
+        font-size: 13px; color: var(--gold-deep); margin-top: 20px;
+      }
+      .themes dt:first-child { margin-top: 0; }
+      .themes dd { margin: 4px 0 0; color: var(--muted); font-size: 16px; }
+
+      /* ---------- about LaTosha ---------- */
+      .about-author .mantra {
+        font-family: var(--serif); font-style: italic; font-weight: 600;
+        font-size: clamp(26px, 3.6vw, 38px); line-height: 1.3;
+        color: var(--ink); margin: 8px 0 28px; max-width: 22ch;
+      }
+      .about-author .mantra em { color: var(--gold-deep); font-style: italic; }
+      .author-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+      .author-grid p { color: #33302a; margin: 0 0 18px; font-size: 18px; }
+      .author-facts {
+        border: 1px solid var(--line); border-top: 3px solid var(--gold);
+        padding: 30px 32px; background: #fff;
+      }
+      .author-facts h3 { font-family: var(--serif); font-size: 21px; margin: 0 0 14px; }
+      .author-facts ul { list-style: none; margin: 0; padding: 0; }
+      .author-facts li {
+        padding: 10px 0 10px 22px; position: relative;
+        border-bottom: 1px solid var(--line); font-size: 16px; color: #33302a;
+      }
+      .author-facts li:last-child { border-bottom: none; }
+      .author-facts li::before {
+        content: ""; position: absolute; left: 0; top: 19px;
+        width: 8px; height: 8px; background: var(--gold);
+        transform: rotate(45deg);
+      }
+      .author-facts .creed {
+        margin-top: 18px; font-size: 13px; font-weight: 900;
+        letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-deep);
+      }
+
+      /* ---------- episodes list ---------- */
+      .episodes { background: #EDEEEB; border-top: 1px solid var(--line); }
+      .ep-row {
+        display: grid; grid-template-columns: 84px 1fr auto; gap: 26px; align-items: center;
+        background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--gold);
+        padding: 22px 28px; text-decoration: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+      .ep-row:hover { border-color: var(--gold); box-shadow: 0 10px 30px rgba(20,16,4,0.08); }
+      .ep-row img { width: 84px; height: 84px; object-fit: cover; border: 1px solid rgba(193,154,61,0.5); }
+      .ep-row h3 { font-family: var(--serif); font-size: 22px; margin: 0 0 4px; font-weight: 700; }
+      .ep-row p { margin: 0; color: var(--muted); font-size: 15.5px; }
+      .ep-row .ep-date {
+        font-size: 12.5px; font-weight: 900; letter-spacing: 0.2em;
+        text-transform: uppercase; color: var(--gold-deep); margin-bottom: 6px;
+      }
+      .ep-play-chip {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-size: 13px; font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase;
+        color: var(--ink); white-space: nowrap;
+      }
+      .ep-play-chip svg { width: 15px; height: 15px; color: var(--gold-deep); }
+      .episodes-note { margin-top: 26px; color: var(--muted); font-size: 16.5px; max-width: 62ch; }
+      .episodes-note a { color: var(--gold-deep); font-weight: 700; }
+
+      /* ---------- subscribe band ---------- */
+      .subscribe-band { background: var(--black); color: #f4f1ea; }
+      .subscribe-band h2 { color: #fff; }
+      .subscribe-band .section-head p { color: #c9c4b8; }
+      .subscribe-band .rule-label { color: var(--gold); }
+      .feed-box {
+        display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch;
+        max-width: 820px;
+      }
+      .copy-status { font-size: 14px; color: var(--gold-soft); margin-top: 12px; min-height: 1.4em; }
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; }
+      .step .num {
+        font-family: var(--serif); font-size: 40px; font-weight: 700; color: var(--gold);
+        line-height: 1; display: block; margin-bottom: 12px;
+      }
+      .step h3 { font-family: var(--serif); font-size: 20px; margin: 0 0 8px; color: #fff; }
+      .step p { margin: 0; color: #b7b1a4; font-size: 15.5px; }
+
+      /* ---------- book band ---------- */
+      .book-band { background: var(--white); }
+      .book-grid { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: center; }
+      .book-cover-frame {
+        border: 1px solid rgba(193,154,61,0.7); padding: 8px; background: #000;
+        box-shadow: 0 24px 50px rgba(20,16,4,0.22); align-self: center;
+      }
+      .book-covers-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+      .book-covers-pair img { width: 100%; height: auto; display: block; }
+      .book-cover-frame img { width: 100%; height: auto; aspect-ratio: 600 / 849; }
+      .book-grid p { color: #33302a; font-size: 18px; margin: 0 0 18px; max-width: 54ch; }
+      .book-quote {
+        font-family: var(--serif); font-style: italic; font-size: 22px;
+        color: var(--ink); border-left: 2px solid var(--gold);
+        padding-left: 22px; margin: 26px 0 32px; max-width: 46ch;
+      }
+
+      /* ---------- connect / book club ---------- */
+      .connect { background: #EDEEEB; border-top: 1px solid var(--line); }
+      .connect-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+      .connect-card {
+        background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--gold);
+        padding: 38px 36px;
+      }
+      .connect-card h3 { font-family: var(--serif); font-size: 27px; margin: 0 0 12px; font-weight: 700; }
+      .connect-card p { color: var(--muted); margin: 0 0 24px; font-size: 16.5px; }
+      .connect-card .when {
+        font-size: 13px; font-weight: 900; letter-spacing: 0.2em;
+        text-transform: uppercase; color: var(--gold-deep); margin-bottom: 12px; display: block;
+      }
+
+      /* ---------- review ---------- */
+      .review { text-align: center; }
+      .review .stars { color: var(--gold); letter-spacing: 0.35em; font-size: 22px; margin-bottom: 18px; }
+      .review p { color: var(--muted); max-width: 56ch; margin: 0 auto; font-size: 18px; }
+      .review h2 { margin-bottom: 14px; }
+
+
+      /* ---------- responsive ---------- */
+      @media (max-width: 900px) {
+        .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+        .hero-art { max-width: 340px; }
+        .player-card { grid-template-columns: 1fr; padding: 28px; }
+        .player-art { max-width: 240px; }
+        .about-grid, .author-grid, .book-grid, .connect-grid { grid-template-columns: 1fr; }
+        .book-cover-frame { max-width: 260px; }
+        .steps { grid-template-columns: 1fr; gap: 26px; }
+        .ep-row { grid-template-columns: 64px 1fr; }
+        .ep-row img { width: 64px; height: 64px; }
+        .ep-play-chip { grid-column: 2; }
+        section { padding: 62px 0; }
+        body { font-size: 16.5px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+    
+      .hindsight-word { font-family: "Big Shoulders Display", "Arial Narrow", sans-serif; font-weight: 800; text-transform: uppercase; color: #ffffff; letter-spacing: .01em; text-shadow: 0 0 18px rgba(255,255,255,.45), 0 0 42px rgba(255,255,255,.22); }
+      .spotify-embed { width: 100%; border: 0; border-radius: 12px; display: block; }
+      /* Episode Library (v3) */
+      .lib-path { border: 2px solid #C6A15B; border-radius: 14px; padding: 18px 20px; margin: 0 0 22px; background: #fff; }
+      .lib-path-label { font-family: "Noto Sans", sans-serif; font-weight: 700; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #8a6d2f; margin: 0 0 12px; text-align: center; }
+      .lib-path-steps { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+      .lib-step { font-family: "Noto Sans", sans-serif; font-weight: 700; font-size: 14px; color: #111; background: #EDEEEB; border: 1.5px solid #C6A15B; border-radius: 999px; padding: 10px 18px; cursor: pointer; transition: transform .25s ease, background .25s ease; }
+      .lib-step:hover { transform: translateY(-2px); background: #fff; }
+      .lib-step-n { color: #8a6d2f; text-transform: uppercase; letter-spacing: .14em; font-size: 11px; margin-right: 8px; }
+      .lib-stage { background: #000; border: 2px solid #C6A15B; border-radius: 14px; padding: 18px; margin: 0 0 18px; }
+      .lib-now { color: #fff; font-family: "Noto Sans", sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .04em; margin: 0 0 12px; }
+      .lib-chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+      .lib-chip { font-family: "Noto Sans", sans-serif; font-weight: 700; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: #111; border: 1.5px solid #111; border-radius: 999px; padding: 9px 16px; cursor: pointer; transition: background .25s ease, color .25s ease; }
+      .lib-chip.is-active { background: #C6A15B; border-color: #C6A15B; color: #111; }
+      .lib-rows { border: 2px solid #C6A15B; border-radius: 14px; background: #fff; max-height: 430px; overflow-y: auto; }
+      .lib-row { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: #fff; color: #111; border: 0; border-bottom: 1px solid #EDEEEB; padding: 14px 16px; cursor: pointer; font-family: "Noto Sans", sans-serif; transition: background .25s ease, transform .25s ease; }
+      .lib-row:last-child { border-bottom: 0; }
+      .lib-row:hover { background: #EDEEEB; transform: translateY(-1px); }
+      .lib-row.is-active { background: #EDEEEB; box-shadow: inset 4px 0 0 #C6A15B; }
+      .lib-num { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 10px; background: #111; color: #C6A15B; font-family: "Prata", serif; font-size: 19px; display: flex; align-items: center; justify-content: center; }
+      .lib-main { flex: 1 1 auto; display: block; }
+      .lib-title { display: block; font-weight: 700; font-size: 15.5px; line-height: 1.3; color: #111; }
+      .lib-sub { display: block; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: #8a6d2f; margin-top: 2px; }
+      .lib-hook { display: block; font-size: 14px; line-height: 1.45; color: #333; margin-top: 3px; }
+      .lib-play { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: #C6A15B; color: #111; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+      .lib-note { text-align: center; margin-top: 14px; }
+      @media (max-width: 640px) { .lib-row { padding: 12px; gap: 10px; } .lib-num { width: 34px; height: 34px; font-size: 16px; } }
+
+    
+      /* Script-initial rule (brand lock): Pinyon Script stands in for Sloop Script — oversized gold script first letter on every section heading */
+      .si { font-family: "Pinyon Script", cursive; color: #C6A15B; line-height: .8; display: inline-block; margin-right: -.05em; }
+      .si-j { font-size: 1.5em; transform: translateY(.07em) rotate(-3deg); }
+      .si-f { font-size: 1.62em; transform: rotate(-4deg); }
+      .si-l { font-size: 1.56em; transform: rotate(-3deg); }
+      .si-w { font-size: 1.44em; transform: rotate(-4deg); }
+      /* ---- v5: marquee ---- */
+      .marquee { background: #C6A15B; overflow: hidden; padding: 10px 0; border-top: 1px solid #161616; border-bottom: 1px solid #161616; }
+      .marquee-track { display: flex; width: max-content; animation: mqScroll 30s linear infinite; }
+      .marquee:hover .marquee-track { animation-play-state: paused; }
+      .marquee span { font-family: "Prata", serif; font-size: 15px; letter-spacing: .14em; color: #161616; white-space: nowrap; padding-right: 18px; }
+      @keyframes mqScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      /* ---- v5: pull quote ---- */
+      .pullquote { background: #0A0A0A; padding: 74px 0; text-align: center; }
+      .pullquote blockquote { font-family: "Prata", serif; font-size: clamp(26px, 4.2vw, 44px); line-height: 1.25; color: #FFFFFF; max-width: 880px; margin: 0 auto; }
+      .pullquote blockquote em { color: #C6A15B; font-style: normal; }
+      .pullquote figcaption { margin-top: 20px; font-family: "Noto Sans", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .3em; color: #C6A15B; text-transform: uppercase; }
+      .pullquote .pq-rule { width: 64px; height: 2px; background: #C6A15B; margin: 0 auto 28px; }
+      /* ---- v5: Bre testimonial auto-scroll ---- */
+      .bre { background: #EDEEEB; padding: 84px 0; }
+      .bre .sec-label { color: #8A6D2F; }
+      .bre h2 { color: #161616; }
+      .bre .bre-frame { color: #333333; max-width: 720px; font-size: 17px; line-height: 1.65; }
+      .bre-rail { overflow: hidden; margin-top: 38px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+      .bre-track { display: flex; gap: 18px; width: max-content; animation: breScroll 68s linear infinite; padding: 6px 2px; }
+      .bre-rail:hover .bre-track { animation-play-state: paused; }
+      @keyframes breScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      .bre-card { background: #FFFFFF; border: 1px solid #C6A15B; border-radius: 14px; padding: 24px 24px 20px; width: 340px; flex: 0 0 auto; box-shadow: 0 10px 28px rgba(22,22,22,.08); }
+      .bre-chip { display: inline-block; background: #161616; color: #C6A15B; font-family: "Noto Sans", sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; padding: 6px 11px; border-radius: 999px; margin-bottom: 14px; }
+      .bre-quote { font-family: "Prata", serif; font-size: 16.5px; line-height: 1.55; color: #161616; }
+      .bre-attr { margin-top: 30px; text-align: center; }
+      .bre-attr .bre-name { font-family: "Prata", serif; font-size: 19px; color: #161616; }
+      .bre-attr .bre-role { font-family: "Noto Sans", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: #8A6D2F; margin-top: 6px; }
+      .bre-attr .bre-note { font-size: 13.5px; color: #555555; margin-top: 10px; }
+      @media (max-width: 760px) { .bre-card { width: 82vw; } .pullquote { padding: 56px 0; } .marquee span { font-size: 13px; } }
+      @media (prefers-reduced-motion: reduce) { .marquee-track, .bre-track { animation: none; } .bre-rail { overflow-x: auto; -webkit-mask-image: none; mask-image: none; } }
+      .script-sign { font-family: "Pinyon Script", cursive; font-size: 2rem; color: #C6A15B; line-height: 1; }
+      .personal { background: #000000; }
+      .personal .section-head h2 { color: #FFFFFF; }
+      .personal .rule-label { color: #C6A15B; }
+      .personal .personal-grid p { color: #FFFFFF; }
+      .personal .personal-grid p.script-sign { color: #C6A15B; }
+      .personal .script-sign { font-size: 3.25rem; }
+      .personal .script-sign .si-l { display: inline-block; font-size: 1.55em; line-height: .8; transform: translateY(.05em); }
+      .personal-grid { display: grid; grid-template-columns: 340px 1fr; gap: 36px; align-items: center; }
+      .personal-grid img { width: 100%; border-radius: 0; display: block; }
+      @media (max-width: 760px) { .personal-grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+
+    <!-- ============ HERO ============ -->
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-media">
+            <div class="hero-media-frame">
+            <video autoplay muted loop playsinline preload="metadata" poster="https://static.wixstatic.com/media/118c9d_2a173bdd8c4d4fb79b621997fc0c8972~mv2.jpg" aria-label="LaTosha Letchaw — the many looks of the author of HINDSIGHT">
+              <source src="https://video.wixstatic.com/video/118c9d_c99985ce4b684695be47daba2a5cbd5c/720p/mp4/file.mp4" type="video/mp4" />
+            </video>
+            <div class="hero-caps" aria-hidden="true"><span>LaTosha Letchaw</span><span>Author of HINDSIGHT</span><span>A new lesson, every day</span></div>
+          </div>
+            <p class="hero-media-cap">LaTosha Letchaw — author of <em>HINDSIGHT</em></p>
+          </div>
+        <div>
+          <p class="hero-kicker">A Daily Podcast</p>
+          <h1><span class="hindsight-word">HINDSIGHT</span></h1>
+          <p class="hero-tagline">“The Human Experience Through the Lens of Mission and Marketplace.”</p>
+          <p class="hero-copy">
+            Every day, hosts Maya and Jordan walk through the lessons of
+            <em>HINDSIGHT</em>, the book by LaTosha Letchaw — a few honest minutes on
+            faith, identity, and building a Kingdom business, one lesson at a time.
+          </p>
+          <div class="hero-actions">
+              <a class="btn btn-gold" href="https://www.pattymaxine.com/_paylink/s7PH-gdIWMDS" target="_blank" rel="noopener">Get the Book — $25</a>
+              <a class="btn btn-outline-light" href="#episodes">Come Listen With Us</a>
+              <a class="btn btn-outline-light" href="https://open.spotify.com/show/033JQ2ZrjziJphEEvd7OBz" target="_blank" rel="noopener">Listen on Spotify</a>
+            </div>
+          <p class="script-sign" aria-hidden="true">Welcome home, friend.</p>
+          <p class="hero-note">New episodes release <strong>daily</strong> — follow once, and every new lesson finds you. Come as you are — coffee optional.</p>
+        </div>
+      </div>
+    </header>
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>WELCOME HOME, FRIEND ✦ A LESSON A DAY ✦ FAITH · IDENTITY · STEWARDSHIP · LEGACY ✦ IT’S AN INSIDE JOB ✦ BOOK CLUB TUESDAYS 7 PM CT ✦ </span><span>WELCOME HOME, FRIEND ✦ A LESSON A DAY ✦ FAITH · IDENTITY · STEWARDSHIP · LEGACY ✦ IT’S AN INSIDE JOB ✦ BOOK CLUB TUESDAYS 7 PM CT ✦ </span><span>WELCOME HOME, FRIEND ✦ A LESSON A DAY ✦ FAITH · IDENTITY · STEWARDSHIP · LEGACY ✦ IT’S AN INSIDE JOB ✦ BOOK CLUB TUESDAYS 7 PM CT ✦ </span><span>WELCOME HOME, FRIEND ✦ A LESSON A DAY ✦ FAITH · IDENTITY · STEWARDSHIP · LEGACY ✦ IT’S AN INSIDE JOB ✦ BOOK CLUB TUESDAYS 7 PM CT ✦ </span></div></div>
+    <!-- ============ INSIDE THE BOOK ============ -->
+    <section class="inside-book" id="inside">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="rule-label">Inside the Book</p>
+          <h2>Four parts. One <span class="si si-j">j</span>ourney.</h2>
+          <p>The whole arc of <em>HINDSIGHT</em> — all four parts, right here. Then get your copy and read it with us.</p>
+        </div>
+        <div class="parts-grid">
+          <article class="part-card">
+            <div class="part-top"><span class="part-num">1</span><span class="part-name">THE <span class="si si-b">B</span>OSS</span></div>
+            <p>It starts with who is in charge. Answering the call to lead, carrying stewardship like a crown, and navigating power with authority rooted in grace.</p><ul><li>Called to Lead: Answering the Divine Dial Tone</li><li>Stewardship &amp; Accountability: The Weight of the Crown</li><li>Navigating Power: Leading with Authority, Rooted in Grace</li></ul>
+          </article>
+          <article class="part-card">
+            <div class="part-top"><span class="part-num">2</span><span class="part-name">THE <span class="si si-b">B</span>RAND</span></div>
+            <p>Built from the ground up on faith and work — the power of being real in a filtered world, where passion meets purpose and vision gets a mission.</p><ul><li>Building from the Ground Up: The Foundation of Faith &amp; Work</li><li>The Power of Authenticity: Being Real in a Filtered World</li><li>Passion Meets Purpose: When Vision Gets a Mission</li></ul>
+          </article>
+          <article class="part-card">
+            <div class="part-top"><span class="part-num">3</span><span class="part-name">THE <span class="si si-b">B</span>AG</span></div>
+            <p>Money talks — and this part talks back. Healing your relationship with wealth, breaking free of the scarcity mindset, and living open-handed in generosity.</p><ul><li>Money Talks: Navigating Your Relationship with Wealth</li><li>Breaking Free: Shattering the Scarcity Mindset</li><li>Open Hands, Open Heart: The Freedom of Generosity</li></ul>
+          </article>
+          <article class="part-card">
+            <div class="part-top"><span class="part-num">4</span><span class="part-name">THE <span class="si si-b">B</span>LUEPRINT</span></div>
+            <p>The building plan for a life that outlives you — an empire for God, generational curses broken, promises fulfilled, and growth stewarded for impact.</p><ul><li>Building an Empire for God: Legacy, Love &amp; Leadership</li><li>Breaking Generational Curses: Rewriting Your Family Story</li><li>Obedience &amp; Fulfilled Promises: Walking in God’s Yes</li><li>Save Yourself, Then Others: Stewarding Your Growth for Impact</li></ul>
+          </article>
+        </div>
+        <p class="acc-closing">Closing Statement — Breaking the Glass Ceiling: Redefining Success on Kingdom Terms</p>
+        <div class="feed-box"><a class="btn btn-gold" href="https://www.pattymaxine.com/_paylink/s7PH-gdIWMDS" target="_blank" rel="noopener">Get Your Copy — $25</a>
+<a class="btn btn-gold" href="https://muse.ai/s/the-entrepreneurial-manifesto-bxb71xmxtzxuxvk5/UrtAWTQSHOS5BaA9XKlCDZMyiZsw3SYoWy-N5cR-Fc0" target="_blank" rel="noopener">Write Your Manifesto</a></div>
+      </div>
+    </section>
+
+
+    <!-- ============ FEATURED EPISODE ============ -->
+    <section class="featured" id="featured">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="rule-label">Start Here</p>
+          <h2>The <span class="si si-f">F</span>eatured Episode</h2>
+          <p>Begin where the book begins — with the heart.</p>
+        </div>
+
+        <article class="feat-stage">
+          <div class="feat-side">
+            <div class="feat-cover"><img src="https://static.wixstatic.com/media/118c9d_e2c1a4e0d98a4a55b650b6bec1731419~mv2.jpg" alt="HINDSIGHT — Episode 1 cover art: LaTosha Letchaw holding a mug that reads PEACE, on black-and-white houndstooth" /></div>
+            <div class="feat-qr"><img src="https://static.wixstatic.com/media/118c9d_b43c3f785bdb49d796344faaee8ab72a~mv2.jpg" alt="QR code — scan to get the book HINDSIGHT" /><p>Scan to get<br />the book — $25</p></div>
+          </div>
+          <div class="feat-body">
+            <p class="ep-meta">Episode 1 · October 21, 2026 · About 6 minutes</p>
+            <h3>It’s an Inside Job — The Heart of the Matter</h3>
+            <p class="ep-desc">
+              The very first lesson of <em>HINDSIGHT</em>. Before the strategy, before the
+              marketplace moves, there’s the matter of the heart — why the work God does
+              <em>in</em> you always comes before the work He does <em>through</em> you.
+            </p>
+            <iframe class="spotify-embed" scrolling="no" title="Episode 1 on Spotify" src="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-1-Its-an-Inside-Job--The-Heart-of-the-Matter-e3r01pk/a-acvl2ln" height="200" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ PULL QUOTE ============ -->
+    <section class="pullquote">
+      <div class="wrap">
+        <div class="pq-rule"></div>
+        <blockquote>“In the end, reclaiming your power is an <em>INSIDE JOB</em>!”</blockquote>
+        <figcaption>From the book · HINDSIGHT</figcaption>
+      </div>
+    </section>
+    <!-- ============ ABOUT THE SHOW ============ -->
+    <section class="about-show" id="about-show">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="rule-label">About the Show</p>
+          <h2>One lesson. One conversation. Every single day.</h2>
+        </div>
+        <div class="about-grid">
+          <div>
+            <p>
+              <em>HINDSIGHT | The Human Experience Through the Lens of Mission and Marketplace</em> is the daily companion to LaTosha Letchaw’s
+              book <em>HINDSIGHT</em>. Each morning, a new episode takes up the next lesson
+              in the book — read, wrestled with, and talked through in plain, honest
+              conversation.
+            </p>
+            <p>
+              Your hosts, Maya and Jordan, don’t rush past the hard parts. They sit with
+              the questions the book raises about who you are, what you believe, and how
+              you build — in your home, in your faith, and in the marketplace.
+            </p>
+            <p>
+              Episodes are short enough for your morning coffee and deep enough to stay
+              with you all day. Come back tomorrow; there will be a new one waiting.
+            </p>
+          </div>
+          <div class="themes">
+            <h3>What we talk about</h3>
+            <dl>
+              <dt>Faith</dt>
+              <dd>Trusting God with the parts of the story you can’t see yet.</dd>
+              <dt>Identity</dt>
+              <dd>Knowing whose you are before you decide what you do.</dd>
+              <dt>Kingdom Business</dt>
+              <dd>Building in the marketplace with integrity, purpose, and legacy in view.</dd>
+              <dt>The Daily Walk</dt>
+              <dd>Small, faithful steps — one lesson, one day, one decision at a time.</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LATEST EPISODES ============ -->
+    <section class="episodes" id="episodes">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="rule-label">Listen</p>
+          <h2>The Episode <span class="si si-l">L</span>ibrary</h2>
+          <p>Every conversation so far — pick an episode and press play, right here. A fresh lesson arrives every day.</p>
+        </div>
+        <div class="lib-path">
+          <p class="lib-path-label">New here? Start here</p>
+          <div class="lib-path-steps">
+            <button type="button" class="lib-step" data-load="1"><span class="lib-step-n">Step 1</span>Episode 1 — The Heart</button>
+            <button type="button" class="lib-step" data-load="4"><span class="lib-step-n">Step 2</span>Episode 4 — The Call</button>
+            <button type="button" class="lib-step" data-load="19"><span class="lib-step-n">Step 3</span>Episode 19 — The Power</button>
+          </div>
+        </div>
+        <div class="lib-stage">
+          <p class="lib-now" id="libNow">Now playing — Episode 57 — The Real Bottom Line + The Mirror Money Holds</p>
+          <iframe id="libPlayer" class="spotify-embed" scrolling="no" title="HINDSIGHT episode player" src="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-57-The-Real-Bottom-Line--The-Mirror-Money-Holds-e3u5db2" height="200" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="lib-chips" role="group" aria-label="Filter episodes by theme">
+          <button type="button" class="lib-chip is-active" data-filter="all">All Episodes</button>
+          <button type="button" class="lib-chip" data-filter="faith">Faith &amp; Heart</button>
+          <button type="button" class="lib-chip" data-filter="identity">Identity &amp; Calling</button>
+          <button type="button" class="lib-chip" data-filter="power">Power &amp; Leadership</button>
+          <button type="button" class="lib-chip" data-filter="steward">Stewardship &amp; Marketplace</button>
+        </div>
+        <div class="lib-rows" id="libRows">
+            <button type="button" class="lib-row" data-theme="steward" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-57-The-Real-Bottom-Line--The-Mirror-Money-Holds-e3u5db2" data-h="200" data-label="Episode 57 — The Real Bottom Line + The Mirror Money Holds">
+              <span class="lib-num">57</span>
+              <span class="lib-main"><span class="lib-title">The Real Bottom Line + The Mirror Money Holds</span>
+              <span class="lib-sub">Lesson 53 · Dec 16, 2026 · 5:39</span>
+              <span class="lib-hook">Your money story is writing your leadership story — edit it with intention.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="faith" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-56-The-Paradox-of-Release-e3tlse6" data-h="200" data-label="Episode 56 — The Paradox of Release">
+              <span class="lib-num">56</span>
+              <span class="lib-main"><span class="lib-title">The Paradox of Release</span>
+              <span class="lib-sub">Lesson 52 · Dec 15, 2026 · 5:44</span>
+              <span class="lib-hook">Release isn&#x27;t loss — it&#x27;s Kingdom multiplication&#x27;s mechanism.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="steward" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-55-OPEN-HANDS--OPEN-HEART--The-Economics-of-Generosity-e3tls9p" data-h="200" data-label="Episode 55 — OPEN HANDS, OPEN HEART + The Economics of Generosity">
+              <span class="lib-num">55</span>
+              <span class="lib-main"><span class="lib-title">OPEN HANDS, OPEN HEART + The Economics of Generosity</span>
+              <span class="lib-sub">Lesson 51 · Dec 14, 2026 · 5:41</span>
+              <span class="lib-hook">Open hands govern more territory than clenched fists ever will.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="steward" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-54-Balancing-the-Bag-e3tls4p" data-h="200" data-label="Episode 54 — Balancing the Bag">
+              <span class="lib-num">54</span>
+              <span class="lib-main"><span class="lib-title">Balancing the Bag</span>
+              <span class="lib-sub">Lesson 50 · Dec 13, 2026 · 5:41</span>
+              <span class="lib-hook">Tithing declares who sits on the throne of your finances.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="steward" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-53-Empty-The-Bag-The-Strategy-of-Renewal-e3tlrvv" data-h="200" data-label="Episode 53 — Empty The Bag: The Strategy of Renewal">
+              <span class="lib-num">53</span>
+              <span class="lib-main"><span class="lib-title">Empty The Bag: The Strategy of Renewal</span>
+              <span class="lib-sub">Lesson 49 · Dec 12, 2026 · 5:45</span>
+              <span class="lib-hook">You cannot fill what you refuse to empty — generosity is the release valve.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="steward" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-52-Redefining-the-Bag-Capacity-over-Currency-e3tlrrb" data-h="200" data-label="Episode 52 — Redefining the Bag: Capacity over Currency">
+              <span class="lib-num">52</span>
+              <span class="lib-main"><span class="lib-title">Redefining the Bag: Capacity over Currency</span>
+              <span class="lib-sub">Lesson 48 · Dec 11, 2026 · 5:30</span>
+              <span class="lib-hook">Expand your capacity before you ask for increase — the bag must fit the blessing.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="steward" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-51-A-Culture-of-Constraint--Unlearning-the-Lie-e3tlrn2" data-h="200" data-label="Episode 51 — A Culture of Constraint + Unlearning the Lie">
+              <span class="lib-num">51</span>
+              <span class="lib-main"><span class="lib-title">A Culture of Constraint + Unlearning the Lie</span>
+              <span class="lib-sub">Lesson 47 · Dec 10, 2026 · 6:38</span>
+              <span class="lib-hook">Gratitude is the wrecking ball for every lie scarcity told you.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="steward" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-50-BREAKING-FREE-Shattering-the-Scarcity-Mindset-e3tlrgl" data-h="200" data-label="Episode 50 — BREAKING FREE: Shattering the Scarcity Mindset">
+              <span class="lib-num">50</span>
+              <span class="lib-main"><span class="lib-title">BREAKING FREE: Shattering the Scarcity Mindset</span>
+              <span class="lib-sub">Lesson 46 · Dec 9, 2026 · 5:42</span>
+              <span class="lib-hook">Scarcity is a stronghold, not a circumstance — strongholds fall to governors, not victims.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="faith" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-49-The-Cost-of-Worship-Surrendering-the-Illusion-of-More-e3thb3n" data-h="200" data-label="Episode 49 — The Cost of Worship: Surrendering the Illusion of More">
+              <span class="lib-num">49</span>
+              <span class="lib-main"><span class="lib-title">The Cost of Worship: Surrendering the Illusion of More</span>
+              <span class="lib-sub">Lesson 45 · Dec 8, 2026 · 5:35</span>
+              <span class="lib-hook">Whatever you worship, you serve — make sure it isn&#x27;t &quot;more.&quot;</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="steward" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-48-Redefining-Wealth-When-Money-Becomes-the-Measure-e3thb0d" data-h="200" data-label="Episode 48 — Redefining Wealth: When Money Becomes the Measure">
+              <span class="lib-num">48</span>
+              <span class="lib-main"><span class="lib-title">Redefining Wealth: When Money Becomes the Measure</span>
+              <span class="lib-sub">Lesson 44 · Dec 7, 2026 · 5:33</span>
+              <span class="lib-hook">If money measures you, you&#x27;ve abdicated — dethrone it.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="steward" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-47-Manna--Multiplication--and-the-Mystery-of-Enough--The-Silent-Saboteur-of-Growth-e3thasa" data-h="200" data-label="Episode 47 — Manna, Multiplication, and the Mystery of Enough + The Silent Saboteur of Growth">
+              <span class="lib-num">47</span>
+              <span class="lib-main"><span class="lib-title">Manna, Multiplication, and the Mystery of Enough + The Silent Saboteur of Growth</span>
+              <span class="lib-sub">Lesson 43 · Dec 6, 2026 · 5:47</span>
+              <span class="lib-hook">Name the scarcity script out loud — unnamed lies govern silently.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="steward" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-46-The-Scarcity-Trap--The-Currency-of-Provision-e3thaou" data-h="200" data-label="Episode 46 — The Scarcity Trap + The Currency of Provision">
+              <span class="lib-num">46</span>
+              <span class="lib-main"><span class="lib-title">The Scarcity Trap + The Currency of Provision</span>
+              <span class="lib-sub">Lesson 42 · Dec 5, 2026 · 5:34</span>
+              <span class="lib-hook">People are provision — your network is Kingdom net worth.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="steward" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-45-Check-Your-Stride-e3tham2" data-h="200" data-label="Episode 45 — Check Your Stride">
+              <span class="lib-num">45</span>
+              <span class="lib-main"><span class="lib-title">Check Your Stride</span>
+              <span class="lib-sub">Lesson 41 · Dec 4, 2026 · 5:21</span>
+              <span class="lib-hook">Every belief you carry is either currency or contraband — audit the bag.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="steward" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-44-Its-Time-to-Build--MAKING-MONEY-MOVES-The-Cost-of-Becoming-e3thaiu" data-h="200" data-label="Episode 44 — It&#x27;s Time to Build + MAKING MONEY MOVES: The Cost of Becoming">
+              <span class="lib-num">44</span>
+              <span class="lib-main"><span class="lib-title">It&#x27;s Time to Build + MAKING MONEY MOVES: The Cost of Becoming</span>
+              <span class="lib-sub">Lesson 40 · Dec 3, 2026 · 5:31</span>
+              <span class="lib-hook">Identity first, income second — the bag follows the becoming.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="faith" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-43-Embrace-the-Surrender-e3thaes" data-h="200" data-label="Episode 43 — Embrace the Surrender">
+              <span class="lib-num">43</span>
+              <span class="lib-main"><span class="lib-title">Embrace the Surrender</span>
+              <span class="lib-sub">Lesson 39 · Dec 3, 2026 · 5:30</span>
+              <span class="lib-hook">Release the outcome; keep the obedience — that&#x27;s the whole strategy.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="faith" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-42-Gods-Provision-in-the-Wilderness--Recalibrate-and-Rest-e3r5duv" data-h="200" data-label="Episode 42 — God&#x27;s Provision in the Wilderness + Recalibrate and Rest">
+              <span class="lib-num">42</span>
+              <span class="lib-main"><span class="lib-title">God&#x27;s Provision in the Wilderness + Recalibrate and Rest</span>
+              <span class="lib-sub">Lesson 38 · Dec 1, 2026 · 5:56</span>
+              <span class="lib-hook">Stop hoarding, start trusting — rest is a governor&#x27;s discipline, not laziness.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="identity" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-41-The-Illusion-of-Self-Protection-e3r5dts" data-h="200" data-label="Episode 41 — The Illusion of Self-Protection">
+              <span class="lib-num">41</span>
+              <span class="lib-main"><span class="lib-title">The Illusion of Self-Protection</span>
+              <span class="lib-sub">Lesson 37 · Nov 30, 2026 · 5:53</span>
+              <span class="lib-hook">The walls you built for protection are now the prison limiting your territory.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="identity" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-40-Becoming-Whole-e3r5dsl" data-h="200" data-label="Episode 40 — Becoming Whole">
+              <span class="lib-num">40</span>
+              <span class="lib-main"><span class="lib-title">Becoming Whole</span>
+              <span class="lib-sub">Lesson 36 · Nov 29, 2026 · 6:09</span>
+              <span class="lib-hook">Healing isn&#x27;t separate from your business strategy — it is the strategy.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="power" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-39-Do-the-Work-Preparing-the-Ground-for-Purpose-e3r5dqb" data-h="200" data-label="Episode 39 — Do the Work: Preparing the Ground for Purpose">
+              <span class="lib-num">39</span>
+              <span class="lib-main"><span class="lib-title">Do the Work: Preparing the Ground for Purpose</span>
+              <span class="lib-sub">Lesson 35 · Nov 28, 2026 · 5:49</span>
+              <span class="lib-hook">The wilderness isn&#x27;t punishment — it&#x27;s preparation for weight.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="identity" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-38-From-the-Inside-Out-e3r5doa" data-h="200" data-label="Episode 38 — From the Inside Out">
+              <span class="lib-num">38</span>
+              <span class="lib-main"><span class="lib-title">From the Inside Out</span>
+              <span class="lib-sub">Lesson 34 · Nov 27, 2026 · 5:58</span>
+              <span class="lib-hook">Return to who you were before the world taught you doubt — that&#x27;s your original blueprint.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="identity" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-37-Embracing-Your-Second-Skin-e3r547i" data-h="200" data-label="Episode 37 — Embracing Your Second Skin">
+              <span class="lib-num">37</span>
+              <span class="lib-main"><span class="lib-title">Embracing Your Second Skin</span>
+              <span class="lib-sub">Lesson 33 · Nov 26, 2026 · 5:51</span>
+              <span class="lib-hook">If you have to perform your brand, it&#x27;s not your skin — shed it.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="identity" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-36-Authenticity-in-Love-and-Leadership-e3r544p" data-h="200" data-label="Episode 36 — Authenticity in Love and Leadership">
+              <span class="lib-num">36</span>
+              <span class="lib-main"><span class="lib-title">Authenticity in Love and Leadership</span>
+              <span class="lib-sub">Lesson 32 · Nov 25, 2026 · 5:35</span>
+              <span class="lib-hook">Covenant at home is the training ground for governance in the marketplace.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="faith" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-35-Singleness-and-Stillness-e3r0aei" data-h="200" data-label="Episode 35 — Singleness and Stillness">
+              <span class="lib-num">35</span>
+              <span class="lib-main"><span class="lib-title">Singleness and Stillness</span>
+              <span class="lib-sub">Lesson 31 · Nov 24, 2026 · 6:09</span>
+              <span class="lib-hook">Your waiting season isn&#x27;t empty — it&#x27;s your equipping season.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="steward" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-34-Laying-the-Foundation-e3r0ac9" data-h="200" data-label="Episode 34 — Laying the Foundation">
+              <span class="lib-num">34</span>
+              <span class="lib-main"><span class="lib-title">Laying the Foundation</span>
+              <span class="lib-sub">Lesson 30 · Nov 23, 2026 · 5:55</span>
+              <span class="lib-hook">Private disciplines are the load-bearing walls of public influence.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="faith" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-33-The-Battle-Is-Not-Yours-e3r0aau" data-h="200" data-label="Episode 33 — The Battle is Not Yours">
+              <span class="lib-num">33</span>
+              <span class="lib-main"><span class="lib-title">The Battle is Not Yours</span>
+              <span class="lib-sub">Lesson 29 · Nov 22, 2026 · 5:58</span>
+              <span class="lib-hook">Put on the armor — your marketplace has a spiritual front line.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="steward" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-32-Brick-by-Brick-e3r0a8n" data-h="200" data-label="Episode 32 — Brick by Brick">
+              <span class="lib-num">32</span>
+              <span class="lib-main"><span class="lib-title">Brick by Brick</span>
+              <span class="lib-sub">Lesson 28 · Nov 21, 2026 · 5:52</span>
+              <span class="lib-hook">Empires are built in solitude before they&#x27;re celebrated in public.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="identity" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-31-Follow-the-Yellow-Brick-Road-e3r0a5f" data-h="200" data-label="Episode 31 — Follow The Yellow Brick Road">
+              <span class="lib-num">31</span>
+              <span class="lib-main"><span class="lib-title">Follow The Yellow Brick Road</span>
+              <span class="lib-sub">Lesson 27 · Nov 20, 2026 · 5:48</span>
+              <span class="lib-hook">The journey doesn&#x27;t give you courage — it reveals what&#x27;s already in you.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="identity" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-30-The-Invisible-Foundation--From-Conformity-to-Calling-e3r0a3q" data-h="200" data-label="Episode 30 — The Invisible Foundation + From Conformity to Calling">
+              <span class="lib-num">30</span>
+              <span class="lib-main"><span class="lib-title">The Invisible Foundation + From Conformity to Calling</span>
+              <span class="lib-sub">Lesson 26 · Nov 19, 2026 · 6:06</span>
+              <span class="lib-hook">Build the foundation in obscurity — the public reveal is just the receipt.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="steward" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-29-From-Chaos-to-Creation-e3r0a23" data-h="200" data-label="Episode 29 — From Chaos to Creation">
+              <span class="lib-num">29</span>
+              <span class="lib-main"><span class="lib-title">From Chaos to Creation</span>
+              <span class="lib-sub">Lesson 25e · Nov 18, 2026 · 6:00</span>
+              <span class="lib-hook">Speak order into your chaos — you carry the authority to name it.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="identity" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-28-Wichita-The-City-That-Shaped-Me-e3r09kv" data-h="200" data-label="Episode 28 — Wichita: The City That Shaped Me">
+              <span class="lib-num">28</span>
+              <span class="lib-main"><span class="lib-title">Wichita: The City That Shaped Me</span>
+              <span class="lib-sub">Lesson 25d · Nov 17, 2026 · 5:41</span>
+              <span class="lib-hook">Your origin isn&#x27;t your limitation — it&#x27;s your foundation.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="identity" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-27-The-Foundation-of-a-Brand-e3r09jl" data-h="200" data-label="Episode 27 — The Foundation of a Brand">
+              <span class="lib-num">27</span>
+              <span class="lib-main"><span class="lib-title">The Foundation of a Brand</span>
+              <span class="lib-sub">Lesson 25c · Nov 16, 2026 · 5:56</span>
+              <span class="lib-hook">You can&#x27;t brand what you haven&#x27;t built — identity first, image second.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="steward" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-26-From-Idea-to-Impact-The-Ripple-Effect-e3r09ie" data-h="200" data-label="Episode 26 — FROM IDEA TO IMPACT: The Ripple Effect">
+              <span class="lib-num">26</span>
+              <span class="lib-main"><span class="lib-title">FROM IDEA TO IMPACT: The Ripple Effect</span>
+              <span class="lib-sub">Lesson 25b · Nov 15, 2026 · 5:56</span>
+              <span class="lib-hook">You are the business — your ripple is your revenue.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="power" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-25-The-Power-of-Being-the-Boss-e3r09h8" data-h="200" data-label="Episode 25 — The Power of Being the Boss">
+              <span class="lib-num">25</span>
+              <span class="lib-main"><span class="lib-title">The Power of Being the Boss</span>
+              <span class="lib-sub">Lesson 25a · Nov 14, 2026 · 5:52</span>
+              <span class="lib-hook">The most powerful boss is the one who never forgets who the real Boss is.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="power" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-24-The-Power-of-Failure--The-Power-of-Worship-e3r09g0" data-h="200" data-label="Episode 24 — The Power of Failure + The Power of Worship">
+              <span class="lib-num">24</span>
+              <span class="lib-main"><span class="lib-title">The Power of Failure + The Power of Worship</span>
+              <span class="lib-sub">Lesson 24 · Nov 13, 2026 · 6:06</span>
+              <span class="lib-hook">Failure isn&#x27;t disqualification from dominion — it&#x27;s often the doorway.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="power" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-23-The-Power-to-Serve-e3r09el" data-h="200" data-label="Episode 23 — The Power to Serve">
+              <span class="lib-num">23</span>
+              <span class="lib-main"><span class="lib-title">The Power to Serve</span>
+              <span class="lib-sub">Lesson 23 · Nov 12, 2026 · 6:13</span>
+              <span class="lib-hook">In this Kingdom, the towel outranks the title.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="power" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-22-The-Power-of-Trusting-Authority-e3r09df" data-h="200" data-label="Episode 22 — The Power of Trusting Authority">
+              <span class="lib-num">22</span>
+              <span class="lib-main"><span class="lib-title">The Power of Trusting Authority</span>
+              <span class="lib-sub">Lesson 22 · Nov 11, 2026 · 6:17</span>
+              <span class="lib-hook">You cannot exercise authority you refuse to submit to.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="power" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-21-The-Sacred-Tension-of-Unseen-Power--The-Power-to-Reconcile-e3r09c3" data-h="200" data-label="Episode 21 — The Sacred Tension of Unseen Power + The Power to Reconcile">
+              <span class="lib-num">21</span>
+              <span class="lib-main"><span class="lib-title">The Sacred Tension of Unseen Power + The Power to Reconcile</span>
+              <span class="lib-sub">Lesson 21 · Nov 10, 2026 · 6:01</span>
+              <span class="lib-hook">Reconciliation isn&#x27;t weakness — it&#x27;s power&#x27;s highest exercise.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="power" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-20-Power--Reimagined-Silent-Influence-e3r09b7" data-h="200" data-label="Episode 20 — Power, Reimagined: Silent Influence">
+              <span class="lib-num">20</span>
+              <span class="lib-main"><span class="lib-title">Power, Reimagined: Silent Influence</span>
+              <span class="lib-sub">Lesson 20 · Nov 9, 2026 · 6:01</span>
+              <span class="lib-hook">The strongest power in your territory may be the quietest one you carry.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="power" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-19-Navigating-Power-Leading-with-Authority--Rooted-in-Grace-e3r099t" data-h="200" data-label="Episode 19 — NAVIGATING POWER: Leading with Authority, Rooted in Grace">
+              <span class="lib-num">19</span>
+              <span class="lib-main"><span class="lib-title">NAVIGATING POWER: Leading with Authority, Rooted in Grace</span>
+              <span class="lib-sub">Lesson 19 · Nov 8, 2026 · 5:59</span>
+              <span class="lib-hook">Power doesn&#x27;t corrupt governors — it reveals them.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="faith" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-18-Gods-Plan-e3r098l" data-h="200" data-label="Episode 18 — God&#x27;s Plan">
+              <span class="lib-num">18</span>
+              <span class="lib-main"><span class="lib-title">God&#x27;s Plan</span>
+              <span class="lib-sub">Lesson 18 · Nov 7, 2026 · 5:49</span>
+              <span class="lib-hook">Grace doesn&#x27;t lower your territory&#x27;s standard — it sustains you while you meet it.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="identity" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-17-Wired-by-God-e3r0977" data-h="200" data-label="Episode 17 — Wired by God">
+              <span class="lib-num">17</span>
+              <span class="lib-main"><span class="lib-title">Wired by God</span>
+              <span class="lib-sub">Lesson 17 · Nov 6, 2026 · 5:45</span>
+              <span class="lib-hook">Your temperament isn&#x27;t a flaw in your design; it&#x27;s a feature of your assignment.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="steward" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-16-Reclaiming-the-Power-of-Your-Response-e3r0953" data-h="200" data-label="Episode 16 — Reclaiming the Power of Your Response">
+              <span class="lib-num">16</span>
+              <span class="lib-main"><span class="lib-title">Reclaiming the Power of Your Response</span>
+              <span class="lib-sub">Lesson 16 · Nov 5, 2026 · 5:57</span>
+              <span class="lib-hook">Your reactions are decrees — govern your emotions or they will govern you.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="faith" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-15-Responsibility-as-Worship--The-Hidden-Cost-of-Evasion-e3r092u" data-h="200" data-label="Episode 15 — Responsibility as Worship + The Hidden Cost of Evasion">
+              <span class="lib-num">15</span>
+              <span class="lib-main"><span class="lib-title">Responsibility as Worship + The Hidden Cost of Evasion</span>
+              <span class="lib-sub">Lesson 15 · Nov 4, 2026 · 6:04</span>
+              <span class="lib-hook">Evasion is abdication — lose the small accountabilities, lose the big territory.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="steward" data-embed="https://open.spotify.com/embed/episode/5oxPUsA5SUdknYpO4Q3UqN?utm_source=generator&theme=0" data-h="232" data-label="Episode 14 — Finding the Balance">
+              <span class="lib-num">14</span>
+              <span class="lib-main"><span class="lib-title">Finding the Balance</span>
+              <span class="lib-sub">Lesson 14 · Nov 3, 2026 · 5:56</span>
+              <span class="lib-hook">Governance without balance becomes tyranny — even over yourself.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="steward" data-embed="https://open.spotify.com/embed/episode/69ROMAvwsXF8KIsw4vYTWW?utm_source=generator&theme=0" data-h="232" data-label="Episode 13 — Divine Connections">
+              <span class="lib-num">13</span>
+              <span class="lib-main"><span class="lib-title">Divine Connections</span>
+              <span class="lib-sub">Lesson 13 · Nov 2, 2026 · 5:39</span>
+              <span class="lib-hook">No one governs alone — show me your circle, I&#x27;ll show you your ceiling.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="steward" data-embed="https://open.spotify.com/embed/episode/7bCwI0J1yuaodwpTT00gX8?utm_source=generator&theme=0" data-h="232" data-label="Episode 12 — STEWARDSHIP &amp; ACCOUNTABILITY: The Weight of the Crown">
+              <span class="lib-num">12</span>
+              <span class="lib-main"><span class="lib-title">STEWARDSHIP &amp; ACCOUNTABILITY: The Weight of the Crown</span>
+              <span class="lib-sub">Lesson 12 · Nov 1, 2026 · 5:42</span>
+              <span class="lib-hook">The crown is heavy because it was never yours — stewardship is borrowed glory.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="steward" data-embed="https://open.spotify.com/embed/episode/2wetu1N1xrbTQkjks2ZB9G?utm_source=generator&theme=0" data-h="232" data-label="Episode 11 — The One Thing">
+              <span class="lib-num">11</span>
+              <span class="lib-main"><span class="lib-title">The One Thing</span>
+              <span class="lib-sub">Lesson 11 · Oct 31, 2026 · 6:04</span>
+              <span class="lib-hook">Divided focus builds divided kingdoms — one assignment, one territory.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="power" data-embed="https://open.spotify.com/embed/episode/4yCE2Y1Jd4janIrWq9Q9SF?utm_source=generator&theme=0" data-h="232" data-label="Episode 10 — Pick Up Your Cross + Dying to Yourself: The Path to True Leadership">
+              <span class="lib-num">10</span>
+              <span class="lib-main"><span class="lib-title">Pick Up Your Cross + Dying to Yourself: The Path to True Leadership</span>
+              <span class="lib-sub">Lesson 10 · Oct 30, 2026 · 5:53</span>
+              <span class="lib-hook">Every throne requires a cross first — what are you being asked to lay down?</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="power" data-embed="https://open.spotify.com/embed/episode/2P2on75azh2CiIOqNekrpc?utm_source=generator&theme=0" data-h="232" data-label="Episode 9 — CALLED TO LEAD + Answering the Divine Dial Tone">
+              <span class="lib-num">9</span>
+              <span class="lib-main"><span class="lib-title">CALLED TO LEAD + Answering the Divine Dial Tone</span>
+              <span class="lib-sub">Lesson 9 · Oct 29, 2026 · 6:08</span>
+              <span class="lib-hook">A boss manages people; a governor carries responsibility — which are you building?</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="identity" data-embed="https://open.spotify.com/embed/episode/5sJUvo5SFZr5CbOmVtVK9y?utm_source=generator&theme=0" data-h="232" data-label="Episode 8 — It&#x27;s Time to Shed">
+              <span class="lib-num">8</span>
+              <span class="lib-main"><span class="lib-title">It&#x27;s Time to Shed</span>
+              <span class="lib-sub">Lesson 8 · Oct 28, 2026 · 6:03</span>
+              <span class="lib-hook">You cannot carry new territory in old skin.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="faith" data-embed="https://open.spotify.com/embed/episode/7kJ9MTVxDaXFFJd11O61oR?utm_source=generator&theme=0" data-h="232" data-label="Episode 7 — Love Letters + What&#x27;s Your Gift?">
+              <span class="lib-num">7</span>
+              <span class="lib-main"><span class="lib-title">Love Letters + What&#x27;s Your Gift?</span>
+              <span class="lib-sub">Lesson 7 · Oct 27, 2026 · 6:04</span>
+              <span class="lib-hook">Scripture is your governing document; your gift is your jurisdiction.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="identity" data-embed="https://open.spotify.com/embed/episode/1xFH0U1TxvHo2bjvUyoGeq?utm_source=generator&theme=0" data-h="232" data-label="Episode 6 — Dirty Dancing: The Holy Ghost Shuffle">
+              <span class="lib-num">6</span>
+              <span class="lib-main"><span class="lib-title">Dirty Dancing: The Holy Ghost Shuffle</span>
+              <span class="lib-sub">Lesson 6 · Oct 26, 2026 · 5:57</span>
+              <span class="lib-hook">A whispered word over a fifteen-year-old still governs her empire — what word is governing you?</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="identity" data-embed="https://open.spotify.com/embed/episode/4c81E6gRPhYcGpcPUXXb00?utm_source=generator&theme=0" data-h="232" data-label="Episode 5 — IN THE BEGINNING: You Are Chosen">
+              <span class="lib-num">5</span>
+              <span class="lib-main"><span class="lib-title">IN THE BEGINNING: You Are Chosen</span>
+              <span class="lib-sub">Lesson 5 · Oct 25, 2026 · 5:45</span>
+              <span class="lib-hook">You were chosen for territory before you ever wrote a business plan.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="identity" data-embed="https://open.spotify.com/embed/episode/6y99KEOuJ79vw8CmRWwXll?utm_source=generator&theme=0" data-h="232" data-label="Episode 4 — Hindsight. + Who&#x27;s Calling My Phone">
+              <span class="lib-num">4</span>
+              <span class="lib-main"><span class="lib-title">Hindsight. + Who&#x27;s Calling My Phone</span>
+              <span class="lib-sub">Lesson 4 · Oct 24, 2026 · 5:56</span>
+              <span class="lib-hook">Answer the call before you have the credentials — obedience is the qualification.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="faith" data-embed="https://open.spotify.com/embed/episode/1pUQK68IU0Yvec46QGXQdb?utm_source=generator&theme=0" data-h="232" data-label="Episode 3 — GRACEFULLY BROKEN: When Weakness Becomes Strength + Called into the Wilderness">
+              <span class="lib-num">3</span>
+              <span class="lib-main"><span class="lib-title">GRACEFULLY BROKEN: When Weakness Becomes Strength + Called into the Wilderness</span>
+              <span class="lib-sub">Lesson 3 · Oct 23, 2026 · 5:47</span>
+              <span class="lib-hook">Your wilderness is not exile — it&#x27;s your commissioning ground.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="power" data-embed="https://open.spotify.com/embed/episode/7tLyDOTwOo3qbHfYlfTEc1?utm_source=generator&theme=0" data-h="232" data-label="Episode 2 — Prepare for the Ride">
+              <span class="lib-num">2</span>
+              <span class="lib-main"><span class="lib-title">Prepare for the Ride</span>
+              <span class="lib-sub">Lesson 2 · Oct 22, 2026 · 5:51</span>
+              <span class="lib-hook">Every ruler is broken in private before being trusted in public.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <button type="button" class="lib-row" data-theme="faith" data-embed="https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/Episode-1-Its-an-Inside-Job--The-Heart-of-the-Matter-e3r01pk/a-acvl2ln" data-h="200" data-label="Episode 1 — It&#x27;s an Inside Job — The Heart of the Matter">
+              <span class="lib-num">1</span>
+              <span class="lib-main"><span class="lib-title">It&#x27;s an Inside Job — The Heart of the Matter</span>
+              <span class="lib-sub">Lesson 1 · Oct 21, 2026 · 6:16</span>
+              <span class="lib-hook">Before the strategy, before the marketplace moves — the matter of the heart.</span></span>
+              <span class="lib-play" aria-hidden="true">&#9654;</span>
+            </button>
+        </div>
+        <p class="lib-note">New episodes land here daily — and the whole library also lives on Spotify, one tap away.</p>
+      </div>
+    </section>
+
+    <!-- ============ SUBSCRIBE ============ -->
+    <section class="subscribe-band" id="subscribe">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="rule-label">Never Miss a Lesson</p>
+          <h2>One link. Every episode. Always.</h2>
+          <p>
+            This is the show’s home — one link that brings every new episode of
+            <em>HINDSIGHT | The Human Experience Through the Lens of Mission and Marketplace</em> straight to you. Save it once, and each new
+            lesson arrives on its own, right in the podcast app you already love.
+          </p>
+        </div>
+        <div class="feed-box">
+          <a class="btn btn-gold" href="https://open.spotify.com/show/033JQ2ZrjziJphEEvd7OBz" target="_blank" rel="noopener">Listen on Spotify</a>
+          <a class="btn btn-outline-light" href="#episodes">Play Episodes Here</a>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="num">01</span>
+            <h3>Save your link</h3>
+            <p>Save this page — PattyMaxine.com/podcast — and every episode is always one tap away.</p>
+          </div>
+          <div class="step">
+            <span class="num">02</span>
+            <h3>Open Spotify</h3>
+            <p>Tap Listen on Spotify above, or search HINDSIGHT in the Spotify app.</p>
+          </div>
+          <div class="step">
+            <span class="num">03</span>
+            <h3>Follow the show</h3>
+            <p>Tap Follow, and tomorrow’s lesson will be waiting for you.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT LATOSHA ============ -->
+    <section class="about-author" id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="rule-label">About the Author</p>
+          <h2>Meet <span class="si si-l">L</span>aTosha Letchaw</h2>
+        </div>
+        <p class="mantra">“And that’s okay. <em>BUT GOD.</em>”</p>
+        <div class="author-grid">
+          <div>
+            <p>
+              LaTosha Letchaw didn’t set out to write a book about business. She set out to
+              tell the truth about what it costs to become — the seasons that didn’t make
+              sense, the doors that closed, the faith that held anyway. <em>HINDSIGHT</em>
+              is that story, and this podcast is her walking it out with you, one lesson
+              at a time.
+            </p>
+            <p>
+              By day, she is a Texas broker and the founder of Patty Maxine Realty Group in
+              Mesquite, serving families and investors across the Dallas–Fort Worth area.
+              Her work — in real estate and on these pages — runs on the same conviction:
+              homeownership builds legacy, and legacy changes everything for the
+              generations coming behind us.
+            </p>
+            <p>
+              Her community gathers weekly at The P.L.A.C.E. Book Club, where the lessons
+              of <em>HINDSIGHT</em> become conversation, prayer, and practical next steps.
+              Whether you found her through a closing table, a book club chair, or this
+              podcast — welcome. You’re in the right place.
+            </p>
+          </div>
+          <aside class="author-facts">
+            <h3>At a glance</h3>
+            <ul>
+              <li>Author of <em>HINDSIGHT</em></li>
+              <li>Texas Broker — Patty Maxine Realty Group</li>
+              <li>BUY • INVEST • SELL</li>
+              <li>LUXURY • LEGACY • LOCATION</li>
+              <li>Based in Mesquite, TX — serving the DFW area</li>
+              <li>Author of the book behind the podcast — hosted by Maya &amp; Jordan</li>
+            </ul>
+            <p class="creed">Community · Homeownership · Legacy</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BOOK BAND ============ -->
+    <section class="book-band" id="book">
+      <div class="wrap book-grid">
+        <div class="book-cover-frame book-covers-pair">
+              <img src="https://static.wixstatic.com/media/118c9d_e92ace7f0f70449fb24c0a4cdb21a544~mv2.jpg" alt="The front cover of HINDSIGHT by LaTosha Letchaw — The Human Experience Through the Lens of Mission and Marketplace" loading="lazy" />
+              <img src="https://static.wixstatic.com/media/118c9d_d87071b8d58640c3b2b3c480562b42f2~mv2.jpg" alt="The back cover of HINDSIGHT by LaTosha Letchaw — Find Your Second Skin" loading="lazy" />
+            </div>
+        <div>
+          <div class="section-head" style="margin-bottom: 8px;">
+            <p class="rule-label">The Book</p>
+            <h2>Read the book behind the podcast</h2>
+          </div>
+          <p>
+            Every episode starts on these pages. <em>HINDSIGHT — The Human Experience
+            through the Lens of Mission and Marketplace</em> is LaTosha’s letter to
+            anyone building a life and a business at the same time: honest about the
+            cost, anchored in faith, and clear-eyed about the legacy on the other side
+            of obedience.
+          </p>
+          <p class="book-quote">“The Human Experience through the Lens of Mission and Marketplace.”</p>
+          <a class="btn btn-dark" href="https://www.pattymaxine.com/_paylink/s7PH-gdIWMDS" target="_blank" rel="noopener">Get HINDSIGHT</a>
+        </div>
+      </div>
+    </section>
+
+        <!-- ============ IN HER OWN WORDS — BRE ============ -->
+    <section class="bre" id="bre">
+      <div class="wrap">
+        <p class="sec-label">She Teaches HINDSIGHT Principles</p>
+        <h2>In Her Own <span class="si si-w">W</span>ords</h2>
+        <p class="bre-frame">LaTosha teaches HINDSIGHT principles: look back honestly, name the pattern, build the foundation, then build the life. This is what that teaching looks like from the inside — from the woman who works beside her every day.</p>
+      </div>
+      <div class="bre-rail"><div class="bre-track"><div class="bre-card"><span class="bre-chip">See It Clearly</span><p class="bre-quote">“I learned to operate in survival mode. She is teaching me another way.”</p></div><div class="bre-card"><span class="bre-chip">See It Clearly</span><p class="bre-quote">“Tosha handles situations in real time. She puts things in place. Watching her is opening my eyes.”</p></div><div class="bre-card"><span class="bre-chip">Foundation First</span><p class="bre-quote">“Foundation first. If I don’t put that foundation in place first, I will keep starting and stopping, and that is what delays blessings.”</p></div><div class="bre-card"><span class="bre-chip">Foundation First</span><p class="bre-quote">“She teaches the importance of showing up — for others and for myself — consistently.”</p></div><div class="bre-card"><span class="bre-chip">Abundance, Not Lack</span><p class="bre-quote">“Tosha is teaching me how to navigate and operate from a place of abundance, peace, and prosperity.”</p></div><div class="bre-card"><span class="bre-chip">Abundance, Not Lack</span><p class="bre-quote">“She helps me break thinking patterns and decisions made from lack and fear.”</p></div><div class="bre-card"><span class="bre-chip">Peace With Power</span><p class="bre-quote">“She teaches me how to keep peace, but not give away my power.”</p></div><div class="bre-card"><span class="bre-chip">Peace With Power</span><p class="bre-quote">“Letting things slide and tolerating disrespect so everyone else is pleased is not keeping the peace. It is protecting everyone else’s peace but my own.”</p></div><div class="bre-card"><span class="bre-chip">Aligned</span><p class="bre-quote">“We are aligned to help each other grow, personally and spiritually.”</p></div><div class="bre-card"><span class="bre-chip">See It Clearly</span><p class="bre-quote">“I learned to operate in survival mode. She is teaching me another way.”</p></div><div class="bre-card"><span class="bre-chip">See It Clearly</span><p class="bre-quote">“Tosha handles situations in real time. She puts things in place. Watching her is opening my eyes.”</p></div><div class="bre-card"><span class="bre-chip">Foundation First</span><p class="bre-quote">“Foundation first. If I don’t put that foundation in place first, I will keep starting and stopping, and that is what delays blessings.”</p></div><div class="bre-card"><span class="bre-chip">Foundation First</span><p class="bre-quote">“She teaches the importance of showing up — for others and for myself — consistently.”</p></div><div class="bre-card"><span class="bre-chip">Abundance, Not Lack</span><p class="bre-quote">“Tosha is teaching me how to navigate and operate from a place of abundance, peace, and prosperity.”</p></div><div class="bre-card"><span class="bre-chip">Abundance, Not Lack</span><p class="bre-quote">“She helps me break thinking patterns and decisions made from lack and fear.”</p></div><div class="bre-card"><span class="bre-chip">Peace With Power</span><p class="bre-quote">“She teaches me how to keep peace, but not give away my power.”</p></div><div class="bre-card"><span class="bre-chip">Peace With Power</span><p class="bre-quote">“Letting things slide and tolerating disrespect so everyone else is pleased is not keeping the peace. It is protecting everyone else’s peace but my own.”</p></div><div class="bre-card"><span class="bre-chip">Aligned</span><p class="bre-quote">“We are aligned to help each other grow, personally and spiritually.”</p></div></div></div>
+      <div class="wrap bre-attr">
+        <p class="bre-name">BreAhnna Roberts</p>
+        <p class="bre-role">Business Partner</p>
+        <p class="bre-note">Shared with her blessing. Hover or tap to pause and read.</p>
+      </div>
+    </section>
+    <!-- ============ PERSONAL ============ -->
+    <section class="personal" id="personal">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="rule-label">From My House to Yours</p>
+          <h2>Real life, real faith, real home.</h2>
+        </div>
+        <div class="personal-grid">
+          <img src="https://static.wixstatic.com/media/118c9d_196c04f7908b47b08f95d0c5e6f41a78~mv2.png" alt="LaTosha Letchaw smiling, in a camel blazer over a black Patty Maxine shirt" loading="lazy" />
+          <div>
+            <p>
+              Before the titles and the transactions, I am a wife, a believer, and a woman who learned
+              most of these lessons the slow way — at my own kitchen table, usually with my dogs
+              at my feet and a cup of coffee going cold.
+            </p>
+            <p>
+              <em>HINDSIGHT</em> is where I tell the truth about that journey: the deals, the detours,
+              and the God who wastes none of it. If you have ever needed proof that your past is
+              preparation and not a verdict, pull up a chair. There is room at this table for you.
+            </p>
+            <p class="script-sign">— <span class="si-l">L</span>aTosha</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONNECT ============ -->
+    <section class="connect" id="connect">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="rule-label">Go Deeper</p>
+          <h2>Don’t just listen — gather.</h2>
+        </div>
+        <div class="connect-grid">
+          <div class="connect-card">
+            <span class="when">Tuesdays · 7:00 PM CT</span>
+            <h3>The P.L.A.C.E. Book Club</h3>
+            <p>
+              The lessons don’t end when the episode does. Join the book club — in person
+              in Mesquite, TX, or live on Zoom — and work through <em>HINDSIGHT</em>
+              together, one week at a time.
+            </p>
+            <a class="btn btn-gold" href="https://zcal.co/pattymaxinerealty/place-book-club" target="_blank" rel="noopener">Join the Book Club</a>
+          </div>
+          <div class="connect-card">
+            <span class="when">Let’s Talk Strategy</span>
+            <h3>Book a quick call</h3>
+            <p>
+              Thinking about buying, selling, or investing — or building a business with
+              legacy in mind? Book a quick strategy call with LaTosha, and connect with
+              her directly.
+            </p>
+            <a class="btn btn-outline-dark" href="https://blinq.me/qJFOnNFExkDN" target="_blank" rel="noopener">Connect with LaTosha</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REVIEW ============ -->
+    <section class="review" id="review">
+      <div class="wrap">
+        <div class="stars" aria-hidden="true">★ ★ ★ ★ ★</div>
+        <h2>Love the show? Leave a review.</h2>
+        <p>
+          If a lesson met you where you are, the kindest thing you can do is say so.
+          Open the show in your podcast app, leave a rating and a few words, and help
+          another listener find their way here. Then share an episode with one person
+          who needs it.
+        </p>
+      </div>
+    </section>
+
+    <script>
+      (function () {
+        // Gentle reveal-on-scroll; content stays visible if JS fails.
+        var els = document.querySelectorAll('section, .connect-card, .step, .player-card');
+        if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        els.forEach(function (el) { el.style.opacity = '0'; el.style.transform = 'translateY(14px)'; el.style.transition = 'opacity .6s ease, transform .6s ease'; });
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'none'; io.unobserve(e.target); } });
+        }, { threshold: 0.08 });
+        els.forEach(function (el) { io.observe(el); });
+      })();
+    </script>
+  
+    <script>
+      (function () {
+        var player = document.getElementById('libPlayer');
+        var now = document.getElementById('libNow');
+        var rowsBox = document.getElementById('libRows');
+        if (!player || !rowsBox) return;
+        var rows = Array.prototype.slice.call(rowsBox.querySelectorAll('.lib-row'));
+        function load(row, scroll) {
+          rows.forEach(function (r) { r.classList.remove('is-active'); });
+          row.classList.add('is-active');
+          player.src = row.getAttribute('data-embed');
+          player.height = row.getAttribute('data-h') || '200';
+          if (now) now.textContent = 'Now playing — ' + row.getAttribute('data-label');
+          if (scroll) player.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        rows.forEach(function (r) { r.addEventListener('click', function () { load(r, false); }); });
+        var startRow = rows[0]; // newest episode (Ep 57 at build; auto-capture keeps it current)
+        if (startRow) startRow.classList.add('is-active');
+        document.querySelectorAll('.lib-step').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var n = b.getAttribute('data-load');
+            var row = rows.filter(function (r) { return r.getAttribute('data-label').indexOf('Episode ' + n + ' ') === 0 || r.getAttribute('data-label').indexOf('Episode ' + n + ' \u2014') === 0; })[0];
+            if (row) load(row, true);
+          });
+        });
+        document.querySelectorAll('.lib-chip').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            document.querySelectorAll('.lib-chip').forEach(function (c) { c.classList.remove('is-active'); });
+            chip.classList.add('is-active');
+            var f = chip.getAttribute('data-filter');
+            rows.forEach(function (r) { r.style.display = (f === 'all' || r.getAttribute('data-theme') === f) ? '' : 'none'; });
+          });
+        });
+        // Daily auto-capture (Dec 16, 2026): pull the show RSS on page load and
+        // prepend any episode newer than the newest static row, so the library
+        // picks up each day's release with no page edit. Any failure (offline,
+        // CORS, bad XML) leaves the static library exactly as built.
+        function refreshRows() {
+          rows = Array.prototype.slice.call(rowsBox.querySelectorAll('.lib-row'));
+        }
+        function bindRow(r) { r.addEventListener('click', function () { load(r, false); }); }
+        function themeFor(title) {
+          var t = title.toLowerCase();
+          if (/money|bag|wealth|scarcity|marketplace|business|provision|generosity|tithe|steward/.test(t)) return 'steward';
+          if (/power|lead|authority|govern|boss/.test(t)) return 'power';
+          if (/identity|calling|brand|becoming|authentic|skin|whole/.test(t)) return 'identity';
+          return 'faith';
+        }
+        try {
+          fetch('https://anchor.fm/s/1148c0f04/podcast/rss').then(function (res) {
+            if (!res.ok) throw new Error('rss ' + res.status);
+            return res.text();
+          }).then(function (xml) {
+            var doc = new DOMParser().parseFromString(xml, 'text/xml');
+            var items = Array.prototype.slice.call(doc.getElementsByTagName('item'));
+            var newestStatic = 0;
+            rows.forEach(function (r) {
+              var numEl = r.querySelector('.lib-num');
+              var v = numEl ? parseInt(numEl.textContent, 10) : 0;
+              if (v > newestStatic) newestStatic = v;
+            });
+            var fresh = [];
+            items.forEach(function (item) {
+              function tag(name) {
+                var el = item.getElementsByTagName(name)[0];
+                return el ? (el.textContent || '').trim() : '';
+              }
+              var title = tag('title');
+              var m = title.match(/^Episode\s+(\d+)\s*:\s*(.*)$/);
+              if (!m) return;
+              var num = parseInt(m[1], 10);
+              if (num <= newestStatic) return;
+              var link = tag('link');
+              var slug = link.replace(/\/+$/, '').split('/').pop();
+              if (!slug) return;
+              fresh.push({ num: num, title: m[2], slug: slug,
+                           pub: tag('pubDate'), dur: tag('itunes:duration'),
+                           desc: tag('description') });
+            });
+            if (!fresh.length) return;
+            fresh.sort(function (a, b) { return a.num - b.num; });
+            var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+            fresh.forEach(function (ep) {
+              var btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'lib-row';
+              btn.setAttribute('data-theme', themeFor(ep.title));
+              btn.setAttribute('data-embed', 'https://creators.spotify.com/pod/profile/patty-maxine/embed/episodes/' + ep.slug);
+              btn.setAttribute('data-h', '200');
+              btn.setAttribute('data-label', 'Episode ' + ep.num + ' \u2014 ' + ep.title);
+              var sub = '';
+              var d = new Date(ep.pub);
+              if (!isNaN(d)) sub = months[d.getUTCMonth()] + ' ' + d.getUTCDate() + ', ' + d.getUTCFullYear();
+              var dm = ep.dur.match(/^(?:(\d+):)?(\d{1,2}):(\d{2})$/);
+              if (dm) {
+                var mins = parseInt(dm[2], 10) + (dm[1] ? parseInt(dm[1], 10) * 60 : 0);
+                sub += (sub ? ' \u00b7 ' : '') + mins + ':' + dm[3];
+              }
+              var hook = ep.desc.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+              if (hook.length > 140) hook = hook.slice(0, 137).trim() + '\u2026';
+              function span(cls, text) {
+                var s = document.createElement('span');
+                s.className = cls; s.textContent = text; return s;
+              }
+              btn.appendChild(span('lib-num', String(ep.num)));
+              var main = document.createElement('span');
+              main.className = 'lib-main';
+              main.appendChild(span('lib-title', ep.title));
+              main.appendChild(span('lib-sub', sub));
+              if (hook) main.appendChild(span('lib-hook', hook));
+              btn.appendChild(main);
+              var play = span('lib-play', '\u25b6');
+              play.setAttribute('aria-hidden', 'true');
+              btn.appendChild(play);
+              rowsBox.insertBefore(btn, rowsBox.firstChild);
+              bindRow(btn);
+            });
+            refreshRows();
+            var activeChip = document.querySelector('.lib-chip.is-active');
+            var f = activeChip ? activeChip.getAttribute('data-filter') : 'all';
+            rows.forEach(function (r) { r.style.display = (f === 'all' || r.getAttribute('data-theme') === f) ? '' : 'none'; });
+            load(rows[0], false); // stage the newest episode
+          }).catch(function () { /* static library stands */ });
+        } catch (e) { /* static library stands */ }
+      })();
+    </script>
+  
+  </body>
+</html>
