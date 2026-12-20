@@ -7,8 +7,8 @@ h1,h2,h3{font-family:Prata,Georgia,serif;font-weight:400;line-height:1.05}h2{fon
 .script{font-family:"Pinyon Script",cursive;color:#C6A15B;font-size:1.55em;line-height:.6;vertical-align:-.08em}
 .wrap{max-width:1180px;margin:auto;padding:0 20px}section{padding:64px 0}
 .eyebrow{color:#C6A15B;letter-spacing:.22em;font-size:11px;font-weight:900;text-transform:uppercase}
-.hero{padding:72px 0 56px;background:radial-gradient(circle at 80% 10%,#07271E 0,transparent 42%),#000}
-.hero h1{font-size:clamp(48px,9vw,96px);margin:10px 0}.lede{font-size:19px;max-width:760px;color:#EDEEEB}
+.hero{padding:96px 0 56px;background:radial-gradient(circle at 80% 10%,#07271E 0,transparent 42%),#000}
+.hero h1{font-size:clamp(48px,9vw,96px);margin:18px 0;line-height:1.18;padding-top:18px}.lede{font-size:19px;max-width:760px;color:#EDEEEB}
 .btn{display:inline-block;background:#C6A15B;color:#000;font-weight:900;letter-spacing:.1em;text-transform:uppercase;font-size:13px;padding:15px 26px;text-decoration:none;margin:18px 10px 0 0}
 .btn.ghost{background:transparent;color:#C6A15B;border:1px solid #C6A15B}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid2{grid-template-columns:repeat(2,1fr)}.grid4{grid-template-columns:repeat(4,1fr)}
@@ -17,7 +17,15 @@ h1,h2,h3{font-family:Prata,Georgia,serif;font-weight:400;line-height:1.05}h2{fon
 .course span{font-family:Prata,serif;font-size:34px;color:#C6A15B}
 .light{background:#EDEEEB;color:#000}.light .card{background:#fff;border-color:#ccc;border-top-color:#C6A15B}.light .card p{color:#222}
 .green{background:#07271E}details{border-bottom:1px solid #444;padding:16px 0}summary{font-family:Prata,serif;font-size:20px;cursor:pointer}
-.pins{position:sticky;top:0;background:#000;border-bottom:1px solid #C6A15B;padding:12px 0;z-index:5}.pins a{color:#fff;text-decoration:none;margin-right:18px;font-size:13px;font-weight:700}
+.pins{position:sticky;top:0;background:#C6A15B;border-top:2px solid #fff;border-bottom:2px solid #fff;padding:0;z-index:50;width:100%}
+.pins .bar{display:flex;align-items:center;justify-content:space-between;max-width:1180px;margin:auto;padding:0 20px}
+.pins .links{display:flex;flex-wrap:wrap}.pins a{color:#000;text-decoration:none;padding:16px 18px;font-size:13px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.pins a:hover{background:#000;color:#C6A15B}
+.burger{background:#000;color:#C6A15B;border:0;font-size:24px;line-height:1;padding:12px 16px;cursor:pointer}
+.drawer{display:none;background:#000;border-bottom:2px solid #C6A15B}.drawer.open{display:block}
+.drawer a{display:block;color:#fff;text-decoration:none;padding:16px 24px;border-top:1px solid #333;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.drawer a:hover{color:#C6A15B}
+@media(max-width:860px){.pins .links{display:none}}
 footer{padding:36px 20px;text-align:center;color:#EDEEEB;font-size:13px;border-top:1px solid #C6A15B}
 @media(max-width:860px){.grid,.grid2,.grid4{grid-template-columns:1fr}section{padding:44px 0}}
 </style></head><body>
@@ -26,7 +34,7 @@ footer{padding:36px 20px;text-align:center;color:#EDEEEB;font-size:13px;border-t
 <p class="lede">The business operating system for agents who want systems, not just sales. Built by LaTosha Letchaw, Texas Broker — for aspiring agents, producing agents, and the PMRG team.</p>
 <p>One house, three stages, and a formation path that places you by diagnosis, not by what you paid. Start with the Formation Assessment — it names your level and your room.</p>
 <a class="btn" href="#classroom">See the Classroom</a><a class="btn ghost" href="#levels">Find Your Level</a></div></header>
-<nav class="pins"><div class="wrap"><a href="#stages">Stages</a><a href="#doors">Doors</a><a href="#tiers">Tiers</a><a href="#classroom">Classroom</a><a href="#community">Community</a><a href="#levels">Levels</a><a href="#faq">FAQ</a></div></nav>
+<nav class="pins"><div class="bar"><div class="links"><a href="#stages">Stages</a><a href="#doors">Doors</a><a href="#tiers">Tiers</a><a href="#classroom">Classroom</a><a href="#community">Community</a><a href="#levels">Levels</a><a href="#faq">FAQ</a></div><button class="burger" aria-label="Open menu" onclick="document.getElementById('drawer').classList.toggle('open')">☰</button></div><div class="drawer" id="drawer"><a href="#stages">Stages</a><a href="#doors">Doors</a><a href="#tiers">Tiers</a><a href="#classroom">Classroom</a><a href="#community">Community</a><a href="#levels">Levels</a><a href="#faq">FAQ</a></div></nav>
 <section id="stages"><div class="wrap"><p class="eyebrow">One House</p><h2>Three <span class="script">S</span>tages</h2><p class="lede">You enter where you are, and the Formation Levels move you.</p><div class="grid"><article class="card"><h3>Aspiring &amp; newly licensed</h3><p class="tag"></p><p>Texas Agent Blueprint, HINDSIGHT, and the first-90-days system. Free door: Future Agent Society — Agent Roadmap, exam-curious content, Book Club invite.</p></article><article class="card"><h3>Producing agents</h3><p class="tag"></p><p>Seller and buyer systems, expireds, AI workflows, marketing — and New Construction University, the signature track.</p></article><article class="card"><h3>Mentorship &amp; team</h3><p class="tag"></p><p>Mentorship, the Legacy Kit, P.L.A.C.E., and training for the PMRG team.</p></article></div></div></section>
 <section id="doors" class="green"><div class="wrap"><p class="eyebrow">Access</p><h2>The Three <span class="script">D</span>oors</h2><div class="grid"><article class="card"><h3>Door 1 · Public</h3><p class="tag">Anyone can see this</p><p>Lead magnets, the Agent Roadmap, and courses for sale. Free door: Future Agent Society.</p></article><article class="card"><h3>Door 2 · Enrolled</h3><p class="tag">Paying members</p><p>Training library, replays, and community. Members enter through the Formation Assessment — placed by diagnosis, not by what they paid.</p></article><article class="card"><h3>Door 3 · Team only</h3><p class="tag">PMRG Team only</p><p>SOP Library, team training, leadership resources. Nothing here is for sale or included in any tier.</p></article></div></div></section>
 <section id="tiers"><div class="wrap"><p class="eyebrow">Membership</p><h2>Choose Your <span class="script">T</span>ier</h2><p class="lede">Annual is 10× monthly — 2 months free — and unlocks the 90-Day Accelerator at any tier. Tiers are cumulative.</p><div class="grid"><article class="card"><h3>University</h3><p class="tag">$49/mo · $490/yr</p><p>Core classroom — every foundational course. Formation Assessment + welcome, member dashboard, community, Vault replays + resource library, P.L.A.C.E. Book Club.</p></article><article class="card"><h3>Growth</h3><p class="tag">$97/mo · $970/yr</p><p>Everything in University, plus New Construction University, Agent Success Lab weekly, monthly AI workshop + Q&amp;A.</p></article><article class="card"><h3>All Access</h3><p class="tag">$149/mo · $1,490/yr</p><p>Everything in Growth, plus Investor Track, Business Builder, Leadership Academy, Success Boardroom, quarterly group business planning.</p></article></div></div></section>
