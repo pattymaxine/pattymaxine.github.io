@@ -17,8 +17,6 @@
 :root{
   --bronze:#8E7151; --bronze-d:#755a3d; --taupe:#B29C8B; --oyster:#EDEEEB;
   --chocolate:#2B1A10; --card:#ffffff; --line:#d9dbd7; --muted:#5c4a3a; --gold:#C6A15B;
-  /* clearance for the sticky Wix site header (~90-110px) above this embed */
-  --header-clearance:128px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:#EDEEEB;overflow-x:clip}
@@ -53,8 +51,9 @@ img{display:block;max-width:100%}
 main{padding-top:0}
 #anchorSpacer{height:0;background:var(--oyster)}
 .view{display:none}.view.active{display:block}
-/* every anchored landing sits below the sticky Wix header, never under it */
-.view>.wrap,.quiz-hero,#qcard,#bundle,#sandbox,#reveal-stage{scroll-margin-top:var(--header-clearance)}
+/* No scroll-margin-top: it is not honored across the Wix iframe boundary
+   and fights the spacer anchoring that keeps landings below the sticky
+   site header. See the anchoring code in the script. */
 section{padding:30px 0 6px}
 .eyebrow{font-size:11px;letter-spacing:.24em;font-weight:800;color:var(--bronze);text-transform:uppercase}
 h1{font-size:clamp(38px,6vw,62px);line-height:1.02;margin:8px 0 10px;font-weight:600}
@@ -133,7 +132,7 @@ h2 em{color:var(--bronze)}
 footer{margin-top:30px;border-top:1px solid var(--line);padding:20px 0 calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:12.5px;color:var(--muted);line-height:1.7}
 footer b{color:var(--chocolate)}
 /* product drawer */
-.drawer{display:none;position:relative;margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 14px 36px rgba(43,26,16,.16);scroll-margin-top:var(--header-clearance)}
+.drawer{display:none;position:relative;margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 14px 36px rgba(43,26,16,.16)}
 .drawer.open{display:grid;grid-template-columns:42% 58%;animation:fadeIn .3s ease}
 .drawer img{width:100%;height:100%;min-height:240px;object-fit:cover;background:#d9dbd7}
 .drawer .body{padding:22px 26px 24px}
@@ -466,7 +465,9 @@ function openDrawer(i,trigger){var p=PRODUCTS[i];lastTrigger=trigger||null;
   $("#dPrice").textContent="$"+p.price.toLocaleString();
   $("#dDesc").textContent=p.desc;$("#dLink").href=p.url;
   var d=$("#drawer");d.classList.add("open");
-  d.scrollIntoView({behavior:"smooth",block:"center"});
+  /* Embedded: no scrollIntoView at all (see anchoring note below) —
+     the drawer opens inline right under the slider. */
+  if(!EMBEDDED)d.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function closeDrawer(){$("#drawer").classList.remove("open");if(lastTrigger)lastTrigger.focus()}
 $("#drawerClose").addEventListener("click",closeDrawer);
@@ -475,22 +476,26 @@ $("#drawerClose").addEventListener("click",closeDrawer);
 function openPanel(o){$("#panel").classList.toggle("open",o);$("#burger").setAttribute("aria-expanded",o)}
 $("#burger").addEventListener("click",function(){openPanel(!$("#panel").classList.contains("open"))});
 $("#panelClose").addEventListener("click",function(){openPanel(false);$("#burger").focus()});
-/* Click-position anchoring. Inside the tall cross-origin Wix iframe,
-   scrollIntoView/window.scrollTo here cannot scroll the parent page:
-   the parent stays scrolled deep in the embed while a freshly shown
-   view renders at the iframe top, stranding the user in blank space.
-   So on every view switch we capture where the click happened in this
-   document (pageY) and put a spacer above the destination view so its
-   top lands right where the user is already looking. The spacer is
-   capped so the document never grows taller than the taller view
-   (the Reveal) — spacer + quiz fits the embed, nothing clips.
-   scrollIntoView stays as an enhancement for standalone use, aimed at
-   the view's inner wrap so it scrolls past the spacer, not to it. */
+/* Click-position anchoring — embedded (Wix iframe) vs standalone.
+   Live spot-check Dec 20/21 proved: inside the Wix iframe,
+   scrollIntoView DOES scroll the parent page, aligning the destination
+   top to the viewport top — right under the sticky Wix header, so
+   titles clip. scroll-margin-top is not honored across the iframe
+   boundary, so it cannot rescue that; it only fought the spacer.
+   Rule now: when embedded, nothing calls scrollIntoView/window.scrollTo
+   at all — not view switches, not quiz step changes, not the product
+   drawer, not the panel's section jumps. The spacer alone lands the
+   destination at the tap spot, mid-viewport, below the header; the
+   drawer opens inline under the slider. Standalone keeps plain
+   scrollIntoView and needs no spacer. */
+var EMBEDDED=false;
+try{EMBEDDED=(window.self!==window.top)}catch(err){EMBEDDED=true}
 var anchorSpacer=document.getElementById("anchorSpacer");
 var anchorTargetTotal=0;
 function docHeight(){return Math.max(document.documentElement.scrollHeight,document.body?document.body.scrollHeight:0)}
 function spacerHeight(){return parseFloat(anchorSpacer.style.height)||0}
 function setAnchorSpacer(px){anchorSpacer.style.height=Math.max(0,Math.round(px))+"px"}
+function clampNum(v,lo,hi){return Math.max(lo,Math.min(hi,v))}
 /* Later quiz steps (the brief) are taller than Step 1: if growth would
    push the document past the embed height, give spacer back so the
    bottom never clips. Only ever shrinks — content never jumps down. */
@@ -500,7 +505,6 @@ function shrinkSpacerToFit(){
   if(excess>0)setAnchorSpacer(spacerHeight()-Math.min(spacerHeight(),excess));
 }
 window.addEventListener("resize",shrinkSpacerToFit);
-var HEADER_CLEARANCE=128; /* sticky Wix header (~90-110px) + breathing room */
 function anchorY(e,el){
   if(e&&typeof e.pageY==="number"&&e.pageY>0)
     return {pageY:e.pageY,clientY:(typeof e.clientY==="number"?e.clientY:null)};
@@ -508,7 +512,28 @@ function anchorY(e,el){
     return {pageY:r.top+(window.scrollY||window.pageYOffset||0),clientY:r.top}}
   return null;
 }
+/* Desired document Y for a destination top, given an anchor point.
+   Two frame geometries:
+   - Viewport-height frame: clientY is the anchor's true position in
+     the visible viewport, so land the destination top at
+     clamp(clientY,180,420)px from the viewport top — always at least
+     ~180px down, clear of the sticky header, never buried low.
+   - Tall auto-height frame (the Wix embed): clientY is frame-relative
+     (a deep tap reports clientY in the thousands; the tap's visible Y
+     is unknowable cross-origin). Land the destination top 50px below
+     the tap spot instead: a tappable button is necessarily visible
+     below the ~110px sticky header, so its tap center sits at least
+     ~130px from the viewport top and the destination top therefore
+     lands at least ~180px down — clearance guaranteed, title at the
+     user's finger, never under the header. */
+function landingPageY(pageY,clientY){
+  var vv=(window.visualViewport&&window.visualViewport.height)||window.innerHeight||0;
+  if(typeof clientY==="number"&&vv>0&&vv<=1400&&clientY<=vv)
+    return pageY-clientY+clampNum(clientY,180,420);
+  return pageY+50;
+}
 function scrollToViewTop(view){
+  if(EMBEDDED)return; /* spacer anchoring alone when embedded */
   var el=document.getElementById("view-"+view);
   var target=el?(el.querySelector(".wrap")||el):null;
   function go(){
@@ -518,11 +543,6 @@ function scrollToViewTop(view){
   }
   go();
   if(window.requestAnimationFrame)requestAnimationFrame(go);
-  try{
-    if(window.parent&&window.parent!==window){
-      window.parent.postMessage({type:"ndulge:scroll-to-top",source:"ndulge-client-room-reveal"},"*");
-    }
-  }catch(err){}
 }
 function goto(view,anchor,scrollTargetId){
   var prevHeight=docHeight();
@@ -532,32 +552,51 @@ function goto(view,anchor,scrollTargetId){
   setAnchorSpacer(0);
   var natural=docHeight();
   anchorTargetTotal=Math.max(prevHeight,natural);
-  var cap=Math.max(0,anchorTargetTotal-natural);
-  var spacer=0;
-  if(anchor&&anchor.pageY>0){
-    /* Land the destination top ~120px above the tap, but never higher
-       than HEADER_CLEARANCE in the viewport, so the title always sits
-       fully below the sticky Wix header. pageY-clientY is the fixed
-       offset between this document and the viewport. */
-    var lift=120;
-    if(typeof anchor.clientY==="number")
-      lift=Math.min(lift,anchor.clientY-HEADER_CLEARANCE);
+  if(EMBEDDED&&anchor&&anchor.pageY>0){
+    /* No spacer cap: returning to the taller Reveal from deep in the
+       quiz needs a large spacer to land the hero at the tap spot —
+       capping it (the old guard) stranded the user mid-page once
+       scrollIntoView was removed. The fit target resets to the
+       anchored height so later step growth still shrinks to fit. */
+    var destTop=landingPageY(anchor.pageY,anchor.clientY);
+    var base=anchorSpacer.offsetTop; /* destination top = spacer offset + spacer */
     if(scrollTargetId){
       var t=document.getElementById(scrollTargetId);
-      if(t)spacer=(anchor.pageY-lift)-(t.getBoundingClientRect().top+(window.scrollY||window.pageYOffset||0));
-    }else{
-      /* spacer sits below the header; destination top = its offset + spacer */
-      spacer=(anchor.pageY-lift)-anchorSpacer.offsetTop;
+      if(t)base=t.getBoundingClientRect().top+(window.scrollY||window.pageYOffset||0);
     }
+    setAnchorSpacer(Math.max(0,destTop-base));
+    anchorTargetTotal=docHeight();
   }
-  setAnchorSpacer(Math.min(Math.max(spacer,0),cap));
-  shrinkSpacerToFit();
   if(scrollTargetId){
-    var el=document.getElementById(scrollTargetId);
-    if(el)setTimeout(function(){el.scrollIntoView({behavior:"smooth",block:"start"})},60);
-  }else{
+    /* Embedded section jump: spacer only, no scrollIntoView. */
+    if(!EMBEDDED){
+      var el=document.getElementById(scrollTargetId);
+      if(el)setTimeout(function(){el.scrollIntoView({behavior:"smooth",block:"center"})},60);
+    }
+  }else if(!EMBEDDED){
     scrollToViewTop(view);
   }
+}
+/* Quiz step change, embedded: re-anchor the new step card with the
+   spacer only — no scrollIntoView. Anchor on the current card's top
+   where its visible position is knowable; in the tall Wix frame fall
+   back to the Next/Back tap spot so the new title lands at the finger. */
+function reanchorStep(cardAnchor,tapAnchor){
+  if(!EMBEDDED)return;
+  var card=document.getElementById("qcard");if(!card)return;
+  var vv=(window.visualViewport&&window.visualViewport.height)||window.innerHeight||0;
+  var desired=null;
+  if(cardAnchor&&typeof cardAnchor.clientY==="number"&&vv>0&&vv<=1400&&cardAnchor.clientY<=vv)
+    desired=cardAnchor.pageY-cardAnchor.clientY+clampNum(cardAnchor.clientY,180,420);
+  else if(tapAnchor&&tapAnchor.pageY>0)
+    /* Next/Back sit low on screen, so card top 40px above the tap is
+       still far below the header — title lands at the finger. */
+    desired=tapAnchor.pageY-40;
+  if(desired===null)return;
+  var current=card.getBoundingClientRect().top+(window.scrollY||window.pageYOffset||0);
+  var cap=anchorTargetTotal?Math.max(0,anchorTargetTotal-(docHeight()-spacerHeight())):Infinity;
+  setAnchorSpacer(clampNum(spacerHeight()+(desired-current),0,cap));
+  shrinkSpacerToFit();
 }
 document.addEventListener("click",function(e){
   var g=e.target.closest("[data-goto]");if(g){goto(g.getAttribute("data-goto"),anchorY(e,g));return}
@@ -894,13 +933,21 @@ function renderBrief(){
   });
 }
 $("#backToBrief").addEventListener("click",function(e){goto("quiz",anchorY(e,this))});
+function stepChange(delta,e,btn){
+  var card=document.getElementById("qcard");
+  var cardAnchor=null;
+  if(card){var r=card.getBoundingClientRect();
+    cardAnchor={pageY:r.top+(window.scrollY||window.pageYOffset||0),clientY:r.top};}
+  step+=delta;renderStep();
+  if(EMBEDDED)reanchorStep(cardAnchor,anchorY(e,btn));
+  else{shrinkSpacerToFit();scrollToViewTop("quiz");}
+}
 $("#nextBtn").addEventListener("click",function(e){
   if(step>=STEPS.length){goto("reveal",anchorY(e,this));return}
   if(!STEPS[step].valid())return;
-  step++;renderStep();shrinkSpacerToFit();
-  scrollToViewTop("quiz");
+  stepChange(1,e,this);
 });
-$("#backBtn").addEventListener("click",function(){if(step>0){step--;renderStep();shrinkSpacerToFit();scrollToViewTop("quiz")}});
+$("#backBtn").addEventListener("click",function(e){if(step>0)stepChange(-1,e,this)});
 renderStep();setSplit(20);
 </script>
 </body>
