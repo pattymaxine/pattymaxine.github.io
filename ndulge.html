@@ -17,6 +17,8 @@
 :root{
   --bronze:#8E7151; --bronze-d:#755a3d; --taupe:#B29C8B; --oyster:#EDEEEB;
   --chocolate:#2B1A10; --card:#ffffff; --line:#d9dbd7; --muted:#5c4a3a; --gold:#C6A15B;
+  /* clearance for the sticky Wix site header (~90-110px) above this embed */
+  --header-clearance:128px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:#EDEEEB;overflow-x:clip}
@@ -51,6 +53,8 @@ img{display:block;max-width:100%}
 main{padding-top:0}
 #anchorSpacer{height:0;background:var(--oyster)}
 .view{display:none}.view.active{display:block}
+/* every anchored landing sits below the sticky Wix header, never under it */
+.view>.wrap,.quiz-hero,#qcard,#bundle,#sandbox,#reveal-stage{scroll-margin-top:var(--header-clearance)}
 section{padding:30px 0 6px}
 .eyebrow{font-size:11px;letter-spacing:.24em;font-weight:800;color:var(--bronze);text-transform:uppercase}
 h1{font-size:clamp(38px,6vw,62px);line-height:1.02;margin:8px 0 10px;font-weight:600}
@@ -129,7 +133,7 @@ h2 em{color:var(--bronze)}
 footer{margin-top:30px;border-top:1px solid var(--line);padding:20px 0 calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:12.5px;color:var(--muted);line-height:1.7}
 footer b{color:var(--chocolate)}
 /* product drawer */
-.drawer{display:none;position:relative;margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 14px 36px rgba(43,26,16,.16);scroll-margin-top:16px}
+.drawer{display:none;position:relative;margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 14px 36px rgba(43,26,16,.16);scroll-margin-top:var(--header-clearance)}
 .drawer.open{display:grid;grid-template-columns:42% 58%;animation:fadeIn .3s ease}
 .drawer img{width:100%;height:100%;min-height:240px;object-fit:cover;background:#d9dbd7}
 .drawer .body{padding:22px 26px 24px}
@@ -154,7 +158,8 @@ footer b{color:var(--chocolate)}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .opt{border:1.5px solid var(--line);background:var(--oyster);border-radius:16px;padding:16px 18px;text-align:left;font-size:15px;font-weight:700;line-height:1.4}
 .opt small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:3px}
-.opt.sel{border-color:var(--bronze);background:#EDEEEB;box-shadow:inset 0 0 0 1px var(--bronze)}
+.opt.sel{border-color:var(--chocolate);background:var(--chocolate);color:#fff;box-shadow:inset 0 0 0 1px var(--gold)}
+.opt.sel small{color:#e3c896}
 .fields{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 label.f{display:block;font-size:13px;font-weight:700}
 label.f input,label.f textarea{width:100%;margin-top:6px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;background:var(--oyster);color:var(--chocolate)}
@@ -495,10 +500,13 @@ function shrinkSpacerToFit(){
   if(excess>0)setAnchorSpacer(spacerHeight()-Math.min(spacerHeight(),excess));
 }
 window.addEventListener("resize",shrinkSpacerToFit);
+var HEADER_CLEARANCE=128; /* sticky Wix header (~90-110px) + breathing room */
 function anchorY(e,el){
-  if(e&&typeof e.pageY==="number"&&e.pageY>0)return e.pageY;
-  if(el){var r=el.getBoundingClientRect();return r.top+(window.scrollY||window.pageYOffset||0)}
-  return 0;
+  if(e&&typeof e.pageY==="number"&&e.pageY>0)
+    return {pageY:e.pageY,clientY:(typeof e.clientY==="number"?e.clientY:null)};
+  if(el){var r=el.getBoundingClientRect();
+    return {pageY:r.top+(window.scrollY||window.pageYOffset||0),clientY:r.top}}
+  return null;
 }
 function scrollToViewTop(view){
   var el=document.getElementById("view-"+view);
@@ -516,7 +524,7 @@ function scrollToViewTop(view){
     }
   }catch(err){}
 }
-function goto(view,pageY,scrollTargetId){
+function goto(view,anchor,scrollTargetId){
   var prevHeight=docHeight();
   $$(".view").forEach(function(v){v.classList.remove("active")});
   $("#view-"+view).classList.add("active");
@@ -526,13 +534,20 @@ function goto(view,pageY,scrollTargetId){
   anchorTargetTotal=Math.max(prevHeight,natural);
   var cap=Math.max(0,anchorTargetTotal-natural);
   var spacer=0;
-  if(typeof pageY==="number"&&pageY>0){
+  if(anchor&&anchor.pageY>0){
+    /* Land the destination top ~120px above the tap, but never higher
+       than HEADER_CLEARANCE in the viewport, so the title always sits
+       fully below the sticky Wix header. pageY-clientY is the fixed
+       offset between this document and the viewport. */
+    var lift=120;
+    if(typeof anchor.clientY==="number")
+      lift=Math.min(lift,anchor.clientY-HEADER_CLEARANCE);
     if(scrollTargetId){
       var t=document.getElementById(scrollTargetId);
-      if(t)spacer=(pageY-120)-(t.getBoundingClientRect().top+(window.scrollY||window.pageYOffset||0));
+      if(t)spacer=(anchor.pageY-lift)-(t.getBoundingClientRect().top+(window.scrollY||window.pageYOffset||0));
     }else{
       /* spacer sits below the header; destination top = its offset + spacer */
-      spacer=(pageY-120)-anchorSpacer.offsetTop;
+      spacer=(anchor.pageY-lift)-anchorSpacer.offsetTop;
     }
   }
   setAnchorSpacer(Math.min(Math.max(spacer,0),cap));
@@ -662,8 +677,8 @@ function wireStep(){
   if(noth){if(A.nothing)noth.classList.add("sel");
     noth.addEventListener("click",function(){A.nothing=!A.nothing;noth.classList.toggle("sel",A.nothing);refreshNext()});}
   var later=document.getElementById("q-later");
-  if(later){if(A.sendLater)later.classList.add("sel");
-    later.addEventListener("click",function(){A.sendLater=!A.sendLater;later.classList.toggle("sel",A.sendLater);refreshNext()});}
+  if(later){later.classList.toggle("sel",A.sendLater);later.setAttribute("aria-pressed",A.sendLater);
+    later.addEventListener("click",function(){A.sendLater=!A.sendLater;later.classList.toggle("sel",A.sendLater);later.setAttribute("aria-pressed",A.sendLater);refreshNext()});}
   var file=document.getElementById("q-file");
   if(file){wireUpload(file);}
   var consent=document.getElementById("q-consent");
@@ -757,7 +772,7 @@ function handleFiles(list){
   var files=Array.prototype.slice.call(list||[]);
   if(!files.length)return;
   A.sendLater=false;
-  var later=document.getElementById("q-later");if(later)later.classList.remove("sel");
+  var later=document.getElementById("q-later");if(later){later.classList.remove("sel");later.setAttribute("aria-pressed","false")}
   var replacing=replaceIndex>=0?replaceIndex:-1;replaceIndex=-1;
   processing++;
   setStatus("working",'<span class="spin"></span>Preparing your '+(files.length===1?"file":"files")+' — sizing down for a smooth preview…');
