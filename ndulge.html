@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#EDEEEB">
+<style>html,body{background:#EDEEEB}</style>
 <link rel="icon" href="data:,">
 <title>NDULGE — Your Room, Reimagined &amp; Shoppable</title>
 <meta name="description" content="NDULGE by Patty Maxine Realty Group: see your room AI-styled, tap the pins, and shop the whole look. Start with a free Room & Style Profile.">
@@ -466,14 +468,34 @@ $("#drawerClose").addEventListener("click",closeDrawer);
 function openPanel(o){$("#panel").classList.toggle("open",o);$("#burger").setAttribute("aria-expanded",o)}
 $("#burger").addEventListener("click",function(){openPanel(!$("#panel").classList.contains("open"))});
 $("#panelClose").addEventListener("click",function(){openPanel(false);$("#burger").focus()});
-function goto(view){
+/* Land at the top of the new view — inside a tall Wix iframe the inner
+   window may not scroll at all, so also ask the parent frame (harmless
+   if nobody is listening / cross-origin). */
+function scrollToViewTop(view){
+  var el=document.getElementById("view-"+view);
+  function go(){
+    try{if(el)el.scrollIntoView({block:"start",behavior:"instant"})}catch(e){
+      try{if(el)el.scrollIntoView({block:"start"})}catch(e2){}
+    }
+    try{window.scrollTo({top:0,left:0,behavior:"instant"})}catch(e){window.scrollTo(0,0)}
+  }
+  go();
+  if(window.requestAnimationFrame)requestAnimationFrame(go);
+  try{
+    if(window.parent&&window.parent!==window){
+      window.parent.postMessage({type:"ndulge:scroll-to-top",source:"ndulge-client-room-reveal"},"*");
+    }
+  }catch(e){}
+}
+function goto(view,skipScroll){
   $$(".view").forEach(function(v){v.classList.remove("active")});
   $("#view-"+view).classList.add("active");
-  openPanel(false);window.scrollTo({top:0,behavior:"smooth"});
+  openPanel(false);
+  if(!skipScroll)scrollToViewTop(view);
 }
 document.addEventListener("click",function(e){
   var g=e.target.closest("[data-goto]");if(g){goto(g.getAttribute("data-goto"));return}
-  var s=e.target.closest("[data-scroll]");if(s){goto("reveal");setTimeout(function(){var el=document.getElementById(s.getAttribute("data-scroll"));if(el)el.scrollIntoView({behavior:"smooth"})},60)}
+  var s=e.target.closest("[data-scroll]");if(s){goto("reveal",true);setTimeout(function(){var el=document.getElementById(s.getAttribute("data-scroll"));if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},60)}
 });
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){openPanel(false);closeDrawer()}});
 
@@ -810,9 +832,9 @@ $("#nextBtn").addEventListener("click",function(){
   if(step>=STEPS.length){goto("reveal");return}
   if(!STEPS[step].valid())return;
   step++;renderStep();
-  $("#view-quiz").scrollIntoView({behavior:"smooth"});
+  scrollToViewTop("quiz");
 });
-$("#backBtn").addEventListener("click",function(){if(step>0){step--;renderStep()}});
+$("#backBtn").addEventListener("click",function(){if(step>0){step--;renderStep();scrollToViewTop("quiz")}});
 renderStep();setSplit(20);
 </script>
 </body>
