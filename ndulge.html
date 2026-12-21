@@ -49,6 +49,7 @@ img{display:block;max-width:100%}
 .panel a.shop{display:block;color:#F3F1ED;text-decoration:none;padding:8px 2px;font-size:14px;border-bottom:1px solid #38261a}
 .panel .foot{font-size:11.5px;color:var(--taupe);line-height:1.6;margin-top:20px}
 main{padding-top:0}
+#anchorSpacer{height:0;background:var(--oyster)}
 .view{display:none}.view.active{display:block}
 section{padding:30px 0 6px}
 .eyebrow{font-size:11px;letter-spacing:.24em;font-weight:800;color:var(--bronze);text-transform:uppercase}
@@ -244,6 +245,7 @@ label.f textarea{min-height:84px;resize:vertical}
 </div></aside>
 
 <main>
+<div id="anchorSpacer" aria-hidden="true"></div>
 <!-- ============ REVEAL ============ -->
 <div class="view active" id="view-reveal">
   <div class="wrap">
@@ -468,16 +470,43 @@ $("#drawerClose").addEventListener("click",closeDrawer);
 function openPanel(o){$("#panel").classList.toggle("open",o);$("#burger").setAttribute("aria-expanded",o)}
 $("#burger").addEventListener("click",function(){openPanel(!$("#panel").classList.contains("open"))});
 $("#panelClose").addEventListener("click",function(){openPanel(false);$("#burger").focus()});
-/* Land at the top of the new view — inside a tall Wix iframe the inner
-   window may not scroll at all, so also ask the parent frame (harmless
-   if nobody is listening / cross-origin). */
+/* Click-position anchoring. Inside the tall cross-origin Wix iframe,
+   scrollIntoView/window.scrollTo here cannot scroll the parent page:
+   the parent stays scrolled deep in the embed while a freshly shown
+   view renders at the iframe top, stranding the user in blank space.
+   So on every view switch we capture where the click happened in this
+   document (pageY) and put a spacer above the destination view so its
+   top lands right where the user is already looking. The spacer is
+   capped so the document never grows taller than the taller view
+   (the Reveal) — spacer + quiz fits the embed, nothing clips.
+   scrollIntoView stays as an enhancement for standalone use, aimed at
+   the view's inner wrap so it scrolls past the spacer, not to it. */
+var anchorSpacer=document.getElementById("anchorSpacer");
+var anchorTargetTotal=0;
+function docHeight(){return Math.max(document.documentElement.scrollHeight,document.body?document.body.scrollHeight:0)}
+function spacerHeight(){return parseFloat(anchorSpacer.style.height)||0}
+function setAnchorSpacer(px){anchorSpacer.style.height=Math.max(0,Math.round(px))+"px"}
+/* Later quiz steps (the brief) are taller than Step 1: if growth would
+   push the document past the embed height, give spacer back so the
+   bottom never clips. Only ever shrinks — content never jumps down. */
+function shrinkSpacerToFit(){
+  if(!anchorTargetTotal||spacerHeight()<=0)return;
+  var excess=docHeight()-anchorTargetTotal;
+  if(excess>0)setAnchorSpacer(spacerHeight()-Math.min(spacerHeight(),excess));
+}
+window.addEventListener("resize",shrinkSpacerToFit);
+function anchorY(e,el){
+  if(e&&typeof e.pageY==="number"&&e.pageY>0)return e.pageY;
+  if(el){var r=el.getBoundingClientRect();return r.top+(window.scrollY||window.pageYOffset||0)}
+  return 0;
+}
 function scrollToViewTop(view){
   var el=document.getElementById("view-"+view);
+  var target=el?(el.querySelector(".wrap")||el):null;
   function go(){
-    try{if(el)el.scrollIntoView({block:"start",behavior:"instant"})}catch(e){
-      try{if(el)el.scrollIntoView({block:"start"})}catch(e2){}
+    try{if(target)target.scrollIntoView({block:"start",behavior:"instant"})}catch(err){
+      try{if(target)target.scrollIntoView({block:"start"})}catch(err2){}
     }
-    try{window.scrollTo({top:0,left:0,behavior:"instant"})}catch(e){window.scrollTo(0,0)}
   }
   go();
   if(window.requestAnimationFrame)requestAnimationFrame(go);
@@ -485,17 +514,39 @@ function scrollToViewTop(view){
     if(window.parent&&window.parent!==window){
       window.parent.postMessage({type:"ndulge:scroll-to-top",source:"ndulge-client-room-reveal"},"*");
     }
-  }catch(e){}
+  }catch(err){}
 }
-function goto(view,skipScroll){
+function goto(view,pageY,scrollTargetId){
+  var prevHeight=docHeight();
   $$(".view").forEach(function(v){v.classList.remove("active")});
   $("#view-"+view).classList.add("active");
   openPanel(false);
-  if(!skipScroll)scrollToViewTop(view);
+  setAnchorSpacer(0);
+  var natural=docHeight();
+  anchorTargetTotal=Math.max(prevHeight,natural);
+  var cap=Math.max(0,anchorTargetTotal-natural);
+  var spacer=0;
+  if(typeof pageY==="number"&&pageY>0){
+    if(scrollTargetId){
+      var t=document.getElementById(scrollTargetId);
+      if(t)spacer=(pageY-120)-(t.getBoundingClientRect().top+(window.scrollY||window.pageYOffset||0));
+    }else{
+      /* spacer sits below the header; destination top = its offset + spacer */
+      spacer=(pageY-120)-anchorSpacer.offsetTop;
+    }
+  }
+  setAnchorSpacer(Math.min(Math.max(spacer,0),cap));
+  shrinkSpacerToFit();
+  if(scrollTargetId){
+    var el=document.getElementById(scrollTargetId);
+    if(el)setTimeout(function(){el.scrollIntoView({behavior:"smooth",block:"start"})},60);
+  }else{
+    scrollToViewTop(view);
+  }
 }
 document.addEventListener("click",function(e){
-  var g=e.target.closest("[data-goto]");if(g){goto(g.getAttribute("data-goto"));return}
-  var s=e.target.closest("[data-scroll]");if(s){goto("reveal",true);setTimeout(function(){var el=document.getElementById(s.getAttribute("data-scroll"));if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},60)}
+  var g=e.target.closest("[data-goto]");if(g){goto(g.getAttribute("data-goto"),anchorY(e,g));return}
+  var s=e.target.closest("[data-scroll]");if(s){goto("reveal",anchorY(e,s),s.getAttribute("data-scroll"))}
 });
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){openPanel(false);closeDrawer()}});
 
@@ -827,14 +878,14 @@ function renderBrief(){
     else{document.execCommand("copy");done()}
   });
 }
-$("#backToBrief").addEventListener("click",function(){goto("quiz")});
-$("#nextBtn").addEventListener("click",function(){
-  if(step>=STEPS.length){goto("reveal");return}
+$("#backToBrief").addEventListener("click",function(e){goto("quiz",anchorY(e,this))});
+$("#nextBtn").addEventListener("click",function(e){
+  if(step>=STEPS.length){goto("reveal",anchorY(e,this));return}
   if(!STEPS[step].valid())return;
-  step++;renderStep();
+  step++;renderStep();shrinkSpacerToFit();
   scrollToViewTop("quiz");
 });
-$("#backBtn").addEventListener("click",function(){if(step>0){step--;renderStep();scrollToViewTop("quiz")}});
+$("#backBtn").addEventListener("click",function(){if(step>0){step--;renderStep();shrinkSpacerToFit();scrollToViewTop("quiz")}});
 renderStep();setSplit(20);
 </script>
 </body>
